@@ -419,12 +419,6 @@ body {
   }
 }
 
-/* Hide navbar on mobile devices */
-@media (max-width: 600px) {
-  #navbar {
-    display: none;
-  }
-}
 
 /* ===== Mobile Responsive Styles ===== */
 @media (max-width: 768px) {
@@ -608,13 +602,60 @@ body {
     height: auto;
   }
   
-  /* Smaller navbar font */
-  #navbar {
-    font-size: 14px;
-    padding: 8px 0;
-  }
-  
-  #navbar a {
-    padding: 6px 8px;
-  }
+}
+
+/* Research overview: the research statement's Figure 1, rebuilt with paper thumbnails. */
+.research-themes { margin-top: 8px; padding-left: 22px; text-align: left; }
+.research-themes li { margin-bottom: 9px; }
+.research-map { margin: 0 20px 36px; }
+.research-map h2 { margin: 28px 0 24px; }
+.research-figure { display: flex; align-items: stretch; gap: 18px; }
+.research-panel { flex: var(--n) 1 0; min-width: 0; padding: 14px 16px 12px; background: #f0f0ee; border-radius: 10px; }
+.research-panel h3 { margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.4; }
+.research-panel h3 span { margin-left: 6px; font-size: 15px; font-weight: 400; color: var(--muted); }
+.research-thumbs { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 12px; }
+.research-thumbs a { display: block; color: var(--muted); font-size: 14px; line-height: 1.4; text-align: center; }
+.research-thumbs img { display: block; width: 100%; height: auto; margin-bottom: 6px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); transition: box-shadow 0.15s ease, transform 0.15s ease; }
+.research-thumbs a:hover, .research-thumbs a:focus-visible { color: var(--accent); text-decoration: none; }
+.research-thumbs a:hover img, .research-thumbs a:focus-visible img { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); transform: translateY(-2px); }
+.research-loop { flex: 0 0 112px; display: flex; flex-direction: column; justify-content: center; gap: 22px; color: #9a3b2e; font-size: 14px; line-height: 1.3; text-align: center; }
+.loop-arrow { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.loop-arrow svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.loop-arrow svg.h { width: 96px; height: 12px; }
+.loop-arrow svg.v { display: none; width: 12px; height: 40px; }
+.research-caption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--muted); text-align: center; }
+@media (max-width: 820px) {
+  .research-map { margin: 0 10px 28px; }
+  .research-figure { flex-direction: column; gap: 10px; }
+  .research-loop { flex: none; flex-direction: row; gap: 36px; }
+  .loop-arrow { flex-direction: row; gap: 8px; }
+  .loop-arrow:first-child { flex-direction: row-reverse; }
+  .loop-arrow svg.h { display: none; }
+  .loop-arrow svg.v { display: block; }
+}
+.pub-item[id] { scroll-margin-top: 85px; }
+.pub-item:target td { background: #eef5fa; }
+
+/* CV, research statement, and profiles: a quiet link list under the photo. */
+.tagline { margin: 0 0 12px !important; color: var(--muted); }
+.profile-links { display: flex; flex-direction: column; margin-top: 16px; }
+.profile-links a { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 16px; line-height: 1.5; text-align: left; }
+.profile-links a:first-child { border-top: 1px solid var(--line); }
+.profile-links a i { width: 18px; color: var(--muted); font-size: 15px; text-align: center; transition: color 0.15s ease; }
+.profile-links a:hover, .profile-links a:focus-visible { color: var(--accent); text-decoration: none; }
+.profile-links a:hover i, .profile-links a:focus-visible i { color: var(--accent); }
+@media (max-width: 768px) {
+  table tbody tr:first-child td[style*="width:24%"] { max-width: 100% !important; }
+  .profile-links { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; }
+  .profile-links a:nth-child(2) { border-top: 1px solid var(--line); }
+}
+
+/* Phones: the bar scrolls with the page and carries section links only;
+   CV and research statement stay in the link list under the photo. */
+@media (max-width: 600px) {
+  body { padding-top: 0 !important; }
+  #navbar { position: static; justify-content: center; padding: 12px 16px; }
+  #navbar .navbar-brand, #navbar .nav-doc { display: none; }
+  .navbar-links { justify-content: center; gap: 6px 22px; }
+  #navbar a { font-size: 15px; }
 }

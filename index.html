@@ -112,6 +112,8 @@
         <a href="#research">Research</a>
         <a href="outreach.html">Outreach</a>
         <a href="#honors">Honors</a>
+        <a class="nav-doc" href="data/CV_HaonanChen.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+        <a class="nav-doc" href="data/research_statement.pdf" target="_blank" rel="noopener noreferrer">Research Statement</a>
       </div>
     </div>
 
@@ -132,33 +134,40 @@
                 <a href="images/HaonanChen.JPG">
                   <img style="width:100%;max-width:100%;object-fit:cover;" alt="profile photo" src="images/HaonanChen.JPG" class="hoverZoomLink">
                 </a>
-                <p class="social-icons photo-icons">
-                  <a href="https://scholar.google.com/citations?user=SomOgNIAAAAJ&hl=en" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-                  <a href="https://x.com/HaonanChen_" title="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
-                </p>
+                <nav class="profile-links" aria-label="Documents and profiles">
+                  <a href="data/CV_HaonanChen.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>CV</a>
+                  <a href="data/research_statement.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Research Statement</a>
+                  <a href="https://scholar.google.com/citations?user=SomOgNIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+                  <a href="https://x.com/HaonanChen_" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>X</a>
+                </nav>
               </td>
               <td style="padding:2.5%;width:70%;vertical-align:top;">
                 <p class="name">
                   Haonan Chen
                 </p>
+                <p class="tagline">Postdoctoral Researcher, Harvard University</p>
+                <p class="market-line">
+                  <strong>I am on the 2026–27 academic job market.</strong>
+                </p>
                 <p>
                   I am a postdoctoral researcher in the <a href="https://embodied-minds-lab.github.io/">Embodied Minds Lab</a> at <a href="https://www.harvard.edu/">Harvard</a>, working with
                   <a href="https://yilundu.github.io/">Yilun Du</a>.
                   I also collaborate closely with <a href="https://jiajunwu.com/">Jiajun Wu</a> at <a href="https://www.stanford.edu/">Stanford</a>'s <a href="https://svl.stanford.edu/">Vision and Learning Lab</a>
-                  and with <a href="https://bcs.mit.edu/directory/edward-h-adelson">Ted Adelson</a> at <a href="https://www.mit.edu/">MIT</a>.
+                  and with <a href="https://bcs.mit.edu/directory/edward-h-adelson">Ted Adelson</a> at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>.
                   I received my Ph.D. from the <a href="https://ece.illinois.edu/">University of Illinois Urbana-Champaign</a>, where I was advised by
                   <a href="https://krdc.web.illinois.edu/">Katie Driggs-Campbell</a> and collaborated closely with
                   <a href="https://yunzhuli.github.io/">Yunzhu&nbsp;Li</a>.
                 </p>
                 <p>
-                  My research focuses on <b>multi-modal action composition</b> &mdash; building generalizable robot behaviors by composing specialized models across sensory modalities and time scales.
+                  My research pursues <b>multimodal compositional intelligence</b>: enabling robots to solve complex tasks by composing reusable capabilities and adapting through physical interaction. I combine <b>top-down compositional learning</b> with <b>bottom-up contact sensing</b>, connecting three research themes:
                 </p>
-                <ul style="margin-top: 8px;">
-                  <li><b class="research-label">Multisensory Learning:</b> Integrating vision, touch, audio, and language for fine-grained, contact-rich manipulation.</li>
-                  <li><b class="research-label">Action Composition:</b> Composing specialized models &mdash; skills, action abstractions, and physics-inspired world models &mdash; across diverse data and time scales to generalize to complex tasks.</li>
+                <ul class="research-themes">
+                  <li><b class="research-label">Modeling Physical Interactions:</b> Learning reusable representations of local physical structure to predict how actions affect objects and environments.</li>
+                  <li><b class="research-label">Making Force and Touch Visible:</b> Developing sensing systems that make force and contact observable for robot learning.</li>
+                  <li><b class="research-label">Composing Multimodal Robot Behavior:</b> Combining independently learned sensory policies, motion, task constraints, and contact feedback to enable generalizable manipulation.</li>
                 </ul>
                 <p>
-                  I'm always excited to explore new collaborations in robotics and machine learning! If you're interested, please drop me an email. I'd love to chat!
+                  I welcome collaborations in robotics and machine learning. Please feel free to reach out by email.
                 </p>
                 <p class="contact-line">
                   haonan_chen [at] seas (dot) harvard (dot) edu &nbsp;/&nbsp;
@@ -167,6 +176,32 @@
               </td>
             </tr>
           </tbody></table>
+
+          <section class="research-map" aria-labelledby="research-map-title">
+            <h2 id="research-map-title">Multimodal Compositional Intelligence</h2>
+            <div class="research-figure">
+              <div class="research-panel" style="--n:3">
+                <h3>Learning <span>Compositional generalization</span></h3>
+                <div class="research-thumbs">
+                  <a href="#paper-stowing" onclick="showSelected()"><img src="images/overview_stowing.jpg" alt="Robot arm stowing a bottle beside boxes on a shelf" width="480" height="360"><span>Stowing</span></a>
+                  <a href="#paper-policyconsensus" onclick="showSelected()"><img src="images/overview_policyconsensus.jpg" alt="Robot placing a puzzle piece using vision and touch" width="480" height="360"><span>Policy Consensus</span></a>
+                  <a href="#paper-costream" onclick="showSelected()"><img src="images/overview_costream.jpg" alt="Robot assembling components on a computer motherboard" width="480" height="360"><span>CoStream</span></a>
+                </div>
+              </div>
+              <div class="research-loop" aria-hidden="true">
+                <div class="loop-arrow"><span>how to sense</span><svg class="h" viewBox="0 0 96 12"><path d="M0 6h94m-7-5 7 5-7 5"/></svg><svg class="v" viewBox="0 0 12 40"><path d="M6 0v38m-5-7 5 7 5-7"/></svg></div>
+                <div class="loop-arrow"><svg class="h" viewBox="0 0 96 12"><path d="M96 6H2m7-5-7 5 7 5"/></svg><svg class="v" viewBox="0 0 12 40"><path d="M6 40V2m-5 7 5-7 5 7"/></svg><span>contact feedback</span></div>
+              </div>
+              <div class="research-panel" style="--n:2">
+                <h3>Sensing <span>Making touch visible</span></h3>
+                <div class="research-thumbs">
+                  <a href="#paper-visualforce" onclick="showSelected()"><img src="images/overview_visualforce.jpg" alt="Compliant gripper picking a raspberry without crushing it" width="480" height="360"><span>VisualForce</span></a>
+                  <a href="#paper-glowtact" onclick="showSelected()"><img src="images/overview_glowtact.jpg" alt="Robot hand with tactile fingertips and their contact images" width="480" height="360"><span>GlowTact</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="research-caption">Top-down compositional learning plans behavior and decides how to sense; bottom-up contact sensing feeds physical feedback back to learning.</div>
+          </section>
 
           <!-- News Section -->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
@@ -183,7 +218,7 @@
                     <li>[2026/09] I am co-organizing the <a href="https://compogen-robotics.github.io/corl2026/" target="_blank" rel="noopener noreferrer">CoRL 2026 Workshop on Compositional Generalization for Real-World Robot Learning</a></li>
                     <li>[2026/09] I am co-organizing the <a href="https://bimanual-tool.github.io/" target="_blank" rel="noopener noreferrer">CoRL 2026 Workshop on Bimanual Dexterous Tool Use: From Contact-Rich Execution to Generalist Robot Intelligence</a></li>
                     <li>[2026/09] I am co-organizing the <a href="https://compositional-robotics.github.io/" target="_blank" rel="noopener noreferrer">IROS 2026 Workshop on Compositional and Modular Learning in the Era of Scaling in Robotics</a></li>
-                    <li>[2026/07] I gave a talk at <a href="https://zackory.com/" target="_blank" rel="noopener noreferrer">Professor Zackory Erickson's Group at CMU</a></li>
+                    <li>[2026/07] I gave a talk on "Multimodal Compositional Robot Learning" at <a href="https://zackory.com/" target="_blank" rel="noopener noreferrer">Professor Zackory Erickson's Group at CMU</a></li>
                     <li>[2026/04] I gave a talk at <a href="https://pliang279.github.io/" target="_blank" rel="noopener noreferrer">Professor Paul Liang's Group at MIT</a></li>
                     <li class="more-news" style="display:none;">[2025/10] I gave a talk at <a href="https://computationalrobotics.seas.harvard.edu" target="_blank" rel="noopener noreferrer">Computational Robotics Lab at Harvard</a></li>
                     <li class="more-news" style="display:none;">[2025/06] I gave a talk at <a href="https://www.tactasystems.com/" target="_blank" rel="noopener noreferrer">Tacta Systems</a></li>
@@ -312,7 +347,7 @@
               </td>
             </tr>
 
-            <tr class="pub-item selected-pub">
+            <tr id="paper-visualforce" class="pub-item selected-pub">
               <td style="padding:2px 16px;width:25%;vertical-align:top; text-align: center;">
                 <div class="one">
                   <!-- Demo source: https://visual-force.github.io/static/videos/web/berry-ours.mp4 -->
@@ -355,7 +390,7 @@
               </td>
             </tr>
 
-            <tr class="pub-item selected-pub">
+            <tr id="paper-glowtact" class="pub-item selected-pub">
               <td style="padding:2px 16px;width:25%;vertical-align:top; text-align: center;">
                 <div class="one">
                   <!-- Demo source: https://glowtact.github.io/design/assets/video/mms-contact-720.mp4 -->
@@ -591,7 +626,7 @@
               </td>
             </tr>
 
-            <tr class="pub-item selected-pub">
+            <tr id="paper-costream" class="pub-item selected-pub">
               <td style="padding:2px 16px;width:25%;vertical-align:top; text-align: center;">
                 <div class="one">
                   <video width="100%" playsinline="" loop="" preload="none" muted="" style="display: block;">
@@ -780,7 +815,7 @@
               </td>
             </tr>
 
-            <tr class="pub-item selected-pub">
+            <tr id="paper-policyconsensus" class="pub-item selected-pub">
               <td style="padding:2px 16px;width:25%;vertical-align:top; text-align: center;">
                 <div class="one">
                   <video width="100%" playsinline="" loop="" preload="none" muted="" style="display: block;">
@@ -1045,7 +1080,7 @@
             </tr>
 
 
-            <tr class="pub-item selected-pub">
+            <tr id="paper-stowing" class="pub-item selected-pub">
               <td style="padding:2px 16px;width:25%;vertical-align:top; text-align: center;">
                 <div class="one">
                   <video width="100%" playsinline="" loop="" preload="none" muted="" style="display: block;">
@@ -1330,6 +1365,87 @@
               <tbody>
                 <tr>
                   <td style="padding:20px; width:100%; vertical-align:middle;">
+                  <div id="talks" style="position: relative; top: -80px;"></div>
+                  <h2>Invited Talks</h2>
+                    <ul>
+                      <li>
+                        <strong>DCL Seminar, Georgia Tech</strong> <span style="float:right;">December 4, 2026 (upcoming)</span><br>
+                        Learning Simple Behaviors for Complex Manipulation
+                      </li>
+                      <li>
+                        <strong>Machine Learning Seminar, UIUC</strong> <span style="float:right;">November 20, 2026</span><br>
+                        Multimodal Compositional Robot Learning
+                      </li>
+                      <li>
+                        <strong>Professor Zackory Erickson's Group, Carnegie Mellon University</strong> <span style="float:right;">July 2026</span><br>
+                        Multimodal Compositional Robot Learning
+                      </li>
+                      <li>
+                        <strong>Professor Paul Liang's Group, MIT</strong> <span style="float:right;">April 2026</span><br>
+                        Multi-Modal Action Composition for Generalizable Robot Manipulation
+                      </li>
+                      <li>
+                        <strong>Computational Robotics Lab, Harvard University</strong> <span style="float:right;">October 2025</span><br>
+                        Multi-Modal Action Composition for Generalizable Robot Manipulation
+                      </li>
+                      <li>
+                        <strong>Tacta Systems</strong> <span style="float:right;">June 2025</span><br>
+                        Learning What, How, and Where from Humans: Structured Inductive Biases for Robot Learning
+                      </li>
+                      <li>
+                        <strong>Professor Jiajun Wu's Lab, Stanford University</strong> <span style="float:right;">June 2025</span><br>
+                        Learning What, How, and Where from Humans: Structured Inductive Biases for Robot Learning
+                      </li>
+                      <li>
+                        <strong>Professor Roberto Mart&iacute;n-Mart&iacute;n's Lab, University of Texas at Austin</strong> <span style="float:right;">May 2025</span><br>
+                        Toward Human-Robot Alignment through Human Behavior Priors
+                      </li>
+                      <li>
+                        <strong>St. Matthew Catholic School (Outreach Talk to Grade 5 Students)</strong> <span style="float:right;">May 2025</span><br>
+                        Toward Human-Robot Alignment through Human Behavior Priors
+                      </li>
+                      <li>
+                        <strong>Professor Anima Anandkumar's Lab, Caltech</strong> <span style="float:right;">April 2025</span><br>
+                        Deployable Robot Learning from Human Priors
+                      </li>
+                      <li>
+                        <strong>Professor Katerina Fragkiadaki's Lab, Carnegie Mellon University</strong> <span style="float:right;">April 2025</span><br>
+                        Deployable Robot Learning from Human Priors
+                      </li>
+                      <li>
+                        <strong>Safe AI Lab, Carnegie Mellon University</strong> <span style="float:right;">March 2025</span><br>
+                        Building Deployable and Pragmatic Robots from Human Priors
+                      </li>
+                      <li>
+                        <strong>Parasol Lab, University of Illinois Urbana-Champaign</strong> <span style="float:right;">March 2025</span><br>
+                        Tool-as-Interface: Learning Robot Tool Use from Human Play through Imitation Learning
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table style="width:100%; border:0; border-spacing:0; border-collapse:separate; margin:auto;">
+              <tbody>
+                <tr>
+                  <td style="padding:20px; width:100%; vertical-align:middle;">
+                  <div id="media" style="position: relative; top: -80px;"></div>
+                  <h2>Media Coverage</h2>
+                    <ul>
+                      <li><strong>Multi-Modal Manipulation via Multi-Modal Policy Consensus</strong>: <a href="https://spectrum.ieee.org/video-friday-multimode-drone" target="_blank" rel="noopener noreferrer">IEEE Spectrum Video Friday</a></li>
+                      <li><strong>OAT: Ordered Action Tokenization</strong>: <a href="https://www.marktechpost.com/2026/02/08/meet-oat-the-new-action-tokenizer-bringing-llm-style-scaling-and-flexible-anytime-inference-to-the-robotics-world/" target="_blank" rel="noopener noreferrer">MarkTechPost</a></li>
+                      <li><strong>Tool-as-Interface</strong>: <a href="https://spectrum.ieee.org/video-friday-flying-robot-spidar" target="_blank" rel="noopener noreferrer">IEEE Spectrum Video Friday</a>, <a href="https://csl.illinois.edu/news-and-media/human-led-videos-enable-robot-tool-use" target="_blank" rel="noopener noreferrer">The Grainger College of Engineering</a>, <a href="https://techxplore.com/news/2025-08-robots-tools.html" target="_blank" rel="noopener noreferrer">TechXplore</a>, <a href="https://www.hackster.io/news/it-s-hammer-time-8510c07f951b" target="_blank" rel="noopener noreferrer">Hackster.io</a></li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table style="width:100%; border:0; border-spacing:0; border-collapse:separate; margin:auto;">
+              <tbody>
+                <tr>
+                  <td style="padding:20px; width:100%; vertical-align:middle;">
                   <div id="honors" style="position: relative; top: -80px;"></div>
                   <h2>Awards and Honors</h2>
                     <ul>
@@ -1360,24 +1476,34 @@
                     <h2>Service and Leadership</h2>
                     <ul>
                       <li>
-                        <a href="https://compositional-robotics.github.io/" style="color:black;"><strong>IROS 2026 Workshop on Compositional and Modular Learning in the Era of Scaling in Robotics</strong></a> <br>
-                        Co-organizer <span style="float:right;">2026</span>
+                        <a href="https://compositional-robot.github.io" style="color:black;"><strong>Awesome Compositional Robot Learning</strong></a> <br>
+                        Maintainer <span style="float:right;">2026 - Present</span><br>
+                        Community reading list on compositional robot learning.
                       </li>
                       <li>
                         <a href="https://bimanual-tool.github.io/" style="color:black;"><strong>CoRL 2026 Workshop on Bimanual Dexterous Tool Use: From Contact-Rich Execution to Generalist Robot Intelligence</strong></a> <br>
                         Co-organizer <span style="float:right;">2026</span>
                       </li>
                       <li>
-                        <a href="https://compogen-robotics.github.io/corl2026/" style="color:black;"><strong>CoRL Workshop on Compositional Generalization for Real-World Robot Learning</strong></a> <br>
+                        <a href="https://compogen-robotics.github.io/corl2026/" style="color:black;"><strong>CoRL 2026 Workshop on Compositional Generalization for Real-World Robot Learning</strong></a> <br>
                         Co-organizer <span style="float:right;">2026</span>
                       </li>
                       <li>
+                        <a href="https://compositional-robotics.github.io/" style="color:black;"><strong>IROS 2026 Workshop on Compositional and Modular Learning in the Era of Scaling in Robotics</strong></a> <br>
+                        Co-organizer <span style="float:right;">2026</span>
+                      </li>
+                      <li>
+                        <a href="https://contact-rich.github.io" style="color:black;"><strong>ICRA 2025 Workshop on Learning Meets Model-Based Methods for Contact-Rich Manipulation</strong></a> <br>
+                        Lead Organizer <span style="float:right;">May 2025</span><br>
+                        Sponsored by three companies and three IEEE RAS Technical Committees; attracted over 300 attendees.
+                      </li>
+                      <li>
                         <a href="https://robotics.illinois.edu/robotics-seminar-series/" style="color:black;"><strong>Robotics Seminar @ Illinois</strong></a> <br>
-                        Organizer <span style="float:right;">August 2023 - May 2025</span>
+                        Student Co-Organizer <span style="float:right;">August 2023 - May 2025</span>
                       </li>
                       <li>
                         <strong>Coordinated Science Laboratory Student Conference</strong> <br>
-                        Organizer <span style="float:right;">2024</span>
+                        Reception Chair <span style="float:right;">2024</span>
                       </li>
                     </ul>
                   </td>
@@ -1394,6 +1520,7 @@
                     <ul>
                       <li><strong>Session Chair:</strong>
                         <ul>
+                          <li>ICRA - IEEE International Conference on Robotics and Automation, 2025 (Language-Guided Manipulation)</li>
                           <li>CASE - IEEE Conference on Automation Science and Engineering, 2023</li>
                         </ul>
                       </li>
