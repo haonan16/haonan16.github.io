@@ -26,6 +26,11 @@
         // Initialize: show selected publications by default
         showSelected();
 
+        // Build the mailto link at load time so the address is not in the page source as plain text.
+        document.querySelectorAll('.email-link').forEach(function(link) {
+          link.href = 'mailto:' + link.dataset.user + '@' + link.dataset.domain;
+        });
+
         // Load and play publication demos only while their entries are in view.
         const videos = document.querySelectorAll('.pub-item video');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -140,6 +145,7 @@
                   <img style="width:100%;max-width:100%;object-fit:cover;" alt="profile photo" src="images/HaonanChen.JPG" class="hoverZoomLink">
                 </a>
                 <nav class="profile-links" aria-label="Documents and profiles">
+                  <a href="#home" class="email-link" data-user="haonan_chen" data-domain="seas.harvard.edu"><i class="fa-regular fa-envelope" aria-hidden="true"></i>Email</a>
                   <a href="data/CV_HaonanChen.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>CV</a>
                   <a href="data/research_statement.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Research Statement</a>
                   <a href="https://scholar.google.com/citations?user=SomOgNIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
@@ -171,11 +177,8 @@
                   <li><b class="research-label">Composing Multimodal Robot Behavior:</b> Combining independently learned sensory policies, motion, task constraints, and contact feedback to enable generalizable manipulation.</li>
                 </ul>
                 <p>
-                  I welcome collaborations in robotics and machine learning. Please feel free to reach out by email.
-                </p>
-                <p class="contact-line">
-                  haonan_chen [at] seas (dot) harvard (dot) edu &nbsp;/&nbsp;
-                  haonan [at] cs (dot) stanford (dot) edu
+                  I'm always open to collaborations in robotics and machine learning. Please feel free to drop me an email at
+                  <span class="email">haonan_chen [at] seas (dot) harvard (dot) edu</span>.
                 </p>
               </td>
             </tr>
@@ -218,7 +221,7 @@
                     <li>[2026/11] I maintain <a href="https://compositional-robot.github.io" target="_blank" rel="noopener noreferrer">Awesome Compositional Robot Learning</a>, a community reading list on compositional robot learning.</li>
                     <li>[2026/11] I gave a talk on "Multimodal Compositional Robot Learning" at the <a href="https://calendars.illinois.edu/detail/7046?eventId=33567407" target="_blank" rel="noopener noreferrer">Machine Learning Seminar at UIUC</a></li>
                     <li>[2026/11] I was selected as an <strong>Outstanding Reviewer</strong> for <strong>CoRL 2026</strong>.</li>
-                    <li>[2026/09] I am co-organizing the <a href="https://compogen-robotics.github.io/corl2026/" target="_blank" rel="noopener noreferrer">CoRL 2026 Workshop on Compositional Generalization for Real-World Robot Learning</a></li>
+                    <li>[2026/09] I am the lead organizer of the <a href="https://compogen-robotics.github.io/corl2026/" target="_blank" rel="noopener noreferrer">CoRL 2026 Workshop on Compositional Generalization for Real-World Robot Learning</a></li>
                     <li>[2026/09] I am co-organizing the <a href="https://bimanual-tool.github.io/" target="_blank" rel="noopener noreferrer">CoRL 2026 Workshop on Bimanual Dexterous Tool Use: From Contact-Rich Execution to Generalist Robot Intelligence</a></li>
                     <li>[2026/09] I am co-organizing the <a href="https://compositional-robotics.github.io/" target="_blank" rel="noopener noreferrer">IROS 2026 Workshop on Compositional and Modular Learning in the Era of Scaling in Robotics</a></li>
                     <li>[2026/07] I gave a talk on "Multimodal Compositional Robot Learning" at <a href="https://zackory.com/" target="_blank" rel="noopener noreferrer">Professor Zackory Erickson's Group at CMU</a></li>
@@ -825,8 +828,8 @@
             <tr id="paper-policyconsensus" class="pub-item selected-pub">
               <td style="padding:2px 16px;width:25%;vertical-align:top; text-align: center;">
                 <div class="one">
-                  <video width="100%" playsinline="" loop="" preload="none" muted="" style="display: block;">
-                    <source data-src="images/policyconsensus.mp4" type="video/mp4">
+                  <video width="100%" playsinline="" loop="" preload="none" muted="" poster="images/policyconsensus_thumb.jpg" aria-label="Robot manipulating objects using vision and touch" style="display: block;">
+                    <source data-src="images/policyconsensus_thumb.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                   </video>
                 </div>
@@ -1084,8 +1087,8 @@
             <tr id="paper-stowing" class="pub-item selected-pub">
               <td style="padding:2px 16px;width:25%;vertical-align:top; text-align: center;">
                 <div class="one">
-                  <video width="100%" playsinline="" loop="" preload="none" muted="" style="display: block;">
-                    <source data-src="images/stow23.mp4" type="video/mp4">
+                  <video width="100%" playsinline="" loop="" preload="none" muted="" poster="images/stow23_thumb.jpg" aria-label="Robot arm stowing a bottle beside boxes on a shelf" style="display: block;">
+                    <source data-src="images/stow23_thumb.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                   </video>
                 </div>
@@ -1411,7 +1414,7 @@
                       </li>
                       <li>
                         <a href="https://compogen-robotics.github.io/corl2026/" style="color:black;"><strong>CoRL 2026 Workshop on Compositional Generalization for Real-World Robot Learning</strong></a> <br>
-                        Co-organizer <span style="float:right;">2026</span>
+                        Lead Organizer <span style="float:right;">2026</span>
                       </li>
                       <li>
                         <a href="https://compositional-robotics.github.io/" style="color:black;"><strong>IROS 2026 Workshop on Compositional and Modular Learning in the Era of Scaling in Robotics</strong></a> <br>

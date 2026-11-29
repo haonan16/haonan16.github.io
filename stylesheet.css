@@ -405,9 +405,9 @@ body {
 /* Container improvements for larger screens */
 @media (min-width: 1201px) {
   table.page {
-    max-width: 1200px !important;
+    max-width: 1000px !important;
     margin: 0 auto;
-    padding: 40px 60px;
+    padding: 40px 40px;
   }
 }
 
@@ -665,3 +665,7 @@ body {
 
 /* Publication demo videos share one frame shape so cards stay the same height. */
 .one video { aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* Keep each obfuscated address on one line when the sentence wraps. */
+.email { white-space: nowrap; }
+@media (max-width: 480px) { .email { white-space: normal; } }
