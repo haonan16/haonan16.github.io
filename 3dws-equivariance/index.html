@@ -2,270 +2,304 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D Equivariant World Model: Scene-Level C4</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
 <style>
-html, body { margin:0; height:100%; background:#0E1626; overflow:hidden; }
+html, body { margin:0; height:100%; background:#FFFFFF; overflow:hidden; }
 #stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:0 0; }
 #stage > section { position:absolute; inset:0; width:1920px; height:1080px; display:none; overflow:hidden; }
-#stage > section.on { display:block; }
+#stage > section.on { display:flex; flex-direction:column; }
 .arrow { font-size:48px; color:#CFCBC0; }
-#nav { position:fixed; bottom:10px; left:50%; transform:translateX(-50%); color:#9AA4B5; font:14px Inter, Arial, sans-serif; user-select:none; }
-#nav button { background:none; border:1px solid #39465E; color:#C9D3E3; border-radius:6px; padding:4px 12px; margin:0 6px; cursor:pointer; }
+#nav { position:fixed; bottom:10px; left:50%; transform:translateX(-50%); color:#6B6B6B; font:14px Inter, Arial, sans-serif; user-select:none; }
+#nav button { background:none; border:1px solid #DADADA; color:#1A1A1A; border-radius:6px; padding:4px 12px; margin:0 6px; cursor:pointer; }
+/* Talk style: white page, one idea per slide, title top-left with a dark-red keyword, chart + TLDR on result slides.
+   One family (Inter), three sizes: 52 title / 32 body / 24 caption. */
 :root {
-  --ink: #14213D;
-  --paper: #F7F6F2;
-  --paper2: #ECEAE3;
-  --muted: #4A5568;
-  --line: #CFCBC0;
+  --ink: #1A1A1A;
+  --muted: #6B6B6B;
+  --faint: #C9C9C9;
+  --line: #DADADA;
+  --kw: #A3242A;
   --accent: #C8551B;
-  --accent-soft: #F6E3D6;
-  --cool: #2F5F98;
-  --base: #6B7280;
-  --rotaug: #2F5F98;
-  --fa: #D9822B;
-  --gconv: #A8401A;
 }
-
 section {
-  padding: 128px;
-  background: var(--paper);
+  padding: 72px 112px;
+  background: #FFFFFF;
   color: var(--ink);
   font-family: 'Inter', Arial, sans-serif;
   font-size: 32px;
   line-height: 1.35;
   box-sizing: border-box;
-  counter-increment: page;
 }
-section.dark { background: var(--ink); color: var(--paper); }
-section.alt { background: var(--paper2); }
-
-h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
-h1 { font-size: 96px; font-weight: 600; line-height: 1.05; letter-spacing: -1px; }
-h2 { font-size: 60px; font-weight: 600; line-height: 1.1; letter-spacing: -0.5px; }
-h3 { font-size: 32px; font-weight: 600; line-height: 1.2; }
+h1, h2, h3 { font-family: 'Inter', Arial, sans-serif; margin: 0; font-weight: 600; letter-spacing: -0.5px; }
+h1 { font-size: 72px; line-height: 1.1; }
+h2 { font-size: 52px; line-height: 1.15; }
+h3 { font-size: 32px; }
 p { margin: 0; }
-
-.eyebrow { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--accent); margin-bottom: 20px; }
-section.dark .eyebrow { color: #F0A070; }
-.sub { font-size: 32px; color: var(--muted); margin-top: 28px; }
-section.dark .sub { color: #C9D3E3; }
-.body { font-size: 32px; color: var(--muted); }
+.kw { color: var(--kw); }
 .small { font-size: 24px; color: var(--muted); }
-section.dark .small { color: #C9D3E3; }
+.body { font-size: 32px; color: var(--ink); }
 
-.takeaway { position: absolute; left: 128px; bottom: 72px; width: 1664px; box-sizing: border-box; padding: 18px 28px; background: var(--accent-soft); border-left: 8px solid var(--accent); font-size: 32px; color: var(--ink); }
-.pageno { position: absolute; right: 64px; bottom: 32px; width: 80px; text-align: right; font-size: 24px; color: var(--muted); }
+/* section divider: one phrase, centred */
+section:not(.divider) { display: flex; flex-direction: column; }
+.main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+section.divider { display: flex; align-items: center; justify-content: center; }
+section.divider h2 { font-size: 72px; color: var(--kw); text-align: center; }
 
+/* media */
+.vid { display: block; border-radius: 8px; }
+.fig { display: block; }
+.vidrow { display: flex; margin-top: 12px; }
+.vidrow p { flex: 1; font-size: 24px; color: var(--muted); text-align: center; }
+.vidrow p.us { color: var(--kw); font-weight: 600; }
+.center { display: flex; flex-direction: column; align-items: center; }
+
+/* chart + TLDR */
+.split { display: flex; gap: 56px; align-items: center; }
+.tldr { flex: 1; font-size: 36px; line-height: 1.45; }
+.tldr .t { color: var(--kw); font-weight: 600; }
+.tldr b { color: var(--kw); font-weight: 600; }
+
+/* box diagrams */
+.flow { display: flex; align-items: center; justify-content: center; gap: 28px; }
+.box { border-radius: 14px; padding: 26px 34px; font-size: 32px; font-weight: 600; text-align: center; }
+.box.wm { background: #E8875A; color: #FFFFFF; }
+.box.io { color: var(--ink); font-weight: 400; padding: 0; }
+.arrow { font-size: 40px; color: var(--muted); }
+.steps { display: flex; gap: 48px; justify-content: center; }
+.step { width: 520px; border-top: 6px solid var(--faint); padding-top: 22px; color: var(--faint); }
+.step h3 { color: inherit; }
+.step p { font-size: 28px; margin-top: 10px; color: inherit; }
+.step.on { border-color: var(--kw); color: var(--ink); }
+.step.on h3 { color: var(--kw); }
+.step.done { border-color: var(--ink); color: var(--muted); }
+
+/* numbers */
+.num { font-size: 52px; font-weight: 600; line-height: 1; color: var(--ink); }
+.num.bad { color: var(--accent); }
+.num.good { color: var(--kw); }
+
+/* cards (backup slides) */
 .row { display: flex; gap: 48px; }
 .col { display: flex; flex-direction: column; gap: 20px; }
-.card { background: #FFFFFF; border: 2px solid var(--line); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-section.alt .card { background: var(--paper); }
-.card .label { font-size: 24px; font-weight: 600; letter-spacing: 2px; color: var(--accent); }
-.card .text { font-size: 24px; color: var(--muted); }
 
-.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 60px; font-weight: 600; line-height: 1; color: var(--accent); }
-.big.cool { color: var(--cool); }
-.big.muted { color: var(--base); }
+/* results tables */
+table.res { border-collapse: collapse; font-size: 24px; color: var(--ink); width: 100%; }
+table.res th { font-weight: 600; color: var(--muted); text-align: right; padding: 10px 16px; border-bottom: 2px solid var(--ink); }
+table.res th:first-child, table.res td:first-child { text-align: left; }
+table.res td { text-align: right; padding: 12px 16px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+table.res tr.ours td { color: var(--kw); font-weight: 600; }
+table.res .grp { text-align: center; border-bottom: 1px solid var(--line); }
+table.res b { font-weight: 600; }
 
-.fig { border-radius: 12px; border: 2px solid var(--line); background: #FFFFFF; }
-
-.chip { font-size: 24px; font-weight: 600; padding: 6px 16px; border-radius: 999px; color: #FFFFFF; }
-.chip.base { background: var(--base); }
-.chip.rotaug { background: var(--rotaug); }
-.chip.fa { background: var(--fa); color: var(--ink); }
-.chip.gconv { background: var(--gconv); }
-
-.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 140ms); }
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-
-/* v2: three text sizes per slide (60 title / 32 body / 24 caption), two families (Space Grotesk, Inter) */
-.vidrow { display:flex; gap:0; margin-top:8px; }
-.vidrow p { flex:1; font-size:24px; color: var(--muted); }
-section.dark .vidrow p { color:#C9D3E3; }
-.vid { display:block; border-radius:12px; }
-.num { font-family:'Space Grotesk', Arial, sans-serif; font-size:60px; font-weight:600; line-height:1; color: var(--ink); }
-.num.bad { color: var(--accent); }
-.num.good { color: var(--gconv); }
-section.dark .num { color: var(--paper); }
-section.dark .num.bad { color:#F0A070; }
+.rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
 </style></head>
 <body>
 <div id="stage">
-<section id="cover" class="dark" data-transition="fade">
-<div style="display:flex; flex-direction:column; justify-content:center; height:824px; gap:0">
-<p class="eyebrow">3D EQUIVARIANT WORLD MODEL · NEXT CHAPTER</p>
-<h1 style="width:1500px">Turn the scene 90°,<br>get the same prediction</h1>
-<p class="sub" style="width:1400px">Making a scene-level 3D world model exactly equivariant to 90° rotations, on PushT and on real recordings</p>
-<p class="small" style="margin-top:72px">Haonan Chen · December 1, 2026</p>
+<section id="cover">
+<h1 style="margin-top:48px">Turn the scene 90°,<br>get the <span class="kw">same</span> prediction</h1>
+<div class="main">
+<p class="body" style="margin-top:28px; color:#6B6B6B">Equivariant 3D world models for robot manipulation</p>
+<video src="assets/s3_released_vs_equiv_k1_ep106.mp4" poster="assets/s3_released_vs_equiv_k1_ep106_step40.png" aria-label="Turned PushT scene: ground truth, 3DWS (block smeared), ours (matches)" class="vid" style="width:1696px; height:361px; object-fit:contain; margin:56px auto 0" muted loop playsinline></video>
+<p class="small" style="margin-top:36px">Haonan Chen · December 1, 2026</p>
 </div>
 
 </section>
-<section id="pipeline">
-<p class="eyebrow">METHOD</p>
-<h2>The world model predicts in a 3D latent grid</h2>
-<div style="display:flex; align-items:stretch; gap:20px; margin-top:64px">
-<div class="card rise" style="--i:0"><p class="label">1 · OBSERVE</p><h3>RGB-D cameras</h3><p class="text">Fused into one point cloud in the robot frame</p></div>
-<div style="display:flex; align-items:center"><span class="arrow" aria-hidden="true">&#8594;</span></div>
-<div class="card rise" style="--i:1"><p class="label">2 · ENCODE</p><h3>Sparse-conv VAE</h3><p class="text">Latent grid: 8 channels × 16 × 64 × 64 voxels</p></div>
-<div style="display:flex; align-items:center"><span class="arrow" aria-hidden="true">&#8594;</span></div>
-<div class="card rise" style="--i:2; border-color:#C8551B"><p class="label">3 · PREDICT</p><h3>3D U-Net dynamics</h3><p class="text">History + robot actions → next latent, rolled out step by step</p></div>
-<div style="display:flex; align-items:center"><span class="arrow" aria-hidden="true">&#8594;</span></div>
-<div class="card rise" style="--i:3"><p class="label">4 · DECODE</p><h3>Occupancy + splats</h3><p class="text">3D occupancy and rendered camera views</p></div>
+<section id="wm">
+<h2>A <span class="kw">3D</span> world model predicts the next scene</h2>
+<div class="main">
+<div class="flow">
+<div class="col" style="gap:40px"><p class="box io">current 3D scene</p><p class="box io">robot action</p></div>
+<p class="arrow">&#8594;</p><p class="box wm">World Model</p><p class="arrow">&#8594;</p><p class="box io">next 3D scene</p>
 </div>
-<p class="body" style="margin-top:48px">We change only step 3. The VAE is the released PushT checkpoint, frozen, so every dynamics model reads and writes the same latents.</p>
-<p class="takeaway">Equivariance is added to the 12.5 M-parameter dynamics model; encoder and decoder stay fixed.</p>
-
-</section>
-<section id="orig" class="dark">
-<p class="eyebrow">1 · THE STARTING POINT</p>
-<h2>3DWS predicts PushT well: 40 steps ahead, the block lands in place</h2>
-<video src="assets/s1_released_k0_ep106.mp4" poster="assets/s1_released_k0_ep106_step40.png" aria-label="Side-by-side 40-step rollout on a held-out PushT episode: ground truth on the left, the released 3DWS model on the right; the pink T-block and both arms match closely" class="vid" style="width:1328px; height:423px; object-fit:contain; margin-top:48px" muted loop playsinline></video>
-<div class="vidrow" style="width:1328px"><p>Ground truth</p><p>3DWS released model (prediction)</p></div>
-<div style="position:absolute; right:128px; top:420px; width:300px" class="col">
-<p class="num">0.68</p><p class="small">object IoU at step 40, held-out episodes</p>
+<p class="small" style="text-align:center; margin-top:120px">3D World Simulator (3DWS): RGB-D cameras → 3D latent grid → 3D U-Net dynamics → decoded 3D scene</p>
 </div>
 
 </section>
-<section id="rot" class="dark">
-<p class="eyebrow">2 · THE PROBLEM</p>
-<h2>Turn the same scene 90° and the same model loses the block</h2>
-<video src="assets/s2_released_k1_ep106.mp4" poster="assets/s2_released_k1_ep106_step40.png" aria-label="The same episode with the whole scene and actions turned 90 degrees before prediction, shown turned back: ground truth on the left; the released 3DWS model on the right smears the T-block into blobs and loses both arms" class="vid" style="width:1328px; height:423px; object-fit:contain; margin-top:48px" muted loop playsinline></video>
-<div class="vidrow" style="width:1328px"><p>Ground truth</p><p>3DWS released, scene turned 90° (shown turned back)</p></div>
-<div style="position:absolute; right:128px; top:420px; width:300px" class="col">
-<p class="num bad">0.68 → 0.09</p><p class="small">object IoU at step 40, original vs turned</p>
+<section id="orig">
+<h2>3DWS predicts PushT <span class="kw">well</span></h2>
+<div class="main">
+<video src="assets/s1_released_k0_ep106.mp4" poster="assets/s1_released_k0_ep106_step40.png" aria-label="40-step PushT rollout: ground truth and the released 3DWS prediction match" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>3DWS prediction</p></div>
+<p class="small" style="text-align:center; margin-top:40px">Object IoU after 40 steps: 0.68</p>
+</div>
+
+</section>
+<section id="rot">
+<h2>Turn the scene 90°, and it <span class="kw">fails</span></h2>
+<div class="main">
+<video src="assets/s2_released_k1_ep106.mp4" poster="assets/s2_released_k1_ep106_step40.png" aria-label="Same episode, scene turned 90 degrees: 3DWS smears the block and loses both arms" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>3DWS, scene turned 90°</p></div>
+<p class="small" style="text-align:center; margin-top:40px">Object IoU after 40 steps: 0.68 → 0.09</p>
 </div>
 
 </section>
 <section id="longer">
-<p class="eyebrow">3 · IS IT UNDER-TRAINED?</p>
-<h2>Training longer does not help: the turned scene stays near zero</h2>
-<div style="display:flex; justify-content:center; margin-top:40px">
-<img src="assets/c_longer.png" alt="Bar chart: baseline object IoU at step 40 after 50 to 500 training epochs. Original orientation rises with training; the turned scene stays near zero at every epoch." style="width:1500px; height:600px; object-fit:contain">
+<h2>Training longer <span class="kw">doesn’t help</span></h2>
+<div class="main"><div class="split"><img src="assets/c_longer.png" alt="Baseline IoU over training: original rises 0.32 to 0.54; turned stays 0.04 to 0.07" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>More epochs improve only the <b>original</b> orientation.<br><br>Turned scenes stay near <b>0.05</b>: the training data never shows them.</p></div></div>
 </div>
-<p class="takeaway">More epochs improve the original orientation only. The training data never shows a turned scene, so there is nothing to learn it from.</p>
 
 </section>
-<section id="rotaug" class="alt">
-<p class="eyebrow">4 · THE STANDARD FIX</p>
-<h2>Rotation augmentation fixes the turned scene, but costs accuracy</h2>
-<div class="row" style="margin-top:40px; align-items:center">
-<img src="assets/c_rotaug.png" alt="Bar chart: object IoU at step 40 for the released model, our retrained baseline and rotation augmentation, original orientation vs turned 90 degrees. Rotation augmentation is similar in both orientations but lower than the baseline on the original orientation." style="width:1100px; height:600px; object-fit:contain">
-<div class="col" style="flex:1">
-<h3>Train on randomly turned copies</h3>
-<p class="body">The network must learn all four orientations from data, with the same capacity.</p>
+<section id="rotaug">
+<h2>Augmentation helps, but <span class="kw">costs accuracy</span></h2>
+<div class="main"><div class="split"><img src="assets/c_rotaug.png" alt="3DWS, baseline and rotation augmentation, original vs turned" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Training on turned copies <b>recovers</b> turned scenes.<br><br>But the original orientation drops <b>0.54 → 0.47</b>.</p></div></div>
 </div>
-</div>
-<p class="takeaway">Augmentation buys robustness by spending capacity: the original orientation drops from 0.54 to 0.47.</p>
 
 </section>
-<section id="how">
-<p class="eyebrow">5 · OUR METHOD</p>
-<h2>We build the symmetry into the dynamics model</h2>
-<p class="body" style="margin-top:24px">Goal: turning the input turns the prediction, by construction.  <span style="font-family:'Space Grotesk', Arial, sans-serif; font-weight:600; color:#14213D">f( g·z , g·a ) = g · f( z , a )</span></p>
-<div class="row" style="margin-top:48px">
-<div class="card rise" style="--i:0"><p class="label">1 · TURN THE 3D GRID</p><h3>Quarter turns of the latent</h3><p class="text">The 64 × 64 horizontal plane rotates by 90° steps; height and channels stay.</p></div>
-<div class="card rise" style="--i:1"><p class="label">2 · TURN THE ACTIONS</p><h3>Robot commands turn too</h3><p class="text">Gripper positions rotate about the workspace centre; yaw shifts by 90° per turn.</p></div>
-<div class="card rise" style="--i:2; border-color:#A8401A"><p class="label" style="color:#A8401A">3 · EQUIVARIANT CONVOLUTION</p><h3>Every filter in four orientations</h3><p class="text">Each filter is shared across its four turned copies, so every layer turns its output with its input.</p></div>
-</div>
-<p class="takeaway">One push learned in one orientation is learned in all four. Same encoder and decoder; only the dynamics changes (11.6 M parameters).</p>
+<section id="div-method" class="divider">
+<h2>Build the symmetry <br>into the model</h2>
 
 </section>
-<section id="ours-video" class="dark">
-<p class="eyebrow">6 · RESULT</p>
-<h2>Turned scene: ours predicts what 3DWS cannot</h2>
-<video src="assets/s3_released_vs_equiv_k1_ep106.mp4" poster="assets/s3_released_vs_equiv_k1_ep106_step40.png" aria-label="Scene turned 90 degrees, shown turned back: ground truth, released 3DWS (block smeared into blobs, arms lost) and our equivariant model (block and arms match the ground truth)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:56px" muted loop playsinline></video>
-<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>3DWS released</p><p style="color:#F0A070">Ours: equivariant conv</p></div>
-<p class="sub" style="margin-top:56px">Same history and actions, turned 90°; every panel turned back for display.</p>
+<section id="how0">
+<h2>Turning the scene should <span class="kw">turn the prediction</span></h2>
+<div class="main">
+<div class="flow">
+<div class="col" style="gap:40px"><p class="box io">turned scene</p><p class="box io">turned action</p></div>
+<p class="arrow">&#8594;</p><p class="box wm">World Model</p><p class="arrow">&#8594;</p><p class="box io">turned next scene</p>
+</div>
+<p class="body" style="text-align:center; margin-top:120px; color:#6B6B6B">f( g·scene , g·action ) = g · f( scene , action )</p>
+</div>
 
 </section>
-<section id="ours" class="alt">
-<p class="eyebrow">6 · RESULT</p>
-<h2>Equivariant conv: identical in every orientation, and the most accurate</h2>
-<div style="display:flex; justify-content:center; margin-top:36px">
-<img src="assets/c_ours.png" alt="Bar chart: object IoU at step 40, original vs turned 90 degrees, for 3DWS released, baseline, rotation augmentation, frame averaging and equivariant conv. Equivariant conv has the same high value in both orientations." style="width:1500px; height:600px; object-fit:contain">
+<section id="how1">
+<h2>How: <span class="kw">three</span> changes</h2>
+<div class="main"><div class="steps" style="margin-top:0"><div class="step on"><h3>1. Turn the 3D grid</h3><p>quarter turns of the latent scene</p></div><div class="step "><h3>2. Turn the robot actions</h3><p>positions about the workspace centre; yaw shifts by 90°</p></div><div class="step "><h3>3. Equivariant convolutions</h3><p>every filter in four orientations, shared weights</p></div></div>
 </div>
-<p class="takeaway">Equivariant conv beats our retrained baseline even when nothing is turned (0.61 vs 0.54), and keeps it when turned.</p>
 
 </section>
-<section id="res-data" class="alt">
-<p class="eyebrow">SIMULATION · PUSHT · STEP 40</p>
-<h2>Equivariant conv leads at every data size, even without turning</h2>
-<div style="display:flex; justify-content:center; margin-top:28px">
-<img src="assets/data_iou_h40.png" alt="Object IoU at step 40 versus training episodes (25, 50, 200), original orientation (left) and turned scene (right). Equivariant conv is highest everywhere: 0.44, 0.51, 0.61. On the original orientation the baseline gets 0.31, 0.39, 0.54; on turned scenes the baseline stays near 0.05." class="fig" style="width:1450px; height:580px; object-fit:contain; border:none">
+<section id="how2">
+<h2>How: <span class="kw">three</span> changes</h2>
+<div class="main"><div class="steps" style="margin-top:0"><div class="step done"><h3>1. Turn the 3D grid</h3><p>quarter turns of the latent scene</p></div><div class="step on"><h3>2. Turn the robot actions</h3><p>positions about the workspace centre; yaw shifts by 90°</p></div><div class="step "><h3>3. Equivariant convolutions</h3><p>every filter in four orientations, shared weights</p></div></div>
 </div>
-<p class="takeaway">With 50 episodes, equivariant conv (0.51) already matches the baseline trained on 200 (0.54) on the original orientation.</p>
 
 </section>
-<section id="real-intro" class="alt">
-<p class="eyebrow">REAL RECORDINGS</p>
-<h2>Real pushing data from our own rig</h2>
-<div class="row" style="margin-top:48px; align-items:flex-start">
-<img src="assets/ep_frames.png" alt="Twelve frames of one push_t_3cam episode: the base, side and front cameras (rows) at four moments (columns), showing a green-fingered gripper pushing a red T-block toward a blue T outline" class="fig" style="width:960px; height:540px; object-fit:contain">
-<div class="col" style="flex:1">
-<div class="card rise" style="--i:0"><p class="label">PUSH_T_3CAM (YANDONG)</p><p class="text">73 episodes: 37 expert, 36 exploratory</p><p class="text">3 RGB-D cameras, 320 × 240 at 10 Hz</p><p class="text">One 6-DoF arm pushes a red T onto a blue outline</p></div>
-<div class="card rise" style="--i:1; border-color:#C8551B"><p class="label">CALIBRATION</p><p class="text">Robot hand-eye calibration (Ashley) and our fit from the recordings agree within 1–2 cm</p></div>
+<section id="how3">
+<h2>How: <span class="kw">three</span> changes</h2>
+<div class="main"><div class="steps" style="margin-top:0"><div class="step done"><h3>1. Turn the 3D grid</h3><p>quarter turns of the latent scene</p></div><div class="step done"><h3>2. Turn the robot actions</h3><p>positions about the workspace centre; yaw shifts by 90°</p></div><div class="step on"><h3>3. Equivariant convolutions</h3><p>every filter in four orientations, shared weights</p></div></div>
 </div>
-</div>
-<p class="takeaway">Same question as in simulation: what happens when the real scene is turned 90°?</p>
 
 </section>
-<section id="real-fused" class="alt">
-<p class="eyebrow">REAL RECORDINGS</p>
-<h2>The three cameras now fuse into one scene in the robot’s frame</h2>
-<div class="row" style="margin-top:44px; align-items:center">
-<img src="assets/fused_world.png" alt="Fused point cloud of the three cameras: top view and side view in world coordinates, with the 3D grid bounds; the table is flat at height zero, the red T, blue outline and gripper line up, and the recorded end-effector position lands on the green pads" class="fig" style="width:1100px; height:400px; object-fit:contain">
-<div class="col" style="flex:1">
-<div class="card rise" style="--i:0"><p class="label">CHECKS</p><p class="text">Table flat at height 0 in all three cameras (within 5 mm)</p><p class="text">Recorded end effector (magenta) lands on the pads</p></div>
-<div class="card rise" style="--i:1"><p class="label">STATUS</p><p class="text">All 73 episodes converted; same frozen VAE, four dynamics models trained</p></div>
+<section id="ours-video">
+<h2>Turned scene: ours <span class="kw">still works</span></h2>
+<div class="main">
+<video src="assets/s3_released_vs_equiv_k1_ep106.mp4" poster="assets/s3_released_vs_equiv_k1_ep106_step40.png" aria-label="Scene turned 90 degrees: ground truth, 3DWS (smeared), ours (matches)" class="vid" style="width:1696px; height:361px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>3DWS</p><p class="us">Ours</p></div>
 </div>
-</div>
-<p class="takeaway">The robot’s own hand-eye calibration confirms our camera-to-robot fit (within 2° and 1–2 cm).</p>
 
 </section>
-<section id="real-res" class="alt">
-<p class="eyebrow">7 · REAL DATA · PUSH_T_3CAM</p>
-<h2>On real recordings, the same picture: ours does not care about orientation</h2>
-<div class="row" style="margin-top:36px; align-items:center">
-<img src="assets/c_lab.png" alt="Bar chart on push_t_3cam: above-table IoU at step 40, original vs turned 90 degrees, for baseline, rotation augmentation and equivariant conv. The baseline collapses when turned; equivariant conv is highest and identical in both orientations." style="width:1100px; height:600px; object-fit:contain">
-<div class="col" style="flex:1; gap:36px">
-<div><p class="num bad">0.68 → 0.05</p><p class="small">baseline, original → turned</p></div>
-<div><p class="num">0.52 → 0.41</p><p class="small">rotation augmentation</p></div>
-<div><p class="num good">0.71 → 0.71</p><p class="small">ours: equivariant conv</p></div>
+<section id="ours">
+<h2>Same in every orientation, and <span class="kw">most accurate</span></h2>
+<div class="main"><div class="split"><img src="assets/c_ours.png" alt="IoU at step 40, original vs turned, five models; ours 0.61 in both" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Ours is <b>identical</b> in both orientations.<br><br>And the most accurate of the models trained the same way: <b>0.61</b> vs 0.54.</p></div></div>
 </div>
-</div>
-<p class="takeaway">68 real training episodes, 5 held-out: equivariant conv is the best model and is unaffected by turning.</p>
 
 </section>
-<section id="real-video" class="alt">
-<p class="eyebrow">7 · REAL DATA · PUSH_T_3CAM</p>
-<h2>Real scene turned 90°: ours keeps the block and the gripper in place</h2>
-<video src="assets/occ5_ep22_k1.mp4" poster="assets/occ5_ep22_k1_step40.png" aria-label="Top-down view of the decoded 3D scene above the table for a held-out real episode, scene turned 90 degrees and shown turned back, 40 steps: ground truth, baseline (the gripper disappears and the T drifts), rotation augmentation (T shifted from the grey ground-truth outline) and ours (matches the outline)" class="vid" style="width:1664px; height:403px; object-fit:contain; margin-top:48px" muted loop playsinline></video>
-<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>Baseline</p><p>Rotation aug.</p><p style="color:#A8401A; font-weight:600">Ours: equivariant conv</p></div>
-<p class="small" style="margin-top:36px">Top-down view of the decoded 3D scene above the table: orange = low (T-block), dark = high (gripper). Grey line: ground-truth outline.</p>
-<p class="takeaway">Same pattern as simulation, now on our own recordings: the baseline loses the gripper, ours tracks both.</p>
+<section id="data">
+<h2>Same accuracy with <span class="kw">4× less data</span></h2>
+<div class="main"><div class="split"><img src="assets/data_iou_h40.png" alt="IoU at step 40 versus training episodes, original and turned" class="fig" style="width:1300px; height:520px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Ours with <b>50</b> episodes ≈ baseline with <b>200</b>.</p></div></div>
+</div>
 
 </section>
-<section id="takeaways" class="dark">
-<p class="eyebrow">WHAT WE LEARNED</p>
-<h2 style="width:1500px">Built-in rotation symmetry makes the 3D world model robust, and more accurate</h2>
-<div class="row" style="margin-top:72px">
-<div class="col rise" style="--i:0; flex:1"><p class="big">0.09 → 0.61</p><p class="small">PushT, turned scene, step 40: 3DWS released vs ours</p></div>
-<div class="col rise" style="--i:1; flex:1"><p class="big">0.05 → 0.71</p><p class="small">Real push_t_3cam, turned scene: baseline vs ours</p></div>
-<div class="col rise" style="--i:2; flex:1"><p class="big">≈ 4× less data</p><p class="small">Ours with 50 episodes ≈ baseline with 200</p></div>
-</div>
-<p class="sub" style="margin-top:72px">Training longer does not close the gap; augmentation closes it at a cost; equivariance closes it for free.</p>
+<section id="div-real" class="divider">
+<h2>Real-world data</h2>
 
 </section>
-<section id="next" class="alt">
-<p class="eyebrow">NEXT</p>
-<h2>From better predictions to a better robot</h2>
-<div class="row" style="margin-top:56px">
-<div class="card rise" style="--i:0"><p class="label">1 · SOLID NUMBERS</p><h3>Seeds and error bars</h3><p class="text">3 seeds on real data (training now); 3DWS metrics: Chamfer, rendered PSNR / LPIPS, 200-step rollouts</p></div>
-<div class="card rise" style="--i:1"><p class="label">2 · ANY ANGLE</p><h3>Beyond quarter turns</h3><p class="text">Test 0–360° in 15° steps; more tasks beyond PushT</p></div>
-<div class="card rise" style="--i:2; border-color:#C8551B"><p class="label">3 · REAL ROBOT</p><h3>Planning on the rig</h3><p class="text">Plan with the world model (MPPI) on push_t_3cam; success rate with goals in unseen orientations</p></div>
+<section id="real-intro">
+<h2>Our own rig: <span class="kw">push_t_3cam</span></h2>
+<div class="main">
+<video src="assets/raw_3cam.mp4" poster="assets/raw_3cam_last.png" aria-label="One recorded expert episode from three RGB-D cameras: the gripper pushes the red T into the blue outline" class="vid" style="width:1696px; height:417px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<p class="small" style="text-align:center; margin-top:40px">73 episodes · 3 RGB-D cameras · 1 arm pushing a T</p>
 </div>
-<p class="takeaway">Key test for the paper: does equivariance raise real-robot success when the goal is turned?</p>
+
+</section>
+<section id="real-fused">
+<h2>Three cameras, <span class="kw">one 3D scene</span></h2>
+<div class="main">
+<img src="assets/fused_world.png" alt="Fused point cloud of the three cameras, top and side view, in the robot frame" class="fig" style="width:1696px; height:617px; object-fit:contain; margin:0 auto">
+<p class="small" style="text-align:center; margin-top:40px">Robot hand-eye calibration agrees within 1–2 cm</p>
+</div>
+
+</section>
+<section id="real-res">
+<h2>Real data: the <span class="kw">same result</span></h2>
+<div class="main"><div class="split"><img src="assets/c_lab.png" alt="push_t_3cam above-table IoU at step 40, original vs turned" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Baseline <b>0.68 → 0.05</b> when turned.<br><br>Ours <b>0.71 → 0.71</b>, and the best model.</p></div></div>
+</div>
+
+</section>
+<section id="real-video">
+<h2>Real scene turned 90°</h2>
+<div class="main">
+<video src="assets/gal_ep50_k1.mp4" poster="assets/gal_ep50_k1_step40.png" aria-label="Real camera frames with each model's predicted 3D scene in cyan: baseline loses the gripper, ours covers gripper and block" class="vid" style="width:1664px; height:338px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1664px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p>Rot. aug.</p><p class="us">Ours</p></div>
+<p class="small" style="text-align:center; margin-top:48px">Real camera image · cyan: predicted 3D scene, 40 steps ahead</p>
+</div>
+
+</section>
+<section id="takeaways">
+<h2>Takeaways</h2>
+<div class="main">
+<div class="tldr" style="flex:0; font-size:44px; line-height:1.7">
+<p>Training longer <b>does not</b> fix a turned scene.</p>
+<p>Augmentation fixes it, <b>at a cost</b> in accuracy.</p>
+<p>Equivariance fixes it <b>for free</b>, with 4× less data.</p>
+<p>Same on <b>real</b> data: 0.05 → 0.71.</p>
+</div>
+</div>
+
+</section>
+<section id="next">
+<h2>Next: a better <span class="kw">robot</span></h2>
+<div class="main">
+<div class="steps">
+<div class="step done"><h3>Seeds + full metrics</h3><p>error bars, Chamfer, 200-step rollouts</p></div>
+<div class="step done"><h3>Any angle, more tasks</h3><p>0–360° in 15° steps</p></div>
+<div class="step on"><h3>Real-robot planning</h3><p>success when the goal is turned</p></div>
+</div>
+</div>
+
+</section>
+<section id="table-pusht">
+
+<h2>All metrics agree</h2>
+<table class="res" style="margin-top:64px">
+<tr><th></th><th class="grp" colspan="3">original orientation</th><th class="grp" colspan="3">scene turned 90°</th></tr>
+<tr><th>model</th><th>object IoU ↑</th><th>centroid err. (mm) ↓</th><th>scene IoU ↑</th><th>object IoU ↑</th><th>centroid err. (mm) ↓</th><th>scene IoU ↑</th></tr>
+<tr><td>3DWS released</td><td><b>0.68</b></td><td><b>6.0</b></td><td>0.86</td><td>0.09</td><td>110</td><td>0.45</td></tr>
+<tr><td>Baseline</td><td>0.54</td><td>10.3</td><td>0.83</td><td>0.06</td><td>140</td><td>0.28</td></tr>
+<tr><td>Rotation aug.</td><td>0.47</td><td>14.0</td><td>0.73</td><td>0.53</td><td>10.2</td><td>0.80</td></tr>
+<tr><td>Frame averaging*</td><td>0.55</td><td>9.8</td><td>0.83</td><td>0.55</td><td>9.8</td><td>0.83</td></tr>
+<tr class="ours"><td>Ours: equivariant conv</td><td>0.61</td><td>7.9</td><td><b>0.87</b></td><td><b>0.61</b></td><td><b>8.0</b></td><td><b>0.87</b></td></tr>
+</table>
+<p class="small" style="margin-top:40px">60 rollouts on 10 held-out episodes, 200 training episodes · * still training</p>
+
+</section>
+<section id="backup-ep0">
+
+<h2>Another episode, turned 90°</h2>
+<video src="assets/s3_released_vs_equiv_k1_ep0.mp4" poster="assets/s3_released_vs_equiv_k1_ep0_step40.png" aria-label="A second held-out PushT episode, scene turned 90 degrees: ground truth, 3DWS (block smeared) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
+<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>3DWS</p><p class="us">Ours</p></div>
+
+</section>
+<section id="backup-180">
+
+<h2>Turned 180°</h2>
+<video src="assets/s5_released_vs_equiv_k2_ep106.mp4" poster="assets/s5_released_vs_equiv_k2_ep106_step40.png" aria-label="Scene turned 180 degrees: ground truth, 3DWS (block breaks apart) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
+<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>3DWS</p><p class="us">Ours</p></div>
+
+</section>
+<section id="backup-all">
+
+<h2>All five models, turned 90°</h2>
+<video src="assets/s4_all_k1_ep106.mp4" poster="assets/s4_all_k1_ep106_step40.png" aria-label="Scene turned 90 degrees, five models side by side: 3DWS and baseline smear the block; augmentation, frame averaging and ours track it" class="vid" style="width:1664px; height:212px; object-fit:contain; margin-top:120px" muted loop playsinline></video>
+<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>3DWS</p><p>Baseline</p><p>Augmentation</p><p>Frame avg.*</p><p class="us">Ours</p></div>
+
+</section>
+<section id="backup-real">
+
+<h2>Two more real episodes, turned 90°</h2>
+<video src="assets/gal_ep65_k1.mp4" poster="assets/gal_ep65_k1_step40.png" aria-label="Held-out real episode, turned 90 degrees: the baseline's predicted block lands far left of the real block; ours sits on it" class="vid" style="width:1664px; height:142px; object-fit:contain; margin-top:56px" muted loop playsinline></video>
+<video src="assets/gal_ep36_k1.mp4" poster="assets/gal_ep36_k1_step40.png" aria-label="Another held-out real episode, turned 90 degrees: baseline prediction misplaced, ours covers gripper and block" class="vid" style="width:1664px; height:348px; object-fit:contain; margin-top:24px" muted loop playsinline></video>
+<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>Baseline</p><p>Augmentation</p><p class="us">Ours</p></div>
 
 </section>
 </div>
