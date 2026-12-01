@@ -131,6 +131,14 @@ table.res b { font-weight: 600; }
 </div>
 
 </section>
+<section id="sees">
+<h2>What the model <span class="kw">sees</span></h2>
+<div class="main">
+<video src="assets/turned_input_pts_ep106.mp4" poster="assets/turned_input_pts_ep106_mid.png" aria-label="The recorded 3D scene and the same scene turned 90 degrees: the T and both arms rotate together" class="vid" style="width:1696px; height:626px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Recorded scene</p><p>Input turned 90°</p></div>
+</div>
+
+</section>
 <section id="rot">
 <h2>Turn the table 90°, and 3DWS <span class="kw">fails</span></h2>
 <div class="main">
@@ -168,19 +176,19 @@ table.res b { font-weight: 600; }
 </section>
 <section id="how1">
 <h2>How: <span class="kw">three</span> changes</h2>
-<div class="main"><img src="assets/how_scene.png" alt="The table seen from above, and the same table turned 90 degrees" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step on"><h3>1. Turn the scene</h3></div><div class="step "><h3>2. Turn the push with it</h3></div><div class="step "><h3>3. Each filter looks 4 ways</h3></div></div>
+<div class="main"><img src="assets/how_scene.png" alt="The table seen from above, and the same table turned 90 degrees" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step on"><h3>1. Turn the scene</h3></div><div class="step "><h3>2. Turn the push with it</h3></div><div class="step "><h3>3. Learn once, use in 4 directions</h3></div></div>
 </div>
 
 </section>
 <section id="how2">
 <h2>How: <span class="kw">three</span> changes</h2>
-<div class="main"><img src="assets/how_push.png" alt="The push arrow turns with the table: right becomes up" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step done"><h3>1. Turn the scene</h3></div><div class="step on"><h3>2. Turn the push with it</h3></div><div class="step "><h3>3. Each filter looks 4 ways</h3></div></div>
+<div class="main"><img src="assets/how_push.png" alt="The push arrow turns with the table: right becomes up" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step done"><h3>1. Turn the scene</h3></div><div class="step on"><h3>2. Turn the push with it</h3></div><div class="step "><h3>3. Learn once, use in 4 directions</h3></div></div>
 </div>
 
 </section>
 <section id="how3">
 <h2>How: <span class="kw">three</span> changes</h2>
-<div class="main"><img src="assets/how_filter.png" alt="One small filter pattern drawn in its four orientations: 0, 90, 180 and 270 degrees" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step done"><h3>1. Turn the scene</h3></div><div class="step done"><h3>2. Turn the push with it</h3></div><div class="step on"><h3>3. Each filter looks 4 ways</h3></div></div>
+<div class="main"><img src="assets/how_filter.png" alt="One learned pattern, and the same pattern turned three more times as free copies" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step done"><h3>1. Turn the scene</h3></div><div class="step done"><h3>2. Turn the push with it</h3></div><div class="step on"><h3>3. Learn once, use in 4 directions</h3></div></div>
 </div>
 
 </section>
@@ -218,7 +226,7 @@ table.res b { font-weight: 600; }
 <section id="real-fused">
 <h2>Three cameras, <span class="kw">one 3D scene</span></h2>
 <div class="main">
-<img src="assets/fused_cloud.png" alt="Fused real point cloud from the three cameras: table, blue target outline, red T block and gripper in 3D" class="fig" style="width:1240px; height:833px; object-fit:contain; margin:0 auto">
+<video src="assets/cloud_ep2_small.mp4" poster="assets/cloud_ep2_mid.png" aria-label="Real point cloud fused from the three cameras over one episode: the gripper pushes the red T into the blue outline" class="vid" style="width:1500px; height:844px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
 </div>
 
 </section>
@@ -229,9 +237,9 @@ table.res b { font-weight: 600; }
 
 </section>
 <section id="real-video">
-<h2>Real data, input turned 90°: <span style="color:#00A3C4">predicted 3D scene</span></h2>
+<h2>Real data, input turned 90°: predicted <span class="kw">3D scene</span></h2>
 <div class="main">
-<video src="assets/main3_ep36_k1.mp4" poster="assets/main3_ep36_k1_step40.png" aria-label="Real camera frames with each model's predicted 3D scene outlined in cyan: the baseline puts the gripper in the wrong place; ours matches the ground-truth outline" class="vid" style="width:1696px; height:476px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<video src="assets/predcloud_ep36.mp4" poster="assets/predcloud_ep36_last.png" aria-label="Predicted 3D scene 40 steps ahead on a held-out real episode: the baseline splits the gripper and misplaces it; ours matches the ground truth" class="vid" style="width:1696px; height:397px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
 <div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
 </div>
 
