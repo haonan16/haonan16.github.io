@@ -93,6 +93,7 @@ table.res b { font-weight: 600; }
 
 .rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+table.res td { white-space: nowrap; }
 
 </style></head>
 <body>
@@ -243,7 +244,7 @@ table.res b { font-weight: 600; }
 <section id="real-video">
 <h2>Real data, input turned 90°: predicted <span class="kw">3D scene</span></h2>
 <div class="main">
-<video src="assets/predvox_ep36.mp4" poster="assets/predvox_ep36_last.png" aria-label="Predicted 3D scene 40 steps ahead on a held-out real episode, drawn as blocks: the baseline tilts and misplaces the gripper and smears the T; ours matches the ground truth" class="vid" style="width:1696px; height:435px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<video src="assets/labvae_splat_ep36_c1_k1.mp4" poster="assets/labvae_splat_ep36_c1_k1_last.png" aria-label="Held-out real episode, input turned 90 degrees, rendered from our camera with a renderer trained on our rig: the baseline loses the gripper and the target and tears the table; ours matches the ground truth" class="vid" style="width:1696px; height:417px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
 <div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
 </div>
 
@@ -279,6 +280,14 @@ table.res b { font-weight: 600; }
 </div>
 
 </section>
+<section id="backup-vox">
+<h2>Real data as <span class="kw">blocks</span></h2>
+<div class="main">
+<video src="assets/predvox_ep36.mp4" poster="assets/predvox_ep36_last.png" aria-label="Predicted 3D scene above the table, drawn as blocks: the baseline tilts and misplaces the gripper and smears the T; ours matches the ground truth" class="vid" style="width:1696px; height:435px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
+</div>
+
+</section>
 <section id="table-pusht">
 
 <h2>All metrics <span class="kw">agree</span></h2>
@@ -302,6 +311,10 @@ table.res b { font-weight: 600; }
 <tr><td>Baseline</td><td>0.67 ± 0.04</td><td>0.56 ± 0.03</td><td>3.1 ± 0.3</td><td>0.03 ± 0.02</td><td>0.03 ± 0.02</td><td>111.5 ± 15.9</td></tr>
 <tr><td>Rotation aug.</td><td>0.51 ± 0.06</td><td>0.42 ± 0.05</td><td>4.2 ± 0.5</td><td>0.43 ± 0.07</td><td>0.35 ± 0.06</td><td>5.3 ± 0.8</td></tr>
 <tr class="ours"><td>Ours: equivariant conv</td><td>0.71 ± 0.00</td><td>0.58 ± 0.00</td><td>2.7 ± 0.1</td><td>0.71 ± 0.00</td><td>0.58 ± 0.00</td><td>2.7 ± 0.1</td></tr>
+<tr><th>Our-rig VAE (1 seed)</th><th></th><th></th><th></th><th></th><th></th><th></th></tr>
+<tr><td>Baseline</td><td>0.62</td><td>0.56</td><td>3.0</td><td>0.02</td><td>0.02</td><td>132.5</td></tr>
+<tr><td>Rotation aug.</td><td>0.37</td><td>0.34</td><td>4.9</td><td>0.38</td><td>0.35</td><td>5.6</td></tr>
+<tr class="ours"><td>Ours: equivariant conv</td><td>0.71</td><td>0.64</td><td>2.4</td><td>0.71</td><td>0.64</td><td>2.4</td></tr>
 </table>
 </div>
 
