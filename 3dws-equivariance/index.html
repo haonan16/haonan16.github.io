@@ -98,11 +98,9 @@ table.res b { font-weight: 600; }
 <body>
 <div id="stage">
 <section id="cover">
-<h1 style="margin-top:48px">Turn the scene 90°,<br>get the <span class="kw">same</span> prediction</h1>
+<h1 style="margin-top:24px"><span class="kw">Equivariant</span> 3D World Models</h1>
 <div class="main">
-<p class="body" style="margin-top:28px; color:#6B6B6B">Equivariant 3D world models for robot manipulation</p>
-<video src="assets/s3_released_vs_equiv_k1_ep106.mp4" poster="assets/s3_released_vs_equiv_k1_ep106_step40.png" aria-label="Turned PushT scene: ground truth, 3DWS (block smeared), ours (matches)" class="vid" style="width:1696px; height:361px; object-fit:contain; margin:56px auto 0" muted loop playsinline></video>
-<p class="small" style="margin-top:36px">Haonan Chen · December 1, 2026</p>
+<video src="assets/cloud_ep2_small.mp4" poster="assets/cloud_ep2_mid.png" aria-label="Real three-camera point cloud of our rig: the gripper pushes a red T into the blue outline" class="vid" style="width:1400px; height:788px; object-fit:contain; margin:40px auto 0" muted loop playsinline></video>
 </div>
 
 </section>
@@ -176,19 +174,19 @@ table.res b { font-weight: 600; }
 </section>
 <section id="how1">
 <h2>How: <span class="kw">three</span> changes</h2>
-<div class="main"><img src="assets/how_scene.png" alt="The table seen from above, and the same table turned 90 degrees" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step on"><h3>1. Turn the scene</h3></div><div class="step "><h3>2. Turn the push with it</h3></div><div class="step "><h3>3. Every learned push works in 4 directions</h3></div></div>
+<div class="main"><img src="assets/how_scene.png" alt="The table seen from above, and the same table turned 90 degrees" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step on"><h3>1. Turn the scene</h3></div><div class="step "><h3>2. Turn the push with it</h3></div><div class="step "><h3>3. Every layer checks 4 directions</h3></div></div>
 </div>
 
 </section>
 <section id="how2">
 <h2>How: <span class="kw">three</span> changes</h2>
-<div class="main"><img src="assets/how_push.png" alt="The push arrow turns with the table: right becomes up" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step done"><h3>1. Turn the scene</h3></div><div class="step on"><h3>2. Turn the push with it</h3></div><div class="step "><h3>3. Every learned push works in 4 directions</h3></div></div>
+<div class="main"><img src="assets/how_push.png" alt="The push arrow turns with the table: right becomes up" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step done"><h3>1. Turn the scene</h3></div><div class="step on"><h3>2. Turn the push with it</h3></div><div class="step "><h3>3. Every layer checks 4 directions</h3></div></div>
 </div>
 
 </section>
 <section id="how3">
 <h2>How: <span class="kw">three</span> changes</h2>
-<div class="main"><img src="assets/how_filter.png" alt="One learned push, gripper pushing the T to the right, and the same push turned up, left and down as free copies with the same parameters" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step done"><h3>1. Turn the scene</h3></div><div class="step done"><h3>2. Turn the push with it</h3></div><div class="step on"><h3>3. Every learned push works in 4 directions</h3></div></div>
+<div class="main"><img src="assets/how_filter.png" alt="Inside one layer: an ordinary layer has one filter for one direction; ours uses the same filter weights turned to 0, 90, 180 and 270 degrees, so it covers four directions; the training data is unchanged" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step done"><h3>1. Turn the scene</h3></div><div class="step done"><h3>2. Turn the push with it</h3></div><div class="step on"><h3>3. Every layer checks 4 directions</h3></div></div>
 </div>
 
 </section>
@@ -239,7 +237,7 @@ table.res b { font-weight: 600; }
 <section id="real-video">
 <h2>Real data, input turned 90°: predicted <span class="kw">3D scene</span></h2>
 <div class="main">
-<video src="assets/predcloud_ep36.mp4" poster="assets/predcloud_ep36_last.png" aria-label="Predicted 3D scene 40 steps ahead on a held-out real episode: the baseline splits the gripper and misplaces it; ours matches the ground truth" class="vid" style="width:1696px; height:397px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<video src="assets/predvox_ep36.mp4" poster="assets/predvox_ep36_last.png" aria-label="Predicted 3D scene 40 steps ahead on a held-out real episode, drawn as blocks: the baseline tilts and misplaces the gripper and smears the T; ours matches the ground truth" class="vid" style="width:1696px; height:435px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
 <div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
 </div>
 
