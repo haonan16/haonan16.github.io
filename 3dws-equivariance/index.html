@@ -234,6 +234,12 @@ table.res b { font-weight: 600; }
 </div>
 
 </section>
+<section id="real-data">
+<h2>Real data: same accuracy with <span class="kw">4× less data</span></h2>
+<div class="main"><div class="split"><img src="assets/c_real_data.png" alt="Real-data above-table IoU at step 40 versus training episodes (17, 34, 68), original and turned; ours with 17 episodes matches the baseline with 68" class="fig" style="width:1300px; height:520px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Ours with <b>17</b> episodes ≈ baseline with all <b>68</b>.<br><br>Turned, the baseline stays near <b>0</b> at every size.</p></div></div>
+</div>
+
+</section>
 <section id="real-video">
 <h2>Real data, input turned 90°: predicted <span class="kw">3D scene</span></h2>
 <div class="main">
@@ -249,7 +255,7 @@ table.res b { font-weight: 600; }
 <p>Training longer <b>does not</b> fix a turned scene.</p>
 <p>Augmentation fixes it, <b>at a cost</b> in accuracy.</p>
 <p>Equivariance fixes it <b>for free</b>, with 4× less data.</p>
-<p>The same holds on <b>real</b> data.</p>
+<p>All of it holds on <b>real</b> data.</p>
 </div>
 </div>
 
