@@ -107,13 +107,12 @@ table.res b { font-weight: 600; }
 
 </section>
 <section id="wm">
-<h2>A <span class="kw">3D</span> world model predicts the next scene</h2>
+<h2>3DWS: a <span class="kw">3D</span> world model predicts the next scene</h2>
 <div class="main">
 <div class="flow">
 <div class="col" style="gap:40px"><p class="box io">current 3D scene</p><p class="box io">robot action</p></div>
 <p class="arrow">&#8594;</p><p class="box wm">World Model</p><p class="arrow">&#8594;</p><p class="box io">next 3D scene</p>
 </div>
-<p class="small" style="text-align:center; margin-top:120px">3D World Simulator (3DWS): RGB-D cameras → 3D latent grid → 3D U-Net dynamics → decoded 3D scene</p>
 </div>
 
 </section>
@@ -122,16 +121,21 @@ table.res b { font-weight: 600; }
 <div class="main">
 <video src="assets/s1_released_k0_ep106.mp4" poster="assets/s1_released_k0_ep106_step40.png" aria-label="40-step PushT rollout: ground truth and the released 3DWS prediction match" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
 <div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>3DWS prediction</p></div>
-<p class="small" style="text-align:center; margin-top:40px">Object IoU after 40 steps: 0.68</p>
+</div>
+
+</section>
+<section id="test">
+<h2>The test: <span class="kw">turn the table</span> 90°</h2>
+<div class="main">
+<img src="assets/how_push.png" alt="Top-down sketch: table with T block and gripper pushing right; turned 90 degrees, the same push points up" class="fig" style="width:1500px; height:600px; object-fit:contain; margin:0 auto">
 </div>
 
 </section>
 <section id="rot">
-<h2>Turn the scene 90°, and it <span class="kw">fails</span></h2>
+<h2>Turn the table 90°, and 3DWS <span class="kw">fails</span></h2>
 <div class="main">
 <video src="assets/s2_released_k1_ep106.mp4" poster="assets/s2_released_k1_ep106_step40.png" aria-label="Same episode, scene turned 90 degrees: 3DWS smears the block and loses both arms" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>3DWS, scene turned 90°</p></div>
-<p class="small" style="text-align:center; margin-top:40px">Object IoU after 40 steps: 0.68 → 0.09</p>
+<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>3DWS, input turned 90°</p></div>
 </div>
 
 </section>
@@ -164,24 +168,24 @@ table.res b { font-weight: 600; }
 </section>
 <section id="how1">
 <h2>How: <span class="kw">three</span> changes</h2>
-<div class="main"><div class="steps" style="margin-top:0"><div class="step on"><h3>1. Turn the 3D grid</h3><p>quarter turns of the latent scene</p></div><div class="step "><h3>2. Turn the robot actions</h3><p>positions about the workspace centre; yaw shifts by 90°</p></div><div class="step "><h3>3. Equivariant convolutions</h3><p>every filter in four orientations, shared weights</p></div></div>
+<div class="main"><img src="assets/how_scene.png" alt="The table seen from above, and the same table turned 90 degrees" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step on"><h3>1. Turn the scene</h3></div><div class="step "><h3>2. Turn the push with it</h3></div><div class="step "><h3>3. Each filter looks 4 ways</h3></div></div>
 </div>
 
 </section>
 <section id="how2">
 <h2>How: <span class="kw">three</span> changes</h2>
-<div class="main"><div class="steps" style="margin-top:0"><div class="step done"><h3>1. Turn the 3D grid</h3><p>quarter turns of the latent scene</p></div><div class="step on"><h3>2. Turn the robot actions</h3><p>positions about the workspace centre; yaw shifts by 90°</p></div><div class="step "><h3>3. Equivariant convolutions</h3><p>every filter in four orientations, shared weights</p></div></div>
+<div class="main"><img src="assets/how_push.png" alt="The push arrow turns with the table: right becomes up" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step done"><h3>1. Turn the scene</h3></div><div class="step on"><h3>2. Turn the push with it</h3></div><div class="step "><h3>3. Each filter looks 4 ways</h3></div></div>
 </div>
 
 </section>
 <section id="how3">
 <h2>How: <span class="kw">three</span> changes</h2>
-<div class="main"><div class="steps" style="margin-top:0"><div class="step done"><h3>1. Turn the 3D grid</h3><p>quarter turns of the latent scene</p></div><div class="step done"><h3>2. Turn the robot actions</h3><p>positions about the workspace centre; yaw shifts by 90°</p></div><div class="step on"><h3>3. Equivariant convolutions</h3><p>every filter in four orientations, shared weights</p></div></div>
+<div class="main"><img src="assets/how_filter.png" alt="One small filter pattern drawn in its four orientations: 0, 90, 180 and 270 degrees" class="fig" style="width:1500px; height:520px; object-fit:contain; margin:0 auto"><div class="steps" style="margin-top:56px"><div class="step done"><h3>1. Turn the scene</h3></div><div class="step done"><h3>2. Turn the push with it</h3></div><div class="step on"><h3>3. Each filter looks 4 ways</h3></div></div>
 </div>
 
 </section>
 <section id="ours-video">
-<h2>Turned scene: ours <span class="kw">still works</span></h2>
+<h2>Input turned 90°: ours <span class="kw">still works</span></h2>
 <div class="main">
 <video src="assets/s3_released_vs_equiv_k1_ep106.mp4" poster="assets/s3_released_vs_equiv_k1_ep106_step40.png" aria-label="Scene turned 90 degrees: ground truth, 3DWS (smeared), ours (matches)" class="vid" style="width:1696px; height:361px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
 <div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>3DWS</p><p class="us">Ours</p></div>
@@ -208,15 +212,13 @@ table.res b { font-weight: 600; }
 <h2>Our own rig: <span class="kw">push_t_3cam</span></h2>
 <div class="main">
 <video src="assets/raw_3cam.mp4" poster="assets/raw_3cam_last.png" aria-label="One recorded expert episode from three RGB-D cameras: the gripper pushes the red T into the blue outline" class="vid" style="width:1696px; height:417px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-<p class="small" style="text-align:center; margin-top:40px">73 episodes · 3 RGB-D cameras · 1 arm pushing a T</p>
 </div>
 
 </section>
 <section id="real-fused">
 <h2>Three cameras, <span class="kw">one 3D scene</span></h2>
 <div class="main">
-<img src="assets/fused_world.png" alt="Fused point cloud of the three cameras, top and side view, in the robot frame" class="fig" style="width:1696px; height:617px; object-fit:contain; margin:0 auto">
-<p class="small" style="text-align:center; margin-top:40px">Robot hand-eye calibration agrees within 1–2 cm</p>
+<img src="assets/fused_cloud.png" alt="Fused real point cloud from the three cameras: table, blue target outline, red T block and gripper in 3D" class="fig" style="width:1240px; height:833px; object-fit:contain; margin:0 auto">
 </div>
 
 </section>
@@ -227,11 +229,10 @@ table.res b { font-weight: 600; }
 
 </section>
 <section id="real-video">
-<h2>Real scene turned 90°</h2>
+<h2>Real data, input turned 90°: <span style="color:#00A3C4">predicted 3D scene</span></h2>
 <div class="main">
-<video src="assets/gal_ep50_k1.mp4" poster="assets/gal_ep50_k1_step40.png" aria-label="Real camera frames with each model's predicted 3D scene in cyan: baseline loses the gripper, ours covers gripper and block" class="vid" style="width:1664px; height:338px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-<div class="vidrow" style="width:1664px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p>Rot. aug.</p><p class="us">Ours</p></div>
-<p class="small" style="text-align:center; margin-top:48px">Real camera image · cyan: predicted 3D scene, 40 steps ahead</p>
+<video src="assets/main3_ep36_k1.mp4" poster="assets/main3_ep36_k1_step40.png" aria-label="Real camera frames with each model's predicted 3D scene outlined in cyan: the baseline puts the gripper in the wrong place; ours matches the ground-truth outline" class="vid" style="width:1696px; height:476px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
 </div>
 
 </section>
@@ -242,7 +243,7 @@ table.res b { font-weight: 600; }
 <p>Training longer <b>does not</b> fix a turned scene.</p>
 <p>Augmentation fixes it, <b>at a cost</b> in accuracy.</p>
 <p>Equivariance fixes it <b>for free</b>, with 4× less data.</p>
-<p>Same on <b>real</b> data: 0.05 → 0.71.</p>
+<p>The same holds on <b>real</b> data.</p>
 </div>
 </div>
 
@@ -251,55 +252,48 @@ table.res b { font-weight: 600; }
 <h2>Next: a better <span class="kw">robot</span></h2>
 <div class="main">
 <div class="steps">
-<div class="step done"><h3>Seeds + full metrics</h3><p>error bars, Chamfer, 200-step rollouts</p></div>
-<div class="step done"><h3>Any angle, more tasks</h3><p>0–360° in 15° steps</p></div>
-<div class="step on"><h3>Real-robot planning</h3><p>success when the goal is turned</p></div>
+<div class="step done"><h3>Seeds + full metrics</h3></div>
+<div class="step done"><h3>Any angle, more tasks</h3></div>
+<div class="step on"><h3>Real-robot planning</h3></div>
 </div>
 </div>
 
 </section>
 <section id="table-pusht">
 
-<h2>All metrics agree</h2>
+<h2>All metrics <span class="kw">agree</span></h2>
 <table class="res" style="margin-top:64px">
-<tr><th></th><th class="grp" colspan="3">original orientation</th><th class="grp" colspan="3">scene turned 90°</th></tr>
+<tr><th></th><th class="grp" colspan="3">original orientation</th><th class="grp" colspan="3">input turned 90°</th></tr>
 <tr><th>model</th><th>object IoU ↑</th><th>centroid err. (mm) ↓</th><th>scene IoU ↑</th><th>object IoU ↑</th><th>centroid err. (mm) ↓</th><th>scene IoU ↑</th></tr>
 <tr><td>3DWS released</td><td><b>0.68</b></td><td><b>6.0</b></td><td>0.86</td><td>0.09</td><td>110</td><td>0.45</td></tr>
 <tr><td>Baseline</td><td>0.54</td><td>10.3</td><td>0.83</td><td>0.06</td><td>140</td><td>0.28</td></tr>
 <tr><td>Rotation aug.</td><td>0.47</td><td>14.0</td><td>0.73</td><td>0.53</td><td>10.2</td><td>0.80</td></tr>
-<tr><td>Frame averaging*</td><td>0.55</td><td>9.8</td><td>0.83</td><td>0.55</td><td>9.8</td><td>0.83</td></tr>
 <tr class="ours"><td>Ours: equivariant conv</td><td>0.61</td><td>7.9</td><td><b>0.87</b></td><td><b>0.61</b></td><td><b>8.0</b></td><td><b>0.87</b></td></tr>
 </table>
-<p class="small" style="margin-top:40px">60 rollouts on 10 held-out episodes, 200 training episodes · * still training</p>
+<p class="small" style="margin-top:40px">60 rollouts on 10 held-out episodes, 200 training episodes</p>
 
 </section>
 <section id="backup-ep0">
 
-<h2>Another episode, turned 90°</h2>
+<h2>Another episode, input turned 90°</h2>
 <video src="assets/s3_released_vs_equiv_k1_ep0.mp4" poster="assets/s3_released_vs_equiv_k1_ep0_step40.png" aria-label="A second held-out PushT episode, scene turned 90 degrees: ground truth, 3DWS (block smeared) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
 <div class="vidrow" style="width:1664px"><p>Ground truth</p><p>3DWS</p><p class="us">Ours</p></div>
 
 </section>
 <section id="backup-180">
 
-<h2>Turned 180°</h2>
+<h2>Input turned 180°</h2>
 <video src="assets/s5_released_vs_equiv_k2_ep106.mp4" poster="assets/s5_released_vs_equiv_k2_ep106_step40.png" aria-label="Scene turned 180 degrees: ground truth, 3DWS (block breaks apart) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
 <div class="vidrow" style="width:1664px"><p>Ground truth</p><p>3DWS</p><p class="us">Ours</p></div>
 
 </section>
-<section id="backup-all">
-
-<h2>All five models, turned 90°</h2>
-<video src="assets/s4_all_k1_ep106.mp4" poster="assets/s4_all_k1_ep106_step40.png" aria-label="Scene turned 90 degrees, five models side by side: 3DWS and baseline smear the block; augmentation, frame averaging and ours track it" class="vid" style="width:1664px; height:212px; object-fit:contain; margin-top:120px" muted loop playsinline></video>
-<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>3DWS</p><p>Baseline</p><p>Augmentation</p><p>Frame avg.*</p><p class="us">Ours</p></div>
-
-</section>
 <section id="backup-real">
-
-<h2>Two more real episodes, turned 90°</h2>
-<video src="assets/gal_ep65_k1.mp4" poster="assets/gal_ep65_k1_step40.png" aria-label="Held-out real episode, turned 90 degrees: the baseline's predicted block lands far left of the real block; ours sits on it" class="vid" style="width:1664px; height:142px; object-fit:contain; margin-top:56px" muted loop playsinline></video>
-<video src="assets/gal_ep36_k1.mp4" poster="assets/gal_ep36_k1_step40.png" aria-label="Another held-out real episode, turned 90 degrees: baseline prediction misplaced, ours covers gripper and block" class="vid" style="width:1664px; height:348px; object-fit:contain; margin-top:24px" muted loop playsinline></video>
-<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>Baseline</p><p>Augmentation</p><p class="us">Ours</p></div>
+<h2>Two more real episodes, input turned 90°</h2>
+<div class="main">
+<video src="assets/gal2_ep22_k1.mp4" poster="assets/gal2_ep22_k1_step40.png" aria-label="Held-out real episode, input turned 90 degrees, four panels: the baseline loses the gripper; augmentation and ours keep gripper and block" class="vid" style="width:1696px; height:299px; object-fit:contain; margin:0 auto" muted loop playsinline></video>
+<video src="assets/gal2_ep65_k1.mp4" poster="assets/gal2_ep65_k1_step40.png" aria-label="Another held-out real episode: the baseline's prediction lands in empty space, away from the block" class="vid" style="width:1696px; height:146px; object-fit:contain; margin:24px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p>Rot. aug.</p><p class="us">Ours</p></div>
+</div>
 
 </section>
 </div>
