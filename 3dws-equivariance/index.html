@@ -230,7 +230,7 @@ table.res b { font-weight: 600; }
 </section>
 <section id="real-res">
 <h2>Real data: the <span class="kw">same result</span></h2>
-<div class="main"><div class="split"><img src="assets/c_lab.png" alt="push_t_3cam above-table IoU at step 40, original vs turned" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Baseline <b>0.68 → 0.05</b> when turned.<br><br>Ours <b>0.71 → 0.71</b>, and the best model.</p></div></div>
+<div class="main"><div class="split"><img src="assets/c_lab.png" alt="push_t_3cam above-table IoU at step 40, original vs turned" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Baseline <b>0.67 → 0.03</b> when turned.<br><br>Ours <b>0.71 → 0.71</b>, the same in all 3 seeds.</p></div></div>
 </div>
 
 </section>
@@ -285,6 +285,19 @@ table.res b { font-weight: 600; }
 <tr class="ours"><td>Ours: equivariant conv</td><td>0.61</td><td>7.9</td><td><b>0.87</b></td><td><b>0.61</b></td><td><b>8.0</b></td><td><b>0.87</b></td></tr>
 </table>
 <p class="small" style="margin-top:40px">60 rollouts on 10 held-out episodes, 200 training episodes</p>
+
+</section>
+<section id="table-real">
+<h2>Real data: all metrics <span class="kw">agree</span></h2>
+<div class="main">
+<table class="res">
+<tr><th></th><th class="grp" colspan="3">original</th><th class="grp" colspan="3">input turned 90°</th></tr>
+<tr><th>model (3 seeds)</th><th>IoU ↑</th><th>IoU vs sensor ↑</th><th>Chamfer vs sensor (mm) ↓</th><th>IoU ↑</th><th>IoU vs sensor ↑</th><th>Chamfer vs sensor (mm) ↓</th></tr>
+<tr><td>Baseline</td><td>0.67 ± 0.04</td><td>0.56 ± 0.03</td><td>3.1 ± 0.3</td><td>0.03 ± 0.02</td><td>0.03 ± 0.02</td><td>111.5 ± 15.9</td></tr>
+<tr><td>Rotation aug.</td><td>0.51 ± 0.06</td><td>0.42 ± 0.05</td><td>4.2 ± 0.5</td><td>0.43 ± 0.07</td><td>0.35 ± 0.06</td><td>5.3 ± 0.8</td></tr>
+<tr class="ours"><td>Ours: equivariant conv</td><td>0.71 ± 0.00</td><td>0.58 ± 0.00</td><td>2.7 ± 0.1</td><td>0.71 ± 0.00</td><td>0.58 ± 0.00</td><td>2.7 ± 0.1</td></tr>
+</table>
+</div>
 
 </section>
 <section id="backup-ep0">
