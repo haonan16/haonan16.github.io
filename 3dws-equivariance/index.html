@@ -116,10 +116,10 @@ table.res td { white-space: nowrap; }
 
 </section>
 <section id="orig">
-<h2>3DWS predicts PushT <span class="kw">well</span></h2>
+<h2>The baseline predicts PushT <span class="kw">well</span></h2>
 <div class="main">
-<video src="assets/s1_released_k0_ep106.mp4" poster="assets/s1_released_k0_ep106_step40.png" aria-label="40-step PushT rollout: ground truth and the released 3DWS prediction match" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>3DWS prediction</p></div>
+<video src="assets/b1_base_k0_ep106.mp4" poster="assets/b1_base_k0_ep106_step40.png" aria-label="40-step PushT rollout: ground truth and the baseline prediction match" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline (3DWS network)</p></div>
 </div>
 
 </section>
@@ -139,10 +139,10 @@ table.res td { white-space: nowrap; }
 
 </section>
 <section id="rot">
-<h2>Turn the table 90°, and 3DWS <span class="kw">fails</span></h2>
+<h2>Turn the table 90°, and the baseline <span class="kw">fails</span></h2>
 <div class="main">
-<video src="assets/s2_released_k1_ep106.mp4" poster="assets/s2_released_k1_ep106_step40.png" aria-label="Same episode, scene turned 90 degrees: 3DWS smears the block and loses both arms" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>3DWS, input turned 90°</p></div>
+<video src="assets/b2_base_k1_ep106.mp4" poster="assets/b2_base_k1_ep106_step40.png" aria-label="Same episode, scene turned 90 degrees: the baseline breaks the block apart and loses both arms" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline, input turned 90°</p></div>
 </div>
 
 </section>
@@ -154,7 +154,7 @@ table.res td { white-space: nowrap; }
 </section>
 <section id="rotaug">
 <h2>Augmentation helps, but <span class="kw">costs accuracy</span></h2>
-<div class="main"><div class="split"><img src="assets/c_rotaug.png" alt="3DWS, baseline and rotation augmentation, original vs turned" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Training on turned copies <b>recovers</b> turned scenes.<br><br>But the original orientation drops <b>0.54 → 0.47</b>.</p></div></div>
+<div class="main"><div class="split"><img src="assets/c_rotaug.png" alt="Baseline and rotation augmentation, original vs turned" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Training on turned copies <b>recovers</b> turned scenes.<br><br>But the original orientation drops <b>0.54 → 0.47</b>.</p></div></div>
 </div>
 
 </section>
@@ -194,14 +194,14 @@ table.res td { white-space: nowrap; }
 <section id="ours-video">
 <h2>Input turned 90°: ours <span class="kw">still works</span></h2>
 <div class="main">
-<video src="assets/s3_released_vs_equiv_k1_ep106.mp4" poster="assets/s3_released_vs_equiv_k1_ep106_step40.png" aria-label="Scene turned 90 degrees: ground truth, 3DWS (smeared), ours (matches)" class="vid" style="width:1696px; height:361px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>3DWS</p><p class="us">Ours</p></div>
+<video src="assets/b3_base_vs_equiv_k1_ep106.mp4" poster="assets/b3_base_vs_equiv_k1_ep106_step40.png" aria-label="Scene turned 90 degrees: ground truth, baseline (block broken apart), ours (matches)" class="vid" style="width:1696px; height:361px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
 </div>
 
 </section>
 <section id="ours">
 <h2>Same in every orientation, and <span class="kw">most accurate</span></h2>
-<div class="main"><div class="split"><img src="assets/c_ours.png" alt="IoU at step 40, original vs turned, five models; ours 0.61 in both" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Ours is <b>identical</b> in both orientations.<br><br>And the most accurate of the models trained the same way: <b>0.61</b> vs 0.54.</p></div></div>
+<div class="main"><div class="split"><img src="assets/c_ours.png" alt="IoU at step 40, original vs turned, three models; ours 0.61 in both" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Ours is <b>identical</b> in both orientations.<br><br>And the most accurate of the models trained the same way: <b>0.61</b> vs 0.54.</p></div></div>
 </div>
 
 </section>
@@ -286,10 +286,9 @@ table.res td { white-space: nowrap; }
 <table class="res" style="margin-top:64px">
 <tr><th></th><th class="grp" colspan="3">original orientation</th><th class="grp" colspan="3">input turned 90°</th></tr>
 <tr><th>model</th><th>object IoU ↑</th><th>centroid err. (mm) ↓</th><th>scene IoU ↑</th><th>object IoU ↑</th><th>centroid err. (mm) ↓</th><th>scene IoU ↑</th></tr>
-<tr><td>3DWS released</td><td><b>0.68</b></td><td><b>6.0</b></td><td>0.86</td><td>0.09</td><td>110</td><td>0.45</td></tr>
 <tr><td>Baseline</td><td>0.54</td><td>10.3</td><td>0.83</td><td>0.06</td><td>140</td><td>0.28</td></tr>
 <tr><td>Rotation aug.</td><td>0.47</td><td>14.0</td><td>0.73</td><td>0.53</td><td>10.2</td><td>0.80</td></tr>
-<tr class="ours"><td>Ours: equivariant conv</td><td>0.61</td><td>7.9</td><td><b>0.87</b></td><td><b>0.61</b></td><td><b>8.0</b></td><td><b>0.87</b></td></tr>
+<tr class="ours"><td>Ours: equivariant conv</td><td><b>0.61</b></td><td><b>7.9</b></td><td><b>0.87</b></td><td><b>0.61</b></td><td><b>8.0</b></td><td><b>0.87</b></td></tr>
 </table>
 <p class="small" style="margin-top:40px">60 rollouts on 10 held-out episodes, 200 training episodes</p>
 
@@ -314,15 +313,15 @@ table.res td { white-space: nowrap; }
 <section id="backup-ep0">
 
 <h2>Another episode, input turned 90°</h2>
-<video src="assets/s3_released_vs_equiv_k1_ep0.mp4" poster="assets/s3_released_vs_equiv_k1_ep0_step40.png" aria-label="A second held-out PushT episode, scene turned 90 degrees: ground truth, 3DWS (block smeared) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
-<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>3DWS</p><p class="us">Ours</p></div>
+<video src="assets/b3_base_vs_equiv_k1_ep0.mp4" poster="assets/b3_base_vs_equiv_k1_ep0_step40.png" aria-label="A second held-out PushT episode, scene turned 90 degrees: ground truth, baseline (block broken apart, arms lost) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
+<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
 
 </section>
 <section id="backup-180">
 
 <h2>Input turned 180°</h2>
-<video src="assets/s5_released_vs_equiv_k2_ep106.mp4" poster="assets/s5_released_vs_equiv_k2_ep106_step40.png" aria-label="Scene turned 180 degrees: ground truth, 3DWS (block breaks apart) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
-<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>3DWS</p><p class="us">Ours</p></div>
+<video src="assets/b5_base_vs_equiv_k2_ep106.mp4" poster="assets/b5_base_vs_equiv_k2_ep106_step40.png" aria-label="Scene turned 180 degrees: ground truth, baseline (block and arms vanish) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
+<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
 
 </section>
 <section id="backup-real">
