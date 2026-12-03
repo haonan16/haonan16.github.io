@@ -115,11 +115,17 @@ table.res td { white-space: nowrap; }
 </div>
 
 </section>
-<section id="orig">
-<h2>The baseline predicts PushT <span class="kw">well</span></h2>
+<section id="real-intro">
+<h2>Our own rig: <span class="kw">push_t_3cam</span></h2>
 <div class="main">
-<video src="assets/b1_base_k0_ep106.mp4" poster="assets/b1_base_k0_ep106_step40.png" aria-label="40-step PushT rollout: ground truth and the baseline prediction match" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline (3DWS network)</p></div>
+<video src="assets/raw_3cam.mp4" poster="assets/raw_3cam_last.png" aria-label="One recorded expert episode from three RGB-D cameras: the gripper pushes the red T into the blue outline" class="vid" style="width:1696px; height:417px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+</div>
+
+</section>
+<section id="real-fused">
+<h2>Three cameras, <span class="kw">one 3D scene</span></h2>
+<div class="main">
+<video src="assets/cloud_ep2_small.mp4" poster="assets/cloud_ep2_mid.png" aria-label="Real point cloud fused from the three cameras over one episode: the gripper pushes the red T into the blue outline" class="vid" style="width:1500px; height:844px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
 </div>
 
 </section>
@@ -130,31 +136,39 @@ table.res td { white-space: nowrap; }
 </div>
 
 </section>
-<section id="sees">
+<section id="r-sees">
 <h2>What the model <span class="kw">sees</span></h2>
 <div class="main">
-<video src="assets/turned_input_pts_ep106.mp4" poster="assets/turned_input_pts_ep106_mid.png" aria-label="The recorded 3D scene and the same scene turned 90 degrees: the T and both arms rotate together" class="vid" style="width:1696px; height:626px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<video src="assets/real_turned_ep36_c.mp4" poster="assets/real_turned_ep36_c_mid.png" aria-label="Our recorded 3D scene and the same scene turned 90 degrees: the T, the target and the gripper rotate together" class="vid" style="width:1696px; height:476px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
 <div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Recorded scene</p><p>Input turned 90°</p></div>
 </div>
 
 </section>
-<section id="rot">
+<section id="r-orig">
+<h2>The baseline predicts our rig <span class="kw">well</span></h2>
+<div class="main">
+<video src="assets/real_base_k0_ep36.mp4" poster="assets/real_base_k0_ep36_last.png" aria-label="40-step rollout on a held-out real episode: ground truth and the baseline prediction match" class="vid" style="width:1400px; height:519px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1400px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline (3DWS network)</p></div>
+</div>
+
+</section>
+<section id="r-rot">
 <h2>Turn the table 90°, and the baseline <span class="kw">fails</span></h2>
 <div class="main">
-<video src="assets/b2_base_k1_ep106.mp4" poster="assets/b2_base_k1_ep106_step40.png" aria-label="Same episode, scene turned 90 degrees: the baseline breaks the block apart and loses both arms" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline, input turned 90°</p></div>
+<video src="assets/real_base_k1_ep36.mp4" poster="assets/real_base_k1_ep36_last.png" aria-label="Same real episode, scene turned 90 degrees: the baseline loses the gripper and the target and deforms the T" class="vid" style="width:1400px; height:519px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1400px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline, input turned 90°</p></div>
 </div>
 
 </section>
-<section id="longer">
+<section id="r-longer">
 <h2>Training longer <span class="kw">doesn’t help</span></h2>
-<div class="main"><div class="split"><img src="assets/c_longer.png" alt="Baseline IoU over training: original rises 0.32 to 0.54; turned stays 0.04 to 0.07" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>More epochs improve only the <b>original</b> orientation.<br><br>Turned scenes stay near <b>0.05</b>: the training data never shows them.</p></div></div>
+<div class="main"><div class="split"><img src="assets/c_real_longer.png" alt="Baseline IoU on our rig over training: original rises 0.17 to 0.68; turned stays 0.00 to 0.05" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>More epochs improve only the <b>original</b> orientation.<br><br>Turned scenes stay near <b>0.04</b>: the training data never shows them.</p></div></div>
 </div>
 
 </section>
-<section id="rotaug">
+<section id="r-rotaug">
 <h2>Augmentation helps, but <span class="kw">costs accuracy</span></h2>
-<div class="main"><div class="split"><img src="assets/c_rotaug.png" alt="Baseline and rotation augmentation, original vs turned" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Training on turned copies <b>recovers</b> turned scenes.<br><br>But the original orientation drops <b>0.54 → 0.47</b>.</p></div></div>
+<div class="main"><div class="split"><img src="assets/c_real_rotaug.png" alt="Baseline and rotation augmentation on our rig, original vs turned, 3 seeds" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Training on turned copies <b>recovers</b> turned scenes.<br><br>But the original orientation drops <b>0.67 → 0.51</b>.</p></div></div>
 </div>
 
 </section>
@@ -191,61 +205,23 @@ table.res td { white-space: nowrap; }
 </div>
 
 </section>
-<section id="ours-video">
+<section id="real-video">
 <h2>Input turned 90°: ours <span class="kw">still works</span></h2>
 <div class="main">
-<video src="assets/b3_base_vs_equiv_k1_ep106.mp4" poster="assets/b3_base_vs_equiv_k1_ep106_step40.png" aria-label="Scene turned 90 degrees: ground truth, baseline (block broken apart), ours (matches)" class="vid" style="width:1696px; height:361px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<video src="assets/labvae_splat_ep36_c1_k1.mp4" poster="assets/labvae_splat_ep36_c1_k1_last.png" aria-label="Held-out real episode, input turned 90 degrees, rendered from our camera with a renderer trained on our rig: the baseline loses the gripper and the target and tears the table; ours matches the ground truth" class="vid" style="width:1696px; height:417px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
 <div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
 </div>
 
 </section>
-<section id="ours">
-<h2>Same in every orientation, and <span class="kw">most accurate</span></h2>
-<div class="main"><div class="split"><img src="assets/c_ours.png" alt="IoU at step 40, original vs turned, three models; ours 0.61 in both" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Ours is <b>identical</b> in both orientations.<br><br>And the most accurate of the models trained the same way: <b>0.61</b> vs 0.54.</p></div></div>
-</div>
-
-</section>
-<section id="data">
-<h2>Same accuracy with <span class="kw">4× less data</span></h2>
-<div class="main"><div class="split"><img src="assets/data_iou_h40.png" alt="IoU at step 40 versus training episodes, original and turned" class="fig" style="width:1300px; height:520px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Ours with <b>50</b> episodes ≈ baseline with <b>200</b>.</p></div></div>
-</div>
-
-</section>
-<section id="div-real" class="divider">
-<h2>Real-world data</h2>
-
-</section>
-<section id="real-intro">
-<h2>Our own rig: <span class="kw">push_t_3cam</span></h2>
-<div class="main">
-<video src="assets/raw_3cam.mp4" poster="assets/raw_3cam_last.png" aria-label="One recorded expert episode from three RGB-D cameras: the gripper pushes the red T into the blue outline" class="vid" style="width:1696px; height:417px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-</div>
-
-</section>
-<section id="real-fused">
-<h2>Three cameras, <span class="kw">one 3D scene</span></h2>
-<div class="main">
-<video src="assets/cloud_ep2_small.mp4" poster="assets/cloud_ep2_mid.png" aria-label="Real point cloud fused from the three cameras over one episode: the gripper pushes the red T into the blue outline" class="vid" style="width:1500px; height:844px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-</div>
-
-</section>
 <section id="real-res">
-<h2>Real data: the <span class="kw">same result</span></h2>
+<h2>Same in every orientation, and <span class="kw">most accurate</span></h2>
 <div class="main"><div class="split"><img src="assets/c_lab.png" alt="push_t_3cam above-table IoU at step 40, original vs turned" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Baseline <b>0.67 → 0.03</b> when turned.<br><br>Ours <b>0.71 → 0.71</b>, the same in all 3 seeds.</p></div></div>
 </div>
 
 </section>
 <section id="real-data">
-<h2>Real data: same accuracy with <span class="kw">4× less data</span></h2>
+<h2>Same accuracy with <span class="kw">4× less data</span></h2>
 <div class="main"><div class="split"><img src="assets/c_real_data_n5.png" alt="Real-data above-table IoU at step 40 versus training episodes (5, 10, 17, 34, 68), original and turned; ours with 5 episodes reaches 0.60, the baseline 0.16" class="fig" style="width:1300px; height:520px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Ours with <b>17</b> episodes ≈ baseline with all <b>68</b>.<br><br>With only <b>5</b> episodes: ours <b>0.60</b>, baseline <b>0.16</b>.</p></div></div>
-</div>
-
-</section>
-<section id="real-video">
-<h2>Real data, input turned 90°: predicted <span class="kw">3D scene</span></h2>
-<div class="main">
-<video src="assets/labvae_splat_ep36_c1_k1.mp4" poster="assets/labvae_splat_ep36_c1_k1_last.png" aria-label="Held-out real episode, input turned 90 degrees, rendered from our camera with a renderer trained on our rig: the baseline loses the gripper and the target and tears the table; ours matches the ground truth" class="vid" style="width:1696px; height:417px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
 </div>
 
 </section>
@@ -268,7 +244,7 @@ table.res td { white-space: nowrap; }
 <p>Training longer <b>does not</b> fix a turned scene.</p>
 <p>Augmentation fixes it, <b>at a cost</b> in accuracy.</p>
 <p>Equivariance fixes it <b>for free</b>, with 4× less data.</p>
-<p>Real data: <b>5</b> episodes give 0.60 (baseline 0.16).</p>
+<p>With only <b>5</b> episodes: 0.60 (baseline 0.16).</p>
 <p>Plus a little augmentation: <b>any angle</b>, any position.</p>
 </div>
 </div>
@@ -285,29 +261,8 @@ table.res td { white-space: nowrap; }
 </div>
 
 </section>
-<section id="backup-vox">
-<h2>Real data as <span class="kw">blocks</span></h2>
-<div class="main">
-<video src="assets/predvox_ep36.mp4" poster="assets/predvox_ep36_last.png" aria-label="Predicted 3D scene above the table, drawn as blocks: the baseline tilts and misplaces the gripper and smears the T; ours matches the ground truth" class="vid" style="width:1696px; height:435px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
-<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
-</div>
-
-</section>
-<section id="table-pusht">
-
-<h2>All metrics <span class="kw">agree</span></h2>
-<table class="res" style="margin-top:64px">
-<tr><th></th><th class="grp" colspan="3">original orientation</th><th class="grp" colspan="3">input turned 90°</th></tr>
-<tr><th>model</th><th>object IoU ↑</th><th>centroid err. (mm) ↓</th><th>scene IoU ↑</th><th>object IoU ↑</th><th>centroid err. (mm) ↓</th><th>scene IoU ↑</th></tr>
-<tr><td>Baseline</td><td>0.54</td><td>10.3</td><td>0.83</td><td>0.06</td><td>140</td><td>0.28</td></tr>
-<tr><td>Rotation aug.</td><td>0.47</td><td>14.0</td><td>0.73</td><td>0.53</td><td>10.2</td><td>0.80</td></tr>
-<tr class="ours"><td>Ours: equivariant conv</td><td><b>0.61</b></td><td><b>7.9</b></td><td><b>0.87</b></td><td><b>0.61</b></td><td><b>8.0</b></td><td><b>0.87</b></td></tr>
-</table>
-<p class="small" style="margin-top:40px">60 rollouts on 10 held-out episodes, 200 training episodes</p>
-
-</section>
 <section id="table-real">
-<h2>Real data: all metrics <span class="kw">agree</span></h2>
+<h2>All metrics <span class="kw">agree</span></h2>
 <div class="main">
 <table class="res">
 <tr><th></th><th class="grp" colspan="3">original</th><th class="grp" colspan="3">input turned 90°</th></tr>
@@ -329,18 +284,12 @@ table.res td { white-space: nowrap; }
 </div>
 
 </section>
-<section id="backup-ep0">
-
-<h2>Another episode, input turned 90°</h2>
-<video src="assets/b3_base_vs_equiv_k1_ep0.mp4" poster="assets/b3_base_vs_equiv_k1_ep0_step40.png" aria-label="A second held-out PushT episode, scene turned 90 degrees: ground truth, baseline (block broken apart, arms lost) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
-<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
-
-</section>
-<section id="backup-180">
-
-<h2>Input turned 180°</h2>
-<video src="assets/b5_base_vs_equiv_k2_ep106.mp4" poster="assets/b5_base_vs_equiv_k2_ep106_step40.png" aria-label="Scene turned 180 degrees: ground truth, baseline (block and arms vanish) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
-<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
+<section id="backup-vox">
+<h2>Real data as <span class="kw">blocks</span></h2>
+<div class="main">
+<video src="assets/predvox_ep36.mp4" poster="assets/predvox_ep36_last.png" aria-label="Predicted 3D scene above the table, drawn as blocks: the baseline tilts and misplaces the gripper and smears the T; ours matches the ground truth" class="vid" style="width:1696px; height:435px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
+</div>
 
 </section>
 <section id="backup-real">
@@ -350,6 +299,101 @@ table.res td { white-space: nowrap; }
 <video src="assets/gal2_ep65_k1.mp4" poster="assets/gal2_ep65_k1_step40.png" aria-label="Another held-out real episode: the baseline's prediction lands in empty space, away from the block" class="vid" style="width:1696px; height:146px; object-fit:contain; margin:24px auto 0" muted loop playsinline></video>
 <div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p>Rot. aug.</p><p class="us">Ours</p></div>
 </div>
+
+</section>
+<section id="r-180">
+<h2>Input turned 180°</h2>
+<div class="main">
+<video src="assets/real_basevsours_k2_ep36.mp4" poster="assets/real_basevsours_k2_ep36_last.png" aria-label="Real episode turned 180 degrees: ground truth, the baseline (scene empty) and ours (matches)" class="vid" style="width:1696px; height:417px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline: empty scene</p><p class="us">Ours</p></div>
+</div>
+
+</section>
+<section id="div-sim" class="divider">
+<h2>Backup: simulated PushT</h2>
+
+</section>
+<section id="orig">
+<h2>Sim: the baseline predicts PushT <span class="kw">well</span></h2>
+<div class="main">
+<video src="assets/b1_base_k0_ep106.mp4" poster="assets/b1_base_k0_ep106_step40.png" aria-label="40-step PushT rollout: ground truth and the baseline prediction match" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline (3DWS network)</p></div>
+</div>
+
+</section>
+<section id="sees">
+<h2>Sim: what the model <span class="kw">sees</span></h2>
+<div class="main">
+<video src="assets/turned_input_pts_ep106.mp4" poster="assets/turned_input_pts_ep106_mid.png" aria-label="The recorded 3D scene and the same scene turned 90 degrees: the T and both arms rotate together" class="vid" style="width:1696px; height:626px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Recorded scene</p><p>Input turned 90°</p></div>
+</div>
+
+</section>
+<section id="rot">
+<h2>Sim: turn the table 90°, and the baseline <span class="kw">fails</span></h2>
+<div class="main">
+<video src="assets/b2_base_k1_ep106.mp4" poster="assets/b2_base_k1_ep106_step40.png" aria-label="Same episode, scene turned 90 degrees: the baseline breaks the block apart and loses both arms" class="vid" style="width:1600px; height:510px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1600px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline, input turned 90°</p></div>
+</div>
+
+</section>
+<section id="longer">
+<h2>Sim: training longer <span class="kw">doesn’t help</span></h2>
+<div class="main"><div class="split"><img src="assets/c_longer.png" alt="Baseline IoU over training: original rises 0.32 to 0.54; turned stays 0.04 to 0.07" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>More epochs improve only the <b>original</b> orientation.<br><br>Turned scenes stay near <b>0.05</b>: the training data never shows them.</p></div></div>
+</div>
+
+</section>
+<section id="rotaug">
+<h2>Sim: augmentation helps, but <span class="kw">costs accuracy</span></h2>
+<div class="main"><div class="split"><img src="assets/c_rotaug.png" alt="Baseline and rotation augmentation, original vs turned" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Training on turned copies <b>recovers</b> turned scenes.<br><br>But the original orientation drops <b>0.54 → 0.47</b>.</p></div></div>
+</div>
+
+</section>
+<section id="ours-video">
+<h2>Sim: input turned 90°, ours <span class="kw">still works</span></h2>
+<div class="main">
+<video src="assets/b3_base_vs_equiv_k1_ep106.mp4" poster="assets/b3_base_vs_equiv_k1_ep106_step40.png" aria-label="Scene turned 90 degrees: ground truth, baseline (block broken apart), ours (matches)" class="vid" style="width:1696px; height:361px; object-fit:contain; margin:0px auto 0" muted loop playsinline></video>
+<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
+</div>
+
+</section>
+<section id="ours">
+<h2>Sim: same in every orientation, and <span class="kw">most accurate</span></h2>
+<div class="main"><div class="split"><img src="assets/c_ours.png" alt="IoU at step 40, original vs turned, three models; ours 0.61 in both" class="fig" style="width:1180px; height:700px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Ours is <b>identical</b> in both orientations.<br><br>And the most accurate of the models trained the same way: <b>0.61</b> vs 0.54.</p></div></div>
+</div>
+
+</section>
+<section id="data">
+<h2>Sim: same accuracy with <span class="kw">4× less data</span></h2>
+<div class="main"><div class="split"><img src="assets/data_iou_h40.png" alt="IoU at step 40 versus training episodes, original and turned" class="fig" style="width:1300px; height:520px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Ours with <b>50</b> episodes ≈ baseline with <b>200</b>.</p></div></div>
+</div>
+
+</section>
+<section id="table-pusht">
+
+<h2>Sim: all metrics <span class="kw">agree</span></h2>
+<table class="res" style="margin-top:64px">
+<tr><th></th><th class="grp" colspan="3">original orientation</th><th class="grp" colspan="3">input turned 90°</th></tr>
+<tr><th>model</th><th>object IoU ↑</th><th>centroid err. (mm) ↓</th><th>scene IoU ↑</th><th>object IoU ↑</th><th>centroid err. (mm) ↓</th><th>scene IoU ↑</th></tr>
+<tr><td>Baseline</td><td>0.54</td><td>10.3</td><td>0.83</td><td>0.06</td><td>140</td><td>0.28</td></tr>
+<tr><td>Rotation aug.</td><td>0.47</td><td>14.0</td><td>0.73</td><td>0.53</td><td>10.2</td><td>0.80</td></tr>
+<tr class="ours"><td>Ours: equivariant conv</td><td><b>0.61</b></td><td><b>7.9</b></td><td><b>0.87</b></td><td><b>0.61</b></td><td><b>8.0</b></td><td><b>0.87</b></td></tr>
+</table>
+<p class="small" style="margin-top:40px">60 rollouts on 10 held-out episodes, 200 training episodes</p>
+
+</section>
+<section id="backup-ep0">
+
+<h2>Sim: another episode, input turned 90°</h2>
+<video src="assets/b3_base_vs_equiv_k1_ep0.mp4" poster="assets/b3_base_vs_equiv_k1_ep0_step40.png" aria-label="A second held-out PushT episode, scene turned 90 degrees: ground truth, baseline (block broken apart, arms lost) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
+<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
+
+</section>
+<section id="backup-180">
+
+<h2>Sim: input turned 180°</h2>
+<video src="assets/b5_base_vs_equiv_k2_ep106.mp4" poster="assets/b5_base_vs_equiv_k2_ep106_step40.png" aria-label="Scene turned 180 degrees: ground truth, baseline (block and arms vanish) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
+<div class="vidrow" style="width:1664px"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
 
 </section>
 </div>
