@@ -255,6 +255,12 @@ table.res td { white-space: nowrap; }
 </div>
 
 </section>
+<section id="shift">
+<h2>Move the scene: ours <span class="kw">doesn’t care</span></h2>
+<div class="main"><div class="split"><img src="assets/c_shift.png" alt="Real-data above-table IoU at step 40 with the scene moved about 10 cm: baseline and rotation augmentation collapse, ours stays at 0.63 to 0.68" class="fig" style="width:1300px; height:620px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Scene moved <b>~10 cm</b>: baseline drops to <b>0.12–0.39</b>.<br><br>Ours stays at <b>0.63–0.68</b>, turned or not.</p></div></div>
+</div>
+
+</section>
 <section id="takeaways">
 <h2>Takeaways</h2>
 <div class="main">
@@ -262,7 +268,8 @@ table.res td { white-space: nowrap; }
 <p>Training longer <b>does not</b> fix a turned scene.</p>
 <p>Augmentation fixes it, <b>at a cost</b> in accuracy.</p>
 <p>Equivariance fixes it <b>for free</b>, with 4× less data.</p>
-<p>All of it holds on <b>real</b> data.</p>
+<p>Real data: <b>5</b> episodes give 0.60 (baseline 0.16).</p>
+<p>Plus a little augmentation: <b>any angle</b>, any position.</p>
 </div>
 </div>
 
@@ -271,9 +278,9 @@ table.res td { white-space: nowrap; }
 <h2>Next: a better <span class="kw">robot</span></h2>
 <div class="main">
 <div class="steps">
-<div class="step done"><h3>Seeds + full metrics</h3></div>
-<div class="step done"><h3>Any angle, more tasks</h3></div>
-<div class="step on"><h3>Real-robot planning</h3></div>
+<div class="step done"><h3>Seeds, metrics, any angle</h3></div>
+<div class="step on"><h3>Planning with MPPI / CEM</h3></div>
+<div class="step"><h3>More tasks: pivoting, cable, beans</h3></div>
 </div>
 </div>
 
@@ -313,6 +320,12 @@ table.res td { white-space: nowrap; }
 <tr><td>Rotation aug.</td><td>0.37</td><td>0.34</td><td>4.9</td><td>0.38</td><td>0.35</td><td>5.6</td></tr>
 <tr class="ours"><td>Ours: equivariant conv</td><td>0.71</td><td>0.64</td><td>2.4</td><td>0.71</td><td>0.64</td><td>2.4</td></tr>
 </table>
+</div>
+
+</section>
+<section id="backup-horizon">
+<h2>Long rollouts: ours <span class="kw">stays stable</span></h2>
+<div class="main"><div class="split"><img src="assets/c_horizon.png" alt="Real-data above-table IoU from 1 to 80 steps ahead, original and turned 90 degrees" class="fig" style="width:1300px; height:560px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Ours holds <b>0.70</b> out to 80 steps, turned or not.<br><br>Rot. aug. keeps sliding: <b>0.72 → 0.40</b> turned.</p></div></div>
 </div>
 
 </section>
