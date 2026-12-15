@@ -265,23 +265,63 @@ table.res td { white-space: nowrap; }
 <h2>Real robot: closed-loop pushing</h2>
 
 </section>
-<section id="rb-setup">
-<h2>Explore in the world model, run <span class="kw">code as policy</span></h2>
+<section id="rb-two">
+<h2>Two ways to <span class="kw">plan</span> with the world model</h2>
+<div class="main">
+<div class="row" style="gap:96px; justify-content:center">
+<div class="col" style="width:720px"><h3 class="kw">CEM</h3><p>Try many pushes <b>inside the model</b>, keep the best one.</p><p>Repeat every 0.4 s on the robot.</p><p>No LLM.</p></div>
+<div class="col" style="width:720px"><h3 class="kw">RAX</h3><p>An LLM agent practises <b>inside the model</b> and writes a program.</p><p>The program runs on the robot.</p><p>Code as policy.</p></div>
+</div>
+</div>
+
+</section>
+<section id="rb-cem">
+<h2>CEM: try many pushes, <span class="kw">keep the best</span></h2>
 <div class="main">
 <div class="flow">
-<p class="box io">LLM agent<br>explores in the<br>world model</p><p class="arrow">&#8594;</p>
-<p class="box wm">writes code<br>= the policy</p><p class="arrow">&#8594;</p>
-<p class="box io">runs directly<br>on the real robot</p>
+<p class="box io">sample<br>16 pushes</p><p class="arrow">&#8594;</p>
+<p class="box wm">world model<br>predicts each</p><p class="arrow">&#8594;</p>
+<p class="box io">score: how close<br>the T gets to the goal</p><p class="arrow">&#8594;</p>
+<p class="box io">run the best<br>for 0.4 s</p>
 </div>
 <div class="tldr" style="flex:0; margin:96px auto 0; max-width:1500px">
-<p>The agent <b>never</b> sees the real robot.</p>
-<p style="margin-top:24px">Ours vs baseline: same 17 demos, same agent, same prompt.</p>
+<p>Resample around the best pushes, 3 rounds. Then observe and plan again.</p>
+</div>
+</div>
+
+</section>
+<section id="rb-cem-res">
+<h2>CEM, input turned 90°: ours <span class="kw">6/11</span>, baseline 0/20</h2>
+<div class="main">
+<table class="res" style="font-size:30px">
+<tr><th>world model (68 demos)</th><th>trials</th><th>success</th><th>median best IoU</th><th>median time to success</th></tr>
+<tr><td>Baseline</td><td>20</td><td>0/20</td><td>0.03</td><td>—</td></tr>
+<tr><td>Rotation aug.</td><td>10</td><td>3/10</td><td>0.72</td><td>6.1 s</td></tr>
+<tr class="ours"><td>Ours: equivariant</td><td>11</td><td>6/11</td><td>0.78</td><td>9.7 s</td></tr>
+</table>
+<div class="tldr" style="flex:0; margin-top:56px">
+<p>Same real table; only the model’s input is turned. Baseline never gets the T near the goal (p = 0.0006 vs ours).</p>
+</div>
+</div>
+
+</section>
+<section id="rb-setup">
+<h2>RAX: the agent writes <span class="kw">code as policy</span></h2>
+<div class="main">
+<div class="flow">
+<p class="box io">LLM agent tries<br>pushes in the model<br>(12 episodes)</p><p class="arrow">&#8594;</p>
+<p class="box wm">writes a program<br>= the policy</p><p class="arrow">&#8594;</p>
+<p class="box io">program runs<br>on the real robot</p>
+</div>
+<div class="tldr" style="flex:0; margin:96px auto 0; max-width:1500px">
+<p>The agent <b>never</b> sees the real robot. No agent at test time.</p>
+<p style="margin-top:24px">Ours vs baseline: same 17 demos, same agent (Claude Opus), same prompt.</p>
 </div>
 </div>
 
 </section>
 <section id="rb-starts">
-<h2>Three starts, <span class="kw">3 trials</span> each</h2>
+<h2>RAX test: three starts, <span class="kw">3 trials</span> each</h2>
 <div class="main">
 <img src="assets/robot_starts.png" alt="Side camera at the three starts: the red T turned 53, 89 and 147 degrees from the blue goal" class="fig" style="width:1696px; height:379px; object-fit:contain; margin:0 auto">
 <div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>T turned 53° from goal</p><p>89°</p><p>147°</p></div>
@@ -299,7 +339,7 @@ table.res td { white-space: nowrap; }
 
 </section>
 <section id="rb-res">
-<h2>Real robot: ours is <span class="kw">2× faster</span></h2>
+<h2>RAX on the real robot: ours is <span class="kw">2× faster</span></h2>
 <div class="main">
 <table class="res" style="font-size:30px">
 <tr><th>start</th><th>model</th><th>success</th><th>time to success</th><th>mean max IoU</th><th>mean final IoU</th></tr>
@@ -333,10 +373,10 @@ table.res td { white-space: nowrap; }
 <h2>Real robot: takeaways</h2>
 <div class="main">
 <div class="tldr" style="flex:0; font-size:44px; line-height:1.7">
-<p>Code written in the world model <b>works</b> on the real robot.</p>
-<p>Ours succeeds <b>2× faster</b>: 16.8 s vs 38.0 s.</p>
-<p>Not more often yet: <b>5/9</b> vs 7/9, all ours failures at 147°.</p>
-<p>Cause: too little data. With 68 demos, ours fixes it.</p>
+<p>CEM, input turned 90°: ours <b>6/11</b>, baseline <b>0/20</b>.</p>
+<p>RAX: code written in the model <b>works</b> on the real robot.</p>
+<p>RAX: ours <b>2× faster</b>, not more often yet (5/9 vs 7/9).</p>
+<p>RAX failures: too little data (17 demos). With 68, ours fixes it.</p>
 </div>
 </div>
 
