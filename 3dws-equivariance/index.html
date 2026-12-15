@@ -291,16 +291,16 @@ table.res td { white-space: nowrap; }
 
 </section>
 <section id="rb-cem-res">
-<h2>CEM, input turned 90°: ours <span class="kw">6/11</span>, baseline 0/20</h2>
+<h2>CEM, input turned 90°: ours <span class="kw">6/10</span>, baseline 0/10</h2>
 <div class="main">
 <table class="res" style="font-size:30px">
-<tr><th>world model (68 demos)</th><th>trials</th><th>success</th><th>median best IoU</th><th>median time to success</th></tr>
-<tr><td>Baseline</td><td>20</td><td>0/20</td><td>0.03</td><td>—</td></tr>
-<tr><td>Rotation aug.</td><td>10</td><td>3/10</td><td>0.72</td><td>6.1 s</td></tr>
-<tr class="ours"><td>Ours: equivariant</td><td>11</td><td>6/11</td><td>0.78</td><td>9.7 s</td></tr>
+<tr><th>world model (68 demos)</th><th>success</th><th>rate</th><th>median peak IoU</th></tr>
+<tr><td>Baseline (3DWS)</td><td>0/10</td><td>0%</td><td>0.15</td></tr>
+<tr><td>Rotation aug.</td><td>3/10</td><td>30%</td><td>0.72</td></tr>
+<tr class="ours"><td>Ours: equivariant</td><td>6/10</td><td>60%</td><td>0.83</td></tr>
 </table>
 <div class="tldr" style="flex:0; margin-top:56px">
-<p>Same real table; only the model’s input is turned. Baseline never gets the T near the goal (p = 0.0006 vs ours).</p>
+<p>Same real table, same planner; only the model’s input is turned. First 10 complete trials per model, one start.</p>
 </div>
 </div>
 
@@ -373,7 +373,7 @@ table.res td { white-space: nowrap; }
 <h2>Real robot: takeaways</h2>
 <div class="main">
 <div class="tldr" style="flex:0; font-size:44px; line-height:1.7">
-<p>CEM, input turned 90°: ours <b>6/11</b>, baseline <b>0/20</b>.</p>
+<p>CEM, input turned 90°: ours <b>6/10</b>, baseline <b>0/10</b>.</p>
 <p>RAX: code written in the model <b>works</b> on the real robot.</p>
 <p>RAX: ours <b>2× faster</b>, not more often yet (5/9 vs 7/9).</p>
 <p>RAX failures: too little data (17 demos). With 68, ours fixes it.</p>
