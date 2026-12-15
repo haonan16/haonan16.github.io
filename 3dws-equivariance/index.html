@@ -323,6 +323,12 @@ table.res td { white-space: nowrap; }
 </div>
 
 </section>
+<section id="rb-why147">
+<h2>Why 147° fails: the model thinks the T <span class="kw">slides in by itself</span></h2>
+<div class="main"><div class="split"><img src="assets/c_robot_snap.png" alt="How often the model moves a T nobody touched: baseline 17 demos 90 percent, ours 17 demos 79, baseline 68 demos 50, ours 68 demos 0" class="fig" style="width:1180px; height:508px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Nobody touches the T, yet the model predicts it slides into the goal.<br><br>So the program thinks it is <b>done</b>.<br><br>17 demos: both models do this.<br>68 demos: ours <b>never</b>, baseline half the time.</p></div></div>
+</div>
+
+</section>
 <section id="rb-take">
 <h2>Real robot: takeaways</h2>
 <div class="main">
@@ -330,6 +336,7 @@ table.res td { white-space: nowrap; }
 <p>Code written in the world model <b>works</b> on the real robot.</p>
 <p>Ours succeeds <b>2× faster</b>: 16.8 s vs 38.0 s.</p>
 <p>Not more often yet: <b>5/9</b> vs 7/9, all ours failures at 147°.</p>
+<p>Cause: too little data. With 68 demos, ours fixes it.</p>
 </div>
 </div>
 
