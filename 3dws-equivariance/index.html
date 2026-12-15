@@ -261,6 +261,121 @@ table.res td { white-space: nowrap; }
 </div>
 
 </section>
+<section id="div-robot" class="divider">
+<h2>Real robot: closed-loop pushing</h2>
+
+</section>
+<section id="rb-setup">
+<h2>Plan with the model, then run on the <span class="kw">real robot</span></h2>
+<div class="main">
+<div class="flow">
+<p class="box wm">World model<br><span style="font-weight:400">17 demos</span></p><p class="arrow">&#8594;</p>
+<p class="box io">LLM agent explores<br>12 episodes in the model</p><p class="arrow">&#8594;</p>
+<p class="box io">frozen program</p><p class="arrow">&#8594;</p>
+<p class="box io">real robot</p>
+</div>
+<div class="tldr" style="flex:0; margin:96px auto 0; max-width:1500px">
+<p>Agent (Claude Opus 5.5) never touches the robot. Same demos, VAE, prompt and tools for both models.</p>
+<p style="margin-top:24px">Success: IoU ≥ <b>0.70</b> for 0.5 s within <b>60 s</b> of motion.</p>
+</div>
+</div>
+
+</section>
+<section id="rb-starts">
+<h2>Three starts, <span class="kw">3 trials</span> each</h2>
+<div class="main">
+<img src="assets/robot_starts.png" alt="Side camera at the three starts: the red T turned 53, 89 and 147 degrees from the blue goal" class="fig" style="width:1696px; height:379px; object-fit:contain; margin:0 auto">
+<div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>T turned 53° from goal</p><p>89°</p><p>147°</p></div>
+</div>
+
+</section>
+<section id="rb-video">
+<h2>Turned 89°: ours gets there <span class="kw">faster</span></h2>
+<div class="main center">
+<video src="assets/robot_t90_ours.mp4" poster="assets/robot_t90_ours_last.png" aria-label="Real robot, T turned 89 degrees: with our model the T reaches the goal at 16.5 s" class="vid" style="width:1360px; height:340px; object-fit:contain" muted loop playsinline></video>
+<div class="vidrow" style="width:1360px; margin-bottom:28px"><p class="us">Ours: success at 16.5 s</p></div>
+<video src="assets/robot_t90_base.mp4" poster="assets/robot_t90_base_last.png" aria-label="Real robot, same start: with the baseline model the T reaches the goal at 22.1 s" class="vid" style="width:1360px; height:340px; object-fit:contain" muted loop playsinline></video>
+<div class="vidrow" style="width:1360px"><p>Baseline: success at 22.1 s</p></div>
+</div>
+
+</section>
+<section id="rb-res">
+<h2>Real robot: <span class="kw">faster</span>, not more often</h2>
+<div class="main"><div class="split"><img src="assets/c_robot_success.png" alt="Real-robot successes per start, ours 2, 3, 0 and baseline 3, 2, 2 out of 3; ours succeeds in 7 to 39 s, baseline in 22 to 60 s" class="fig" style="width:1180px; height:508px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Success: ours <b>5/9</b>, baseline <b>7/9</b> (p = 0.62).<br><br>When it works, ours is <b>2× faster</b>: 16.8 s vs 38.0 s (p = 0.048).<br><br>Ours fails <b>every 147°</b> start.</p></div></div>
+</div>
+
+</section>
+<section id="rb-pred">
+<h2>On the real trials, ours <span class="kw">predicts better</span></h2>
+<div class="main"><div class="split"><img src="assets/c_robot_rollout.png" alt="Open-loop T pose error on the real trials at 1, 2 and 4 s: ours 7 to 13 mm, baseline 10 to 17 mm at the 53 degree start; ours 6 to 11, baseline 8 to 17 at 89 degrees" class="fig" style="width:1180px; height:508px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Replay the robot’s own commands, open loop, from the real scene.<br><br>Ours is <b>25–35%</b> more accurate at 53° and 89°.</p></div></div>
+</div>
+
+</section>
+<section id="rb-147">
+<h2>Turned 147°: the T ends up <span class="kw">flipped</span> on the goal</h2>
+<div class="main center">
+<video src="assets/robot_t150_ours.mp4" poster="assets/robot_t150_ours_last.png" aria-label="Real robot, T turned 147 degrees, ours: the T is pushed onto the goal the wrong way round and stays there" class="vid" style="width:1696px; height:424px; object-fit:contain" muted loop playsinline></video>
+<div class="vidrow" style="width:1696px"><p class="us">Ours, 147° start: max IoU 0.57, failed</p></div>
+</div>
+
+</section>
+<section id="rb-snap-video">
+<h2>The model <span class="kw">pulls the T</span> into the goal</h2>
+<div class="main"><div class="split"><video src="assets/robot_t150_rollout.mp4" poster="assets/robot_t150_rollout_mid.png" aria-label="Top row real cameras, middle ours, bottom baseline: both models predict the untouched T sliding into the goal" class="vid" style="width:1040px; height:780px; object-fit:contain" muted loop playsinline></video><div class="tldr"><p class="t">TLDR:</p><p>Top: real. Middle: ours. Bottom: baseline.<br><br>The T is <b>not touched</b>, yet both models move it onto the goal.<br><br>Error: <b>~83 mm</b> after 1 s, both models.</p></div></div>
+</div>
+
+</section>
+<section id="rb-snap">
+<h2>Goal snapping is a <span class="kw">small-data</span> failure</h2>
+<div class="main"><div class="split"><img src="assets/c_robot_snap.png" alt="Share of untouched-T moments where the model moves the T more than 30 mm within 1 s: baseline 17 demos 90 percent, ours 17 demos 79, baseline 68 demos 50, ours 68 demos 0" class="fig" style="width:1180px; height:508px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Gripper still, T untouched: the model should predict <b>no motion</b>.<br><br>With 17 demos both models snap the T to the goal.<br><br>With 68 demos ours <b>never</b> does; the baseline still does <b>half</b> the time.</p></div></div>
+</div>
+
+</section>
+<section id="rb-agent">
+<h2>The agent’s own physics <span class="kw">confounds</span> the test</h2>
+<div class="main">
+<div class="row" style="gap:96px; justify-content:center">
+<div class="col" style="width:720px"><h3>Baseline model</h3><p>Snapping makes the T <b>disappear</b>: an obvious error.</p><p>The agent adds a physics filter from its <b>own prior</b>.</p><p>It drops 18–21 of 31 snapped predictions on the 147° start.</p></div>
+<div class="col" style="width:720px"><h3 class="kw">Ours</h3><p>Snapping looks <b>plausible</b>: the T stays intact and turns into the goal.</p><p>The agent <b>trusts</b> the model.</p><p>At 147° it thinks it is nearly done and stops turning the T.</p></div>
+</div>
+</div>
+
+</section>
+<section id="rb-haiku">
+<h2>A weaker agent learns the <span class="kw">model’s errors</span></h2>
+<div class="main">
+<div class="tldr" style="flex:0; font-size:40px; line-height:1.6; max-width:1600px; margin:0 auto">
+<p>Swap Opus for Haiku 5.5: no physics filter, it follows the model.</p>
+<p>With ours it writes: “the T keeps coasting after the gripper stops; <b>hold</b> often improves the error.”</p>
+<p>Its program holds still for <b>~20%</b> of the time. On a real table the T never coasts.</p>
+<p>In-model success: Haiku 8/12 (ours) vs 9/12 (baseline); Opus 12/12 vs 10/12.</p>
+</div>
+</div>
+
+</section>
+<section id="rb-take">
+<h2>Real robot: takeaways</h2>
+<div class="main">
+<div class="tldr" style="flex:0; font-size:44px; line-height:1.7">
+<p>Ours predicts the real trials <b>25–35%</b> better.</p>
+<p>It succeeds <b>2× faster</b>, but not more often (5/9 vs 7/9).</p>
+<p>Failures: 17-demo models <b>snap</b> the T to the goal; 68 demos fix it for ours.</p>
+<p>The LLM agent’s prior <b>hides</b> which model is better.</p>
+</div>
+</div>
+
+</section>
+<section id="rb-next">
+<h2>Next: a <span class="kw">cleaner</span> real-robot test</h2>
+<div class="main">
+<div class="steps">
+<div class="step on"><h3>68-demo models</h3><p>No snapping in ours.</p></div>
+<div class="step on"><h3>Model-only rule</h3><p>Every prediction from the model. Plus a no-model control.</p></div>
+<div class="step on"><h3>3 explorations each</h3><p>Separate agent luck from model.</p></div>
+</div>
+</div>
+
+</section>
 <section id="table-real">
 <h2>All metrics <span class="kw">agree</span></h2>
 <div class="main">
@@ -394,6 +509,37 @@ table.res td { white-space: nowrap; }
 <h2>Sim: input turned 180°</h2>
 <video src="assets/b5_base_vs_equiv_k2_ep106.mp4" poster="assets/b5_base_vs_equiv_k2_ep106_step40.png" aria-label="Scene turned 180 degrees: ground truth, baseline (block and arms vanish) and ours (matches)" class="vid" style="width:1664px; height:354px; object-fit:contain; margin-top:96px" muted loop playsinline></video>
 <div class="vidrow" style="width:1664px"><p>Ground truth</p><p>Baseline</p><p class="us">Ours</p></div>
+
+</section>
+<section id="table-robot">
+<h2>Real robot: <span class="kw">every trial</span></h2>
+<div class="main">
+<table class="res">
+<tr><th>start</th><th>model</th><th>trial 1</th><th>trial 2</th><th>trial 3</th><th>success</th><th>mean max IoU</th></tr>
+<tr class="ours"><td>53°</td><td>Ours</td><td>13.5 s</td><td>8.1 s</td><td>fail (0.81)</td><td>2/3</td><td>0.85</td></tr>
+<tr><td>53°</td><td>Baseline</td><td>38.2 s</td><td>30.4 s</td><td>36.2 s</td><td>3/3</td><td>0.81</td></tr>
+<tr class="ours"><td>89°</td><td>Ours</td><td>39.2 s</td><td>16.5 s</td><td>6.9 s</td><td>3/3</td><td>0.89</td></tr>
+<tr><td>89°</td><td>Baseline</td><td>fail (0.31)</td><td>22.1 s</td><td>25.5 s</td><td>2/3</td><td>0.63</td></tr>
+<tr class="ours"><td>147°</td><td>Ours</td><td>fail (0.57)</td><td>fail (0.60)</td><td>fail (0.60)</td><td>0/3</td><td>0.59</td></tr>
+<tr><td>147°</td><td>Baseline</td><td>54.0 s</td><td>59.6 s</td><td>fail (0.38)</td><td>2/3</td><td>0.64</td></tr>
+<tr class="ours"><td><b>all</b></td><td>Ours</td><td colspan="3">success time 16.8 s</td><td>5/9</td><td>0.78</td></tr>
+<tr><td><b>all</b></td><td>Baseline</td><td colspan="3">success time 38.0 s</td><td>7/9</td><td>0.69</td></tr>
+</table>
+</div>
+
+</section>
+<section id="table-agent">
+<h2>In-model evaluation of the <span class="kw">agent programs</span></h2>
+<div class="main">
+<table class="res">
+<tr><th>agent</th><th>model</th><th>demo starts</th><th>hand-placed starts</th><th>total</th><th>success time</th><th>mean max IoU</th></tr>
+<tr class="ours"><td>Opus 5.5</td><td>Ours</td><td>10/10</td><td>2/2</td><td>12/12</td><td>9.9 s</td><td>0.83</td></tr>
+<tr><td>Opus 5.5</td><td>Baseline</td><td>8/10</td><td>2/2</td><td>10/12</td><td>15.0 s</td><td>0.71</td></tr>
+<tr class="ours"><td>Haiku 5.5</td><td>Ours</td><td>6/10</td><td>2/2</td><td>8/12</td><td>20.2 s</td><td>0.61</td></tr>
+<tr><td>Haiku 5.5</td><td>Baseline</td><td>7/10</td><td>2/2</td><td>9/12</td><td>18.1 s</td><td>0.69</td></tr>
+</table>
+<p class="small" style="margin-top:32px">Scored inside the model each program explored; not real-robot results. One exploration per row.</p>
+</div>
 
 </section>
 </div>
