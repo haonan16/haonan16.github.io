@@ -269,10 +269,14 @@ table.res td { white-space: nowrap; }
 <h2>Two ways to <span class="kw">plan</span> with the world model</h2>
 <div class="main">
 <div class="row" style="gap:96px; justify-content:center">
-<div class="col" style="width:720px"><h3 class="kw">CEM</h3><p>Try many pushes <b>inside the model</b>, keep the best one.</p><p>Repeat every 0.4 s on the robot.</p><p>No LLM.</p></div>
-<div class="col" style="width:720px"><h3 class="kw">RAX</h3><p>An LLM agent practises <b>inside the model</b> and writes a program.</p><p>The program runs on the robot.</p><p>Code as policy.</p></div>
+<div class="col" style="width:720px"><h3 class="kw">1. CEM</h3><p>Try many pushes <b>inside the model</b>, keep the best one.</p><p>Repeat every 0.4 s on the robot.</p><p>No LLM.</p></div>
+<div class="col" style="width:720px"><h3 class="kw">2. RAX</h3><p>An LLM agent practises <b>inside the model</b> and writes a program.</p><p>The program runs on the robot.</p><p>Code as policy.</p></div>
 </div>
 </div>
+
+</section>
+<section id="div-cem" class="divider">
+<h2>Part 1: CEM planning</h2>
 
 </section>
 <section id="rb-cem">
@@ -305,6 +309,10 @@ table.res td { white-space: nowrap; }
 </div>
 
 </section>
+<section id="div-rax" class="divider">
+<h2>Part 2: RAX, code as policy</h2>
+
+</section>
 <section id="rb-setup">
 <h2>RAX: the agent writes <span class="kw">code as policy</span></h2>
 <div class="main">
@@ -321,7 +329,7 @@ table.res td { white-space: nowrap; }
 
 </section>
 <section id="rb-starts">
-<h2>RAX test: three starts, <span class="kw">3 trials</span> each</h2>
+<h2>RAX: three starts, <span class="kw">3 trials</span> each</h2>
 <div class="main">
 <img src="assets/robot_starts.png" alt="Side camera at the three starts: the red T turned 53, 89 and 147 degrees from the blue goal" class="fig" style="width:1696px; height:379px; object-fit:contain; margin:0 auto">
 <div class="vidrow" style="width:1696px; margin-left:auto; margin-right:auto"><p>T turned 53° from goal</p><p>89°</p><p>147°</p></div>
@@ -329,7 +337,7 @@ table.res td { white-space: nowrap; }
 
 </section>
 <section id="rb-video">
-<h2>Turned 89°: ours gets there <span class="kw">faster</span></h2>
+<h2>RAX, turned 89°: ours gets there <span class="kw">faster</span></h2>
 <div class="main center">
 <video src="assets/robot_t90_ours.mp4" poster="assets/robot_t90_ours_last.png" aria-label="Real robot, T turned 89 degrees: with our model the T reaches the goal at 16.5 s" class="vid" style="width:1360px; height:340px; object-fit:contain" muted loop playsinline></video>
 <div class="vidrow" style="width:1360px; margin-bottom:28px"><p class="us">Ours: success at 16.5 s</p></div>
@@ -356,7 +364,7 @@ table.res td { white-space: nowrap; }
 
 </section>
 <section id="rb-147">
-<h2>Turned 147°: ours gets <span class="kw">stuck</span></h2>
+<h2>RAX, turned 147°: ours gets <span class="kw">stuck</span></h2>
 <div class="main center">
 <video src="assets/robot_t150_ours.mp4" poster="assets/robot_t150_ours_last.png" aria-label="Real robot, T turned 147 degrees, ours: the T is pushed onto the goal the wrong way round and stays there" class="vid" style="width:1696px; height:424px; object-fit:contain" muted loop playsinline></video>
 <div class="vidrow" style="width:1696px"><p class="us">The T lands on the goal flipped, and the program thinks it is done</p></div>
@@ -364,7 +372,7 @@ table.res td { white-space: nowrap; }
 
 </section>
 <section id="rb-why147">
-<h2>Why 147° fails: the model thinks the T <span class="kw">slides in by itself</span></h2>
+<h2>RAX, why 147° fails: the T <span class="kw">slides in by itself</span></h2>
 <div class="main"><div class="split"><img src="assets/c_robot_snap.png" alt="How often the model moves a T nobody touched: baseline 17 demos 90 percent, ours 17 demos 79, baseline 68 demos 50, ours 68 demos 0" class="fig" style="width:1180px; height:508px; object-fit:contain"><div class="tldr"><p class="t">TLDR:</p><p>Nobody touches the T, yet the model predicts it slides into the goal.<br><br>So the program thinks it is <b>done</b>.<br><br>17 demos: both models do this.<br>68 demos: ours <b>never</b>, baseline half the time.</p></div></div>
 </div>
 
