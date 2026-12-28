@@ -163,7 +163,7 @@ b { font-weight: 600; }
 }
 table.res {
   border-collapse: collapse;
-  font-size: 25px;
+  font-size: 22px;
   color: var(--ink);
   width: 100%;
 }
@@ -171,13 +171,13 @@ table.res th {
   font-weight: 600;
   color: var(--muted);
   text-align: right;
-  padding: 12px 11px;
+  padding: 12px 9px;
   border-bottom: 2px solid var(--ink);
   white-space: nowrap;
 }
 table.res td {
   text-align: right;
-  padding: 16px 11px;
+  padding: 16px 9px;
   border-bottom: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -229,8 +229,14 @@ table.res tr.ours td {
 <section id="cover">
 <h1 style="margin-top:8px">Can passive fingers learn a <span class="kw">needle</span>?</h1>
 <div class="main">
-<video src="media/hd/g00004-m004.mp4" aria-label="Gen 4 evolved asymmetric passive fingers grasping and pushing a curved needle in simulation" class="vid" style="width:1380px; height:776px; object-fit:contain; margin:16px auto 0" muted loop playsinline></video>
-<div class="vidrow" style="width:1380px; margin:14px auto 0"><p>Evolving single-motor asymmetric fingers · Provisional progress</p></div>
+<div style="display:flex; gap:32px; justify-content:center; margin-top:28px">
+<video src="media/GET_D501_cup_v21.mp4" aria-label="GET D501 gripper lifting an everyday cup cleanly with 0.15 mm slip" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
+<video src="media/GET_D501_v21.mp4" aria-label="GET D501 gripper on a curved needle spinning 108 degrees at 5 N" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
+</div>
+<div class="vidrow" style="width:1696px; margin:20px auto 0">
+<p>Everyday cup · <b>0.15 mm</b> slip</p>
+<p class="us">Curved needle · <b>108°</b> spin at 5 N</p>
+</div>
 </div>
 </section>
 
@@ -384,7 +390,7 @@ table.res tr.ours td {
 <h2>Gen 4 leader: paired sprung <span class="kw">seats</span></h2>
 <div class="main">
 <video src="media/hd/g00004-m004.mp4" aria-label="Gen 4 leader g00004-m004 with paired sprung TPU95A tip and heel seats closing against a steel rib" class="vid" style="width:1420px; height:799px; object-fit:contain; margin:0 auto" muted loop playsinline></video>
-<div class="vidrow" style="width:1420px; margin:16px auto 0"><p class="us">Provisional · 60 / 86 checks (+15 vs F4) · 19 / 36 needle-pushing proxy (run best) · 12 / 12 handoffs</p></div>
+<div class="vidrow" style="width:1420px; margin:16px auto 0"><p class="us">Provisional · 60 / 86 checks (+15 vs best seed F4) · 19 / 36 needle-pushing proxy (run best) · task 0.533</p></div>
 </div>
 </section>
 
@@ -434,12 +440,12 @@ table.res tr.ours td {
 <h2>Backup: all metrics <span class="kw">side by side</span></h2>
 <div class="main">
 <table class="res">
-<tr><th>design</th><th>passed / 86</th><th>ALOHA / 43</th><th>YAM / 43</th><th>task</th><th>push proxy</th><th>handoff</th><th>rec_hold</th><th>hold</th><th>invalid</th></tr>
+<tr><th>design</th><th>passed / 86</th><th>ALOHA / 43</th><th>YAM / 43</th><th>task</th><th>push proxy</th><th>handoff chk</th><th>rec_hold chk</th><th>hold</th><th>invalid</th></tr>
 <tr><td>F4 (best valid Gen 0 seed, E10 passed)</td><td>45 / 86</td><td>—</td><td>—</td><td>0.488</td><td>—</td><td>—</td><td>—</td><td>10 / 12</td><td>—</td></tr>
 <tr><td>Gen 3 · g00003-m004-c000-000 (Provisional)</td><td>55 / 86</td><td>28 / 43</td><td>27 / 43</td><td>0.596</td><td>14 / 36</td><td>12 / 12</td><td>12 / 12</td><td>5 / 12</td><td>5.2%</td></tr>
 <tr class="ours"><td>Gen 4 · g00004-m004 (Provisional)</td><td>60 / 86</td><td>29 / 43</td><td>31 / 43</td><td>0.533</td><td>19 / 36</td><td>12 / 12</td><td>11 / 12</td><td>6 / 12</td><td>4.3%</td></tr>
 </table>
-<p style="margin-top:32px; font-size:22px; color:#6B6B6B; line-height:1.5">200+ archived designs (150 eligible ranked; elites = 0). Top gaps vs Capio SLIM (40 N push): Gen 4 32.0 pp ALOHA / 29.5 pp YAM; Gen 3 37.0 pp ALOHA / 32.0 pp YAM. Baselines: GET spins 108.4° (5.07 mm slip at 5 N); needle_v2 holds 9/18 curved, fails 10/12 straight.</p>
+<p style="margin-top:32px; font-size:22px; color:#6B6B6B; line-height:1.5">200+ archived designs (150 eligible ranked; elites = 0). Non-inferiority checks vs baselines. Top gaps vs Capio SLIM (40 N push): Gen 4 32.0 pp ALOHA / 29.5 pp YAM; Gen 3 37.0 pp ALOHA / 32.0 pp YAM. Baselines: GET spins 108.4° (5.07 mm slip at 5 N); needle_v2 holds 9/18 curved, fails 10/12 straight.</p>
 </div>
 </section>
 
