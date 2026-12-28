@@ -163,7 +163,7 @@ b { font-weight: 600; }
 }
 table.res {
   border-collapse: collapse;
-  font-size: 22px;
+  font-size: 21px;
   color: var(--ink);
   width: 100%;
 }
@@ -171,13 +171,13 @@ table.res th {
   font-weight: 600;
   color: var(--muted);
   text-align: right;
-  padding: 12px 9px;
+  padding: 12px 8px;
   border-bottom: 2px solid var(--ink);
   white-space: nowrap;
 }
 table.res td {
   text-align: right;
-  padding: 16px 9px;
+  padding: 16px 8px;
   border-bottom: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -302,10 +302,10 @@ table.res tr.ours td {
 </section>
 
 <section id="progress">
-<h2>200+ designs: failures drop <span class="kw">40 → 26</span></h2>
+<h2>217 designs: failures drop <span class="kw">40 → 19</span></h2>
 <div class="main">
 <div class="split">
-<svg viewBox="0 0 1100 620" style="width:1100px; height:620px; flex:none" role="img" aria-label="Evolution progress chart showing failed nondiagnostic checks out of 86 dropping from 40 in Gen 0 to 33 in Gen 1, 31 in Gen 3, and 26 in Gen 4">
+<svg viewBox="0 0 1100 620" style="width:1100px; height:620px; flex:none" role="img" aria-label="Evolution progress chart showing failed nondiagnostic checks out of 86 dropping from 40 in Gen 0 to 32 in Gen 1, 31 in Gen 3, 26 in Gen 4, and 19 in Gen 5">
   <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
     <!-- Y-axis label -->
     <text x="32" y="285" transform="rotate(-90 32 285)" text-anchor="middle" font-size="22" fill="#6B6B6B">Failed nondiagnostic checks (out of 86) &#8595;</text>
@@ -338,79 +338,87 @@ table.res tr.ours td {
     <line x1="118" y1="92.2" x2="1056" y2="92.2" stroke="#6B6B6B" stroke-width="1.75" stroke-dasharray="3 6" opacity="0.7"/>
     <text x="1048" y="76" text-anchor="end" font-size="20" fill="#6B6B6B">Best valid Gen 0 seed F4 (41 failed / 45 passed)</text>
 
-    <!-- X ticks & labels -->
+    <!-- X ticks & labels (5 evenly spaced points: 195, 385, 575, 765, 955) -->
     <g text-anchor="middle">
-      <line x1="210" y1="528" x2="210" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="210" y="564" font-size="22" font-weight="600" fill="#1A1A1A">Gen 0</text>
+      <line x1="195" y1="528" x2="195" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
+      <text x="195" y="564" font-size="22" font-weight="600" fill="#1A1A1A">Gen 0</text>
 
-      <line x1="455" y1="528" x2="455" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="455" y="564" font-size="22" font-weight="600" fill="#1A1A1A">Gen 1</text>
-      <text x="455" y="592" font-size="18" fill="#6B6B6B">g00001-m002</text>
+      <line x1="385" y1="528" x2="385" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
+      <text x="385" y="564" font-size="22" font-weight="600" fill="#1A1A1A">Gen 1</text>
+      <text x="385" y="592" font-size="18" fill="#6B6B6B">g00001-m002</text>
 
-      <line x1="700" y1="528" x2="700" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="700" y="564" font-size="22" font-weight="600" fill="#1A1A1A">Gen 3</text>
-      <text x="700" y="592" font-size="18" fill="#6B6B6B">g00003-m004</text>
+      <line x1="575" y1="528" x2="575" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
+      <text x="575" y="564" font-size="22" font-weight="600" fill="#1A1A1A">Gen 3</text>
+      <text x="575" y="592" font-size="18" fill="#6B6B6B">g00003-m004</text>
 
-      <line x1="945" y1="528" x2="945" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="945" y="564" font-size="22" font-weight="600" fill="#A3242A">Gen 4</text>
-      <text x="945" y="592" font-size="18" font-weight="600" fill="#A3242A">g00004-m004</text>
+      <line x1="765" y1="528" x2="765" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
+      <text x="765" y="564" font-size="22" font-weight="600" fill="#1A1A1A">Gen 4</text>
+      <text x="765" y="592" font-size="18" fill="#6B6B6B">g00004-m004</text>
+
+      <line x1="955" y1="528" x2="955" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
+      <text x="955" y="564" font-size="22" font-weight="600" fill="#A3242A">Gen 5</text>
+      <text x="955" y="592" font-size="18" font-weight="600" fill="#A3242A">g00005-m002</text>
     </g>
 
-    <!-- Progress polyline: (210,102.2) -> (455,172.5) -> (700,192.6) -> (945,242.8) -->
-    <polyline points="210,102.2 455,172.5 700,192.6 945,242.8" fill="none" stroke="#A3242A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Progress polyline: (195,102.2) -> (385,182.6) -> (575,192.6) -> (765,242.8) -> (955,313.2) -->
+    <polyline points="195,102.2 385,182.6 575,192.6 765,242.8 955,313.2" fill="none" stroke="#A3242A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
 
     <!-- Gen 0 point (40 failed) -->
-    <circle cx="210" cy="102.2" r="8" fill="#6B6B6B" stroke="#FFFFFF" stroke-width="2.5"/>
-    <text x="210" y="76" text-anchor="middle" font-size="22" font-weight="600" fill="#6B6B6B">40</text>
+    <circle cx="195" cy="102.2" r="8" fill="#6B6B6B" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="195" y="76" text-anchor="middle" font-size="22" font-weight="600" fill="#6B6B6B">40</text>
 
-    <!-- Gen 1 point (33 failed) -->
-    <circle cx="455" cy="172.5" r="8.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.5"/>
-    <text x="455" y="148" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">33</text>
+    <!-- Gen 1 point (32 failed) -->
+    <circle cx="385" cy="182.6" r="8.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="385" y="158" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">32</text>
 
     <!-- Gen 3 point (31 failed) -->
-    <circle cx="700" cy="192.6" r="8.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.5"/>
-    <text x="700" y="168" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">31</text>
+    <circle cx="575" cy="192.6" r="8.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="575" y="168" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">31</text>
 
     <!-- Gen 4 point (26 failed) -->
-    <circle cx="945" cy="242.8" r="14" fill="none" stroke="#A3242A" stroke-width="2.5" opacity="0.35"/>
-    <circle cx="945" cy="242.8" r="10.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="3"/>
-    <text x="945" y="290" text-anchor="middle" font-size="23" font-weight="600" fill="#A3242A">26 failed</text>
-    <text x="945" y="319" text-anchor="middle" font-size="21" font-weight="600" fill="#A3242A">(60/86 passed)</text>
+    <circle cx="765" cy="242.8" r="8.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="765" y="218" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">26</text>
+
+    <!-- Gen 5 point (19 failed) -->
+    <circle cx="955" cy="313.2" r="14" fill="none" stroke="#A3242A" stroke-width="2.5" opacity="0.35"/>
+    <circle cx="955" cy="313.2" r="10.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="955" y="360" text-anchor="middle" font-size="23" font-weight="600" fill="#A3242A">19 failed</text>
+    <text x="955" y="389" text-anchor="middle" font-size="21" font-weight="600" fill="#A3242A">(67/86 passed)</text>
   </g>
 </svg>
 <div class="tldr">
 <p class="t">TLDR:</p>
-<p><b>200+</b> archived designs (150 eligible ranked).<br><br>Failures drop steadily:<br><b style="white-space:nowrap">40 → 33 → 31 → 26</b>.<br><br><b>Provisional:</b> 0 elites yet — evolution is still running.</p>
+<p><b>217</b> archived designs (164 eligible Gen ≥ 1).<br><br>Failures drop steadily: <b style="white-space:nowrap">40 → 32 → 31 → 26 → 19</b>.<br><br><b>Provisional:</b> 0 elites yet — evolution is still running.</p>
 </div>
 </div>
 </div>
 </section>
 
 <section id="hero1">
-<h2>Gen 4 leader: paired sprung <span class="kw">seats</span></h2>
+<h2>Gen 5 leader: opposed ramp <span class="kw">shoes</span></h2>
 <div class="main">
-<video src="media/hd/g00004-m004.mp4" aria-label="Gen 4 leader g00004-m004 with paired sprung TPU95A tip and heel seats closing against a steel rib" class="vid" style="width:1420px; height:799px; object-fit:contain; margin:0 auto" muted loop playsinline></video>
-<div class="vidrow" style="width:1420px; margin:16px auto 0"><p class="us">Provisional · 60 / 86 checks (+15 vs best seed F4) · 19 / 36 needle-pushing proxy (run best) · task 0.533</p></div>
+<video src="media/hd/g00005-m002.mp4" aria-label="Gen 5 leader g00005-m002 with opposed ramp shoes, 67 of 86 checks passed" class="vid" style="width:1420px; height:799px; object-fit:contain; margin:0 auto" muted loop playsinline></video>
+<div class="vidrow" style="width:1420px; margin:16px auto 0"><p class="us">Provisional · 67 / 86 passed (19 failed) · 23 / 36 needle-pushing proxy (run best) · 2.6% invalid · 4/4 shoes active (81–98%)</p></div>
 </div>
 </section>
 
 <section id="hero2">
-<h2>Gen 3 runner-up: 40° angled <span class="kw">cross slide</span></h2>
+<h2>Gen 4 runner-up: paired sprung <span class="kw">seats</span></h2>
 <div class="main">
-<video src="media/hd/g00003-m004-c000-000.mp4" aria-label="Gen 3 runner-up g00003-m004-c000-000 with 40.2-degree angled PETG cross slide converting jaw closure into oblique draw motion" class="vid" style="width:1420px; height:799px; object-fit:contain; margin:0 auto" muted loop playsinline></video>
-<div class="vidrow" style="width:1420px; margin:16px auto 0"><p class="us">Provisional · 55 / 86 checks · task 0.596 · 99.6% active contact (15–41 N median)</p></div>
+<video src="media/hd/g00004-m004.mp4" aria-label="Gen 4 runner-up g00004-m004 with paired sprung TPU95A seats, 60 of 86 checks passed" class="vid" style="width:1420px; height:799px; object-fit:contain; margin:0 auto" muted loop playsinline></video>
+<div class="vidrow" style="width:1420px; margin:16px auto 0"><p class="us">Provisional · 60 / 86 passed (26 failed) · 19 / 36 needle-pushing proxy · task 0.533 · front tips active (70–96%)</p></div>
 </div>
 </section>
 
 <section id="gaps">
 <h2>Where they still <span class="kw">fall short</span></h2>
 <div class="main">
-<div class="tldr" style="flex:0; font-size:40px; line-height:1.72; max-width:1640px">
-<p><b>40 N needle pushing</b> still trails surgical Capio SLIM by <b>29.5–37 pp</b>.</p>
-<p>Gen 4’s front tip seat does <b>96%</b> of needle work; rear heel hits only <b>3 / 2,878</b> episodes.</p>
-<p>Formal removal ablation (<b>E10</b>) &amp; 98-object grasp (<b>V21</b>) wait for an 86/86 elite.</p>
+<div class="tldr" style="flex:0; font-size:38px; line-height:1.65; max-width:1660px; display:flex; flex-direction:column; gap:24px">
+<p><b>Gen 5</b> cuts the 40 N push gap vs surgical Capio SLIM to <b>17–22 pp</b> (down from 30–32 pp), but <b>5 N hold</b> still trails needle_v2 by <b>24–25 pp</b>.</p>
+<p><b>Gen 5</b> is a classic wedge-clutch motif evolved from F6 (<b>novelty unchecked</b>); <b>Gen 4</b> loads front tip seats (70–96%), while rear heel seats rarely touch needles (<b>8 / 2,878</b> giver, <b>0 / 358</b> receiver).</p>
+<p>Formal removal ablation (<b>E10</b>) &amp; 98-object grasp (<b>V21</b>) are <b>not run yet</b> — gated behind an 86/86 elite.</p>
 </div>
-<p style="margin-top:56px; font-size:24px; color:#6B6B6B">Every candidate passes automated joint-activity &amp; contact-load telemetry (zero unloaded joints).</p>
+<p style="margin-top:44px; font-size:24px; color:#6B6B6B">All candidates pass automated contact-load telemetry (zero unloaded joints in T0 dwell); Gen 5 loads all 4 shoes in 80.5–97.6% of needle episodes.</p>
 </div>
 </section>
 
@@ -428,9 +436,9 @@ table.res tr.ours td {
 <section id="questions">
 <h2>Three questions for <span class="kw">you</span></h2>
 <div class="main">
-<div style="font-size:40px; line-height:1.75; max-width:1640px; display:flex; flex-direction:column; gap:24px">
-<p><b class="kw">1.</b> Paired TPU seats vs. 40° PETG cross slide — which survives <b>0.4 mm FDM</b> better?</p>
-<p><b class="kw">2.</b> Single-motor everyday grasp vs. surgical SLIM — where is the <b>right line</b>?</p>
+<div style="font-size:40px; line-height:1.75; max-width:1696px; display:flex; flex-direction:column; gap:24px">
+<p><b class="kw">1.</b> Opposed ramp shoes vs. split TPU seats — which survives <b>0.4 mm FDM</b> better?</p>
+<p><b class="kw">2.</b> Single-motor everyday grasp vs. surgical SLIM (<b>17–22 pp</b> gap) — where is the <b style="white-space:nowrap">right line</b>?</p>
 <p><b class="kw">3.</b> First Bambu print next month — which <b>one real test</b> convinces you?</p>
 </div>
 </div>
@@ -440,12 +448,12 @@ table.res tr.ours td {
 <h2>Backup: all metrics <span class="kw">side by side</span></h2>
 <div class="main">
 <table class="res">
-<tr><th>design</th><th>passed / 86</th><th>ALOHA / 43</th><th>YAM / 43</th><th>task</th><th>push proxy</th><th>handoff chk</th><th>rec_hold chk</th><th>hold</th><th>invalid</th></tr>
-<tr><td>F4 (best valid Gen 0 seed, E10 passed)</td><td>45 / 86</td><td>—</td><td>—</td><td>0.488</td><td>—</td><td>—</td><td>—</td><td>10 / 12</td><td>—</td></tr>
-<tr><td>Gen 3 · g00003-m004-c000-000 (Provisional)</td><td>55 / 86</td><td>28 / 43</td><td>27 / 43</td><td>0.596</td><td>14 / 36</td><td>12 / 12</td><td>12 / 12</td><td>5 / 12</td><td>5.2%</td></tr>
-<tr class="ours"><td>Gen 4 · g00004-m004 (Provisional)</td><td>60 / 86</td><td>29 / 43</td><td>31 / 43</td><td>0.533</td><td>19 / 36</td><td>12 / 12</td><td>11 / 12</td><td>6 / 12</td><td>4.3%</td></tr>
+<tr><th>design</th><th>passed / 86</th><th>failed / 86</th><th>ALOHA pass</th><th>YAM pass</th><th>task</th><th>push proxy</th><th>handoff chk</th><th>rec_hold chk</th><th>hold</th><th>invalid</th></tr>
+<tr><td>F4 (best valid Gen 0 seed, E10 passed)</td><td>45 / 86</td><td>41 / 86</td><td>—</td><td>—</td><td>0.488</td><td>—</td><td>—</td><td>—</td><td>10 / 12</td><td>—</td></tr>
+<tr><td>Gen 4 · g00004-m004 (Provisional)</td><td>60 / 86</td><td>26 / 86</td><td>29 / 43</td><td>31 / 43</td><td>0.533</td><td>19 / 36</td><td>12 / 12</td><td>11 / 12</td><td>6 / 12</td><td>4.3%</td></tr>
+<tr class="ours"><td>Gen 5 · g00005-m002 (Provisional)</td><td>67 / 86</td><td>19 / 86</td><td>34 / 43</td><td>33 / 43</td><td>0.574</td><td>23 / 36</td><td>12 / 12</td><td>12 / 12</td><td>8 / 12</td><td>2.6%</td></tr>
 </table>
-<p style="margin-top:32px; font-size:22px; color:#6B6B6B; line-height:1.5">200+ archived designs (150 eligible ranked; elites = 0). Non-inferiority checks vs baselines. Top gaps vs Capio SLIM (40 N push): Gen 4 32.0 pp ALOHA / 29.5 pp YAM; Gen 3 37.0 pp ALOHA / 32.0 pp YAM. Baselines: GET spins 108.4° (5.07 mm slip at 5 N); needle_v2 holds 9/18 curved, fails 10/12 straight.</p>
+<p style="margin-top:28px; font-size:21px; color:#6B6B6B; line-height:1.45">217 archived designs (164 eligible Gen ≥ 1; elites = 0). Failed splits: Gen 5 ALOHA 9/43, YAM 10/43; Gen 4 ALOHA 14/43, YAM 12/43. Handoff/rec_hold are non-inferiority checks vs baselines. Top gaps: Gen 5 5 N hold vs needle_v2 (24.7 pp YAM, 24.2 pp ALOHA) &amp; 40 N push vs Capio SLIM (22.0 pp ALOHA, 17.0 pp YAM); Gen 4 40 N push vs SLIM (32.0 pp ALOHA, 29.5 pp YAM).</p>
 </div>
 </section>
 
@@ -453,12 +461,12 @@ table.res tr.ours td {
 <h2>Backup: side-by-side <span class="kw">mechanisms</span></h2>
 <div class="main">
 <div style="display:flex; gap:32px; justify-content:center">
-<video src="media/hd/g00004-m004.mp4" aria-label="Gen 4 g00004-m004 paired TPU95A seats and steel rib" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
-<video src="media/hd/g00003-m004-c000-000.mp4" aria-label="Gen 3 g00003-m004-c000-000 40.2-degree PETG cross slide" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
+<video src="media/hd/g00005-m002.mp4" aria-label="Gen 5 g00005-m002 opposed ramp shoes from F6" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
+<video src="media/hd/g00004-m004.mp4" aria-label="Gen 4 g00004-m004 paired TPU95A seats and rib" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
 </div>
 <div class="vidrow" style="width:1696px; margin:20px auto 0">
-<p class="us">Gen 4 (g00004-m004): paired TPU95A seats + steel rib (60/86)</p>
-<p class="us">Gen 3 (g00003-m004-c000-000): 40.2° PETG cross slide (55/86)</p>
+<p class="us">Gen 5 (g00005-m002): opposed ramp shoes from F6 (67/86, 4/4 shoes active 81–98%)</p>
+<p class="us">Gen 4 (g00004-m004): paired TPU95A seats + rib (60/86, front tips 70–96%)</p>
 </div>
 </div>
 </section>
