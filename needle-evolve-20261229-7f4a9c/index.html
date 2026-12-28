@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>From a cup to a needle · Evolving robot fingers</title>
+  <style>:root{--ink:#10283e;--muted:#496176;--line:#dae3e8;--sea:#006e68;--needle:#d43b18;--tint:#f5f8fa;--warn-bg:#fdf5f2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:normal 18px/1.35 Arial,"Liberation Sans",sans-serif;min-height:100dvh;display:grid;align-items:center}
+[hidden]{display:none!important}
+button,input{cursor:pointer}
+button{font:inherit;color:inherit;background:transparent;border:0;padding:0}
+button:hover:not(:disabled){color:var(--needle)}
+button:focus-visible,input:focus-visible,video:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+button:disabled{opacity:.25;cursor:default}
+#deck{position:relative;width:min(100vw,184dvh);height:100dvh;max-height:76vw;margin:auto;container-type:inline-size;
+  display:grid;grid-template-rows:auto 1fr auto;padding:0 3.6%}
+header,#bar,.buttons,nav,#steps,.options,figcaption,.brand,.qa-top{display:flex;align-items:center}
+header,#bar{justify-content:space-between;font-size:1.18cqw;color:var(--muted)}
+header{border-bottom:1px solid var(--line);height:5.6cqw;position:relative}
+.brand,#number,.label,.audit b,figcaption span,.tag{font:700 1.05cqw/1.3 "Liberation Mono",monospace;letter-spacing:.07em;text-transform:uppercase}
+.brand{gap:.85cqw;color:var(--ink)}
+.brand i{display:block;width:2.3cqw;height:1.1cqw;border-bottom:.26cqw solid var(--needle);border-radius:0 0 100% 100%;transform:rotate(-21deg)}
+nav,#steps{position:absolute;left:50%;transform:translateX(-50%)}
+nav{height:100%;gap:2.5cqw}
+nav button{height:100%;border-bottom:.22cqw solid transparent}
+nav button[aria-current]{color:var(--ink);border-color:var(--needle);font-weight:bold}
+#number{letter-spacing:0}
+.slide{display:flex;flex-direction:column;justify-content:center;min-height:0;padding:.8cqw 0}
+.split{display:grid;grid-template-columns:36% 61%;gap:3%;align-items:center}
+#s6 .split{grid-template-columns:38% 59%;gap:3%}
+.copy,.reel,figure{min-width:0}
+.label{color:var(--sea);margin-bottom:.9cqw}
+h1,h2,p,figure,ol{margin:0}
+h1{font-size:4.1cqw;line-height:1.03;letter-spacing:-.048em;text-wrap:balance}
+#s1 h1{font-size:5.1cqw}
+#s4 h1{font-size:3.55cqw}
+#s6 h1{font-size:2.75cqw;letter-spacing:-.035em;font-family:"Liberation Mono",monospace}
+h2{font-size:1.65cqw;letter-spacing:-.025em;margin-bottom:.5cqw}
+p{font-size:1.78cqw;line-height:1.3;letter-spacing:-.012em;margin-top:1.15cqw;text-wrap:pretty}
+p.small{font-size:1.25cqw;line-height:1.35;color:var(--muted);margin-top:1cqw}
+p.subline{font-size:1.18cqw;line-height:1.35;color:var(--muted);border-top:1px solid var(--line);padding-top:.85cqw;margin-top:1cqw}
+.metric,.count b{font-weight:700;color:var(--needle);letter-spacing:-.05em;line-height:1}
+.metric{font-size:7.6cqw;margin:.25cqw 0}
+.metric + p{margin-top:.3cqw}
+.count{font-size:1.55cqw;margin-top:1cqw}
+.count b{display:block;font-size:3.1cqw;margin-bottom:.2cqw}
+#s3 .held b{color:var(--sea)}
+.frame{position:relative;overflow:hidden;background:#f3f7fa;cursor:pointer;aspect-ratio:16/9;border:1px solid var(--line)}
+video{display:block;width:100%;height:100%;object-fit:contain}
+figcaption{justify-content:space-between;gap:.8cqw;color:var(--muted);font-size:1.12cqw;line-height:1.28;padding-top:.65cqw}
+figcaption span{color:var(--sea);flex:none}
+figcaption strong{font-weight:500;text-align:right;color:var(--ink)}
+.options{gap:1.15cqw;margin-top:1.35cqw;font-size:1.22cqw;flex-wrap:wrap}
+.option{padding:.45cqw 0;text-align:left;border-bottom:2px solid var(--line);color:var(--muted)}
+.option[aria-pressed=true]{border-color:var(--needle);color:var(--ink);font-weight:700}
+.badge{margin-top:1cqw;padding:.75cqw .95cqw;background:var(--warn-bg);border-left:3px solid var(--needle);
+  font-size:1.1cqw;line-height:1.34;color:var(--ink)}
+.mech{font-size:1.3cqw;line-height:1.34;color:var(--ink);margin-top:.95cqw}
+/* Screen 5: dual HD comparison */
+.dual,.hero2,.qa{display:flex;flex-direction:column;gap:1cqw;min-height:0}
+.dual h1,.hero2 h1,.qa h1{font-size:2.95cqw}
+.dual-head,.hero2-head{display:flex;flex-direction:column;gap:.25cqw}
+.dual-head .label,.hero2-head .label,.qa-head .label{margin-bottom:.15cqw}
+.pair{display:grid;grid-template-columns:49% 49%;gap:2%;align-items:start}
+.pair figcaption strong{text-align:left;font-size:1.12cqw}
+/* Screen 7: Hero #2 + GET comparison + audit bar */
+.hero2{gap:.75cqw}
+.hero2-top{display:grid;grid-template-columns:34% 64%;gap:2%;align-items:center}
+.hero2-top h1{font-size:2.3cqw;font-family:"Liberation Mono",monospace;letter-spacing:-.03em}
+.hero2-top .badge{margin-top:0;font-size:.98cqw;line-height:1.28;padding:.5cqw .8cqw}
+.pair-wide{display:grid;grid-template-columns:52% 45.5%;gap:2.5%;align-items:start}
+.pair-wide figure{min-width:0}
+.pair-wide figcaption strong{text-align:left;font-size:1.06cqw}
+.audit{border-top:1px solid var(--line);padding-top:.55cqw;font-size:1.01cqw;line-height:1.28;color:var(--muted)}
+.audit b{color:var(--sea);margin-right:.7cqw}
+/* Screen 8: side-by-side heroes + quick replay + 3 questions */
+.qa-top{justify-content:space-between;gap:2cqw;flex-wrap:wrap}
+.qa-top h1{font-size:2.6cqw}
+.qa-top .options{margin-top:0;gap:1.1cqw;font-size:1.18cqw}
+.qa .reel{min-height:0}
+.qa .pair{grid-template-columns:40% 40%;justify-content:center;gap:2%}
+.qa .solo{width:42%;margin:0 auto}
+.qa figcaption{padding-top:.4cqw;font-size:1.02cqw}
+.questions{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;padding:0;list-style:none;
+  border-top:1px solid var(--line);padding-top:.9cqw;counter-reset:qs}
+.questions li{counter-increment:qs;font-size:1.13cqw;line-height:1.32;color:var(--ink);
+  display:flex;flex-direction:column;gap:.35cqw}
+.questions li::before{content:"0"counter(qs);font:700 1.05cqw/1 "Liberation Mono",monospace;color:var(--needle)}
+#bar{position:relative;height:5.2cqw;border-top:1px solid var(--line)}
+.buttons{gap:.9cqw}
+.buttons button{min-width:2.2cqw;min-height:2.7cqw;font-size:1.55cqw}
+#speed,#present,#play,#zoom{font-size:1.15cqw;font-weight:600}
+.enlarged{position:absolute;inset:5.8cqw 3.6% 5.4cqw;z-index:1;background:#fff;display:grid;
+  place-content:center;grid-template-columns:min(100%,142dvh)}
+#full{font-family:monospace}
+#scrub{width:11cqw;height:.3cqw;accent-color:var(--sea)}
+#steps button{width:2.4cqw;padding:.8cqw .16cqw}
+#steps button::after{content:"";display:block;height:.26cqw;background:var(--line)}
+#steps button[aria-current]::after,#steps button:hover::after{background:var(--needle)}
+#notes{position:fixed;inset:auto 0 0;background:white;border-top:3px solid var(--sea);z-index:2;max-height:45vh;overflow:auto;padding:22px}
+#notes p{font-size:20px;margin:10px 0}
+@media (max-aspect-ratio:1/1){
+  #deck{display:flex;flex-direction:column;height:auto;max-height:none;min-height:100dvh;padding:0 4%}
+  header,#bar{height:13cqw;font-size:2.6cqw}
+  .brand,#number,.label,figcaption span,.audit b{font-size:2.3cqw}
+  .brand i,#steps,#full,#zoom{display:none}
+  .brand{max-width:22cqw}
+  nav{gap:2cqw}
+  .slide{flex:1;padding:4cqw 0}
+  .split,#s6 .split,.pair,.pair-wide,.hero2-top,.questions{display:flex;flex-direction:column;gap:3.5cqw}
+  .qa .pair,.qa .solo{width:100%}
+  .split>*,.pair>*,.pair-wide>*,.hero2-top>*{width:100%}
+  h1,#s1 h1,#s4 h1,#s6 h1,.dual h1,.hero2 h1,.hero2-top h1,.qa h1,.qa-top h1{font-size:6.8cqw}
+  h1 br{display:none}
+  #s1 h1 br,#s2 h1 br{display:inline}
+  p,.options,.count,h2,.mech{font-size:3.8cqw}
+  .options{gap:3.5cqw}
+  figcaption,figcaption strong,.pair figcaption strong,.pair-wide figcaption strong,p.small,p.subline,.badge,.audit,.questions li{font-size:3.1cqw}
+  .questions li::before{font-size:3cqw}
+  .count b{font-size:5.8cqw}
+  .metric{font-size:13cqw}
+  #scrub{width:19cqw;height:1cqw}
+  .buttons{gap:2.5cqw}
+  .buttons button,#speed,#present,#play{font-size:3.8cqw;min-width:6cqw;min-height:7.5cqw}
+}
+</style>
+</head>
+<body>
+<main id="deck">
+  <header>
+    <span class="brand"><i></i> Needle handling</span>
+    <nav aria-label="Acts">
+      <button data-go="1">I &nbsp; GET</button>
+      <button data-go="4">II &nbsp; Evolution</button>
+      <button data-go="8">III &nbsp; Discussion</button>
+    </nav>
+    <span id="number"></span>
+  </header>
+  <section class="slide act1" id="s1" data-sec="25"
+            data-time="0:00–0:25" data-title="From a cup to a needle" hidden>
+          <div class="split switch"><div class="copy"><div class="label">Starting with GET</div><h1>From a cup<br>to a needle</h1><p>Passive finger geometry on one motor lifts everyday objects cleanly. Can it guide a sewing needle?</p>
+            <div class="options"><button class="option" data-key="GET_D501_cup" aria-pressed="true">GET D501</button><button class="option" data-key="stock_yam_cup" aria-pressed="false">Stock YAM</button></div></div>
+            <div class="reel"><figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/GET_D501_cup_v21.mp4" data-cues="[]"
+            aria-label="GET on YAM · 30.22 mm lift · 0.15 mm slip · 5 N per finger"></video></div>
+          <figcaption><span>Simulation</span><strong>GET on YAM · 30.22 mm lift · 0.15 mm slip · 5 N per finger</strong></figcaption>
+        </figure><figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/stock_yam_cup_v21.mp4" data-cues="[]"
+            aria-label="Stock YAM · 30.00 mm lift · 5 N per finger"></video></div>
+          <figcaption><span>Simulation</span><strong>Stock YAM · 30.00 mm lift · 5 N per finger</strong></figcaption>
+        </figure></div></div><aside class="speaker" hidden>Thanks for making time. Your GET gripper has been a huge inspiration—it shows how far passive finger geometry can go on a single motor. On everyday objects like this cup, GET lifts cleanly with almost zero slip. What if we push that single-motor idea to a sewing needle?</aside></section>
+<section class="slide act1" id="s2" data-sec="50"
+            data-time="0:25–1:15" data-title="GET picks up the needle" hidden>
+          <div class="split"><div class="copy"><div class="label">GET D501 · ALOHA 72 mm · at 5 Newtons grip force</div>
+            <h1>GET picks up<br>the needle</h1><p>Under silicone puncture reaction load at 5 Newtons grip force, it turns</p><div class="metric">108°</div><p>and slips <b>5.07 mm</b> (&gt; 5 mm drop threshold) between the fingers.</p><p class="small">Native mount · exact replay: 108.36° rotation, 5.07 mm slip.</p></div><figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/GET_D501_v21.mp4" data-cues="[]"
+            aria-label="ALOHA 72 mm · Silicone push proxy · 5 N grip force · 108.36° rot · 5.07 mm slip"></video></div>
+          <figcaption><span>Simulation</span><strong>ALOHA 72 mm · Silicone push proxy · 5 N grip force · 108.36° rot · 5.07 mm slip</strong></figcaption>
+        </figure></div><aside class="speaker" hidden>Here is GET on a curved sewing needle at 5 Newtons grip force—native mount, no tricks. Watch as it pushes into silicone. [Pause 4 seconds while the needle spins.] Picking up the needle already works. Then puncture reaction torque hits, and the needle spins about 108 degrees and slips over 5 millimeters. That gave me a sharp target: keeping one parallel actuator and everyday cup grasping, can we discover finger geometry that locks a sub-millimeter needle against puncture torque?</aside></section>
+<section class="slide act1" id="s3" data-sec="30"
+            data-time="1:15–1:45" data-title="I tried a V-groove by hand" hidden>
+          <div class="split"><div class="copy"><div class="label">Hand design · needle_v2</div>
+            <h1>I tried a V-groove by hand</h1><p class="count held"><b>9 / 18</b> Curved needle held under load (9 / 18 rotated)</p><p class="count"><b>10 / 12</b> Straight needle pickup failed</p><p class="small">The other 2 straight trials had invalid contact. No valid straight push.</p></div><figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/needle_v2_v21.mp4" data-cues="[]"
+            aria-label="ALOHA · Silicone push proxy · 5 N per finger"></video></div>
+          <figcaption><span>Simulation</span><strong>ALOHA · Silicone push proxy · 5 N per finger</strong></figcaption>
+        </figure></div><aside class="speaker" hidden>First I designed needle_v2 by hand, adding V-grooves to cradle the shaft. That got halfway: on curved needles it holds 9 of 18 trials instead of spinning every time, but straight-needle pickup still fails 10 of 12 times. Every hand patch fixed one failure mode and broke another.</aside></section>
+<section class="slide act2" id="s4" data-sec="50"
+            data-time="1:45–2:35" data-title="17 seeds and an evolutionary loop" hidden>
+          <div class="split switch"><div class="copy"><div class="label">17 seeds · GET included</div><h1>17 seeds and an evolutionary loop</h1><p>AI proposes 3D-printable rigid-plus-TPU fingers—plus simple steel inserts—evaluated on needle pickup, push-through, handoff, and everyday grasping.</p>
+            <div class="options"><button class="option" data-key="F4" aria-pressed="true">F4 · Best seed (45/86)</button><button class="option" data-key="F1" aria-pressed="false">F1 · Pleats</button><button class="option" data-key="F8" aria-pressed="false">F8 · Claws</button></div><p class="subline">Single-motor parallel jaw · 3D-printable rigid + TPU + simple steel inserts · asymmetric fingers allowed · best valid Gen 0 seed F4: 45/86 nondiag checks (E10 passed)</p></div>
+            <div class="reel"><figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/hd/F4.mp4" data-cues="[]"
+            aria-label="Gen 0 seed F4 · 45/86 nondiag checks · 4 load-bearing sprags (E10 passed)"></video></div>
+          <figcaption><span>1080p HD Sim</span><strong>Gen 0 seed F4 · 45/86 nondiag checks · 4 load-bearing sprags (E10 passed)</strong></figcaption>
+        </figure><figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/hd/F1.mp4" data-cues="[]"
+            aria-label="Gen 0 seed F1 · partly new alongside F-FOLD2"></video></div>
+          <figcaption><span>1080p HD Sim</span><strong>Gen 0 seed F1 · partly new alongside F-FOLD2</strong></figcaption>
+        </figure><figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/hd/F8.mp4" data-cues="[]"
+            aria-label="Gen 0 seed F8 · non-novel retractable-claw probe"></video></div>
+          <figcaption><span>1080p HD Sim</span><strong>Gen 0 seed F8 · non-novel retractable-claw probe</strong></figcaption>
+        </figure></div></div><aside class="speaker" hidden>So I built an evolutionary loop where AI proposes 3D-printable rigid-plus-TPU fingers—plus simple steel inserts, allowing the left and right fingers to be asymmetric—and a physics evaluator tests needle pickup, push-through, handoff, and everyday grasping. We seed the loop with 17 diverse mechanisms, including GET itself. Our strongest valid hand-written seed, F4, passes 45 of 86 nondiagnostic needle checks using four load-bearing sprags. Others are mechanical probes: F1 is partly new alongside F-FOLD2, and F8 is a non-novel retractable-claw seed [optional 5s webcam prop if F8_demo is printed].</aside></section>
+<section class="slide act2" id="s5" data-sec="55"
+            data-time="2:35–3:30" data-title="Why raw asymmetric seeds aren&#x27;t enough (F6 &amp; F7)" hidden>
+          <div class="dual">
+          <div class="dual-head">
+            <div class="label">Asymmetric seeds · 2016–2026 search vs. Tapias et al. (2025) UR3 EndoStitch &amp; Capio SLIM</div>
+            <h1>Why raw asymmetric seeds aren’t enough (F6 &amp; F7)</h1>
+          </div>
+          <div class="pair">
+            <figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/hd/F6.mp4" data-cues="[]"
+            aria-label="F6 (spoon backstop): slips under twist &amp; collides in handoff"></video></div>
+          <figcaption><span>1080p HD Sim</span><strong>F6 (spoon backstop): slips under twist &amp; collides in handoff</strong></figcaption>
+        </figure>
+            <figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/hd/F7.mp4" data-cues="[]"
+            aria-label="F7 (exposed-tip guide): 46/86 checks, but moving door carries 0 N (dead part in E10 ablation)"></video></div>
+          <figcaption><span>1080p HD Sim</span><strong>F7 (exposed-tip guide): 46/86 checks, but moving door carries 0 N (dead part in E10 ablation)</strong></figcaption>
+        </figure>
+          </div>
+        </div><aside class="speaker" hidden>Two asymmetric seeds—F6&#x27;s spoon-like backstop and F7&#x27;s exposed-tip guide—looked unusual in our 2016–2026 robotics search for a single-motor parallel gripper; their closest relatives are dedicated surgical passers like Tapias et al.&#x27;s UR3 EndoStitch and Capio SLIM. Yet neither raw seed solves the task: F6 slips under twist and collides in handoff, and while F7 passes 46 of 86 checks, ablation showed its moving door carries zero Newtons—a dead part. That&#x27;s why we let evolution mutate real load-bearing contact geometry rather than stopping at human seeds.</aside></section>
+<section class="slide act2" id="s6" data-sec="70"
+            data-time="3:30–4:40" data-title="Hero #1: g00004-m004 (Provisional)" hidden>
+          <div class="split"><div class="copy"><div class="label">Hero #1 · 200+ archived designs (150 eligible ranked; 0 elites)</div>
+            <h1>g00004-m004</h1><div class="badge">PROVISIONAL (closest to passing — 0 elites yet) · Gen 4 (F10 → g00001-m002 → g00001-m002-c000-002 → g00004-m004, Codex biology lens) · 60/86 nondiag checks passed (26/86 failed: ALOHA 29/43, YAM 31/43; +15 vs best valid seed F4) · task 0.533 · 19/36 needle-pushing proxy checks (run best) · 12/12 handoffs · 11/12 post-handoff receiver-hold checks · 6/12 hold checks · 4.3% invalid contacts · dwell telemetry: 4/4 seats loaded (0 unloaded); needle contact mainly front tip seat (96% giver; rear heel rare 3/2,878, formal E10 pending)</div><p class="mech">Inspired by an elephant's trunk tip, split sprung TPU95A tip and heel seats (1.32 mm travel) close against a shared steel rib (front tip does almost all needle work).</p><p class="small">Top 3 gaps: ALOHA 40 N needle-pushing proxy vs Capio SLIM (32.0 pp), YAM 40 N needle-pushing proxy vs Capio SLIM (29.5 pp), YAM 5 N hold vs needle_v2 (17.3 pp).</p></div><figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/hd/g00004-m004.mp4" data-cues="[]"
+            aria-label="g00004-m004 · ALOHA 5 N · Full view &amp; right-hand cutaway"></video></div>
+          <figcaption><span>1080p HD Sim</span><strong>g00004-m004 · ALOHA 5 N · Full view &amp; right-hand cutaway</strong></figcaption>
+        </figure></div><aside class="speaker" hidden>So far, our provisional pilot has evaluated 200+ archived designs across ALOHA and YAM—150 eligible ranked, with zero elites yet. Fewest failed checks dropped steadily from 40 of 86 on our best Gen 0 seed down to 33 in Gen 1, 31 in Gen 3, and now 26 of 86 failed on our Gen 4 leader, g00004-m004.
+
+Watch the right-hand cutaway: inspired by paired lobes of an elephant&#x27;s trunk tip, it evolved paired TPU95A seats—front tip and rear heel (1.32 mm travel)—closing against a shared steel rib.
+
+[Pause 4 seconds on cutaway contact.]
+
+That reaches 60 of 86 nondiagnostic checks—15 ahead of best valid seed F4—with a new run-best 19 of 36 needle-pushing proxy checks, 12 of 12 handoffs, and 11 of 12 post-handoff receiver-hold checks. To be transparent about telemetry: the front tip seat does almost all the needle work (96% of giver episodes, up to 83.9 Newtons), while the rear heel seat loads on full jaw closure (31 of 31 dwell checks) and only catches the needle as a rare secondary backstop in 3 of 2,878 episodes—so formal E10 removal ablation will tell us whether the heel seat is actually needed.</aside></section>
+<section class="slide act2" id="s7" data-sec="80"
+            data-time="4:40–6:00" data-title="Hero #2: g00003-m004-c000-000 (Provisional) &amp; Rigor Check" hidden>
+          <div class="hero2">
+          <div class="hero2-top">
+            <div class="hero2-head">
+              <div class="label">Hero #2 &amp; Rigor Check · Provisional</div>
+              <h1>g00003-m004-c000-000</h1>
+            </div>
+            <div class="badge">PROVISIONAL (closest to passing — 0 elites yet) · Gen 3 (F13 → g00003-m004 → CMA) · 55/86 nondiag checks passed (31/86 failed: ALOHA 28/43, YAM 27/43) · task 0.596 · 12/12 handoffs · 12/12 post-handoff receiver-hold checks · 5/12 hold checks · 14/36 needle-pushing proxy checks · 5.2% invalid contacts · telemetry: 4/4 angled draw slides loaded (99.6% giver / 97% receiver active; formal E10 pending)</div>
+          </div>
+          <div class="pair-wide">
+            <figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/hd/g00003-m004-c000-000.mp4" data-cues="[]"
+            aria-label="Toolroom-style 40.2° angled PETG cross slide (1.09 mm travel): oblique draw motion seats needle across 0.22 mm relief · ALOHA 5 N"></video></div>
+          <figcaption><span>1080p HD Sim</span><strong>Toolroom-style 40.2° angled PETG cross slide (1.09 mm travel): oblique draw motion seats needle across 0.22 mm relief · ALOHA 5 N</strong></figcaption>
+        </figure>
+            <figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/GET_D501_v21.mp4" data-cues="[]"
+            aria-label="GET reference · 108.36° rot, 5.07 mm slip at 5 N grip"></video></div>
+          <figcaption><span>Baseline Sim</span><strong>GET reference · 108.36° rot, 5.07 mm slip at 5 N grip</strong></figcaption>
+        </figure>
+          </div>
+          <footer class="audit"><b>Provisional caveats &amp; anti-cheat hygiene:</b> 200+ archived designs (150 eligible ranked; elites=0, provisional_elites=0): failed checks 40/86 → 33/86 → 31/86 → 26/86 · Every candidate passes automated joint-activity and contact-load telemetry checks (zero unloaded joints and verified loaded dwell across robots); full causal part-removal ablation (E10) and V21 98-object everyday-grasp confirmation remain gated behind clearing the full 86-check needle screen (all compute stays on the main evolution line until Tuesday) · Top gaps vs Capio SLIM on needle pushing at 40-Newton grip force: 29.5–32.0 pp (Hero #1) and 32.0–37.0 pp (Hero #2) · Anti-cheat: quarantined sim_unreliable parents, rejected 23,084 N unphysical spike, filtered 0 N dead parts (F7 door).</footer>
+        </div><aside class="speaker" hidden>Our Gen 3 runner-up, g00003-m004-c000-000—an independent lineage from F13—found a completely different strategy: a toolroom-style cross slide where a steel flat land rides on a 40.2-degree angled PETG rail (1.09 mm travel), converting jaw closure into oblique draw motion that seats the needle against opposing heel and toe lands across a 0.22 mm relief. It is actively loaded in 99.6% of giver and 97% of receiver episodes (15 to 41 Newtons median across 5 to 40 Newton grip, 204 Newtons peak), passing 55 of 86 checks with a higher task score of 0.596, 12 of 12 handoffs, and 12 of 12 post-handoff receiver holds.
+
+To stay completely honest: these Gen 3–4 leaders are provisional telemetry-verified candidates with zero elites so far—they still trail surgical Capio SLIM by 29.5 to 37 percentage points on needle pushing at 40-Newton grip force. Every candidate passes automated joint-activity and contact-load telemetry checks (zero unloaded joints and verified loaded dwell); full causal part-removal ablation (E10) and V21 98-object everyday-grasp confirmation remain gated behind clearing all 86 needle checks while evolution keeps running until Tuesday.
+
+(20s Audit Footer) Why trust even early sim gains? Because we built anti-cheat hygiene first—quarantining unreliable parents, rejecting a 23,084-Newton unphysical spike, and filtering out zero-Newton dead parts like F7&#x27;s door before picking these two.</aside></section>
+<section class="slide act3" id="s8" data-sec="240"
+            data-time="6:00–10:00" data-title="Questions for the GET author" hidden>
+          <div class="qa">
+          <div class="qa-top">
+            <div class="qa-head">
+              <div class="label">Discussion · 6:00–10:00</div>
+              <h1>Questions for the GET author</h1>
+            </div>
+            <div class="options" aria-label="Quick replay clip selector">
+              <button class="option" data-key="both_heroes" aria-pressed="true">Hero #1 &amp; #2</button>
+              <button class="option" data-key="GET_D501" aria-pressed="false">GET</button>
+              <button class="option" data-key="needle_v2" aria-pressed="false">needle_v2</button>
+              <button class="option" data-key="g00004-m004" aria-pressed="false">Hero #1</button>
+              <button class="option" data-key="g00003-m004-c000-000" aria-pressed="false">Hero #2</button>
+            </div>
+          </div>
+          <div class="reel">
+            <div class="pair">
+              <figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/hd/g00004-m004.mp4" data-cues="[]"
+            aria-label="Hero #1 · g00004-m004 · Split sprung TPU95A tip &amp; heel seats + shared steel rib"></video></div>
+          <figcaption><span>1080p HD Sim</span><strong>Hero #1 · g00004-m004 · Split sprung TPU95A tip &amp; heel seats + shared steel rib</strong></figcaption>
+        </figure>
+              <figure>
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/hd/g00003-m004-c000-000.mp4" data-cues="[]"
+            aria-label="Hero #2 · g00003-m004-c000-000 · 40.2° angled PETG cross slide (oblique draw motion)"></video></div>
+          <figcaption><span>1080p HD Sim</span><strong>Hero #2 · g00003-m004-c000-000 · 40.2° angled PETG cross slide (oblique draw motion)</strong></figcaption>
+        </figure>
+            </div>
+            <figure class="solo">
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/GET_D501_v21.mp4" data-cues="[]"
+            aria-label="GET baseline · 108.36° rot, 5.07 mm slip at 5 N"></video></div>
+          <figcaption><span>Baseline Sim</span><strong>GET baseline · 108.36° rot, 5.07 mm slip at 5 N</strong></figcaption>
+        </figure>
+            <figure class="solo">
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/needle_v2_v21.mp4" data-cues="[]"
+            aria-label="needle_v2 hand V-groove · curved 9 / 18 held, straight 10 / 12 failed"></video></div>
+          <figcaption><span>Baseline Sim</span><strong>needle_v2 hand V-groove · curved 9 / 18 held, straight 10 / 12 failed</strong></figcaption>
+        </figure>
+            <figure class="solo">
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/hd/g00004-m004.mp4" data-cues="[]"
+            aria-label="Hero #1 · g00004-m004 · 60/86 nondiag checks, 19/36 push proxy (provisional)"></video></div>
+          <figcaption><span>1080p HD Sim</span><strong>Hero #1 · g00004-m004 · 60/86 nondiag checks, 19/36 push proxy (provisional)</strong></figcaption>
+        </figure>
+            <figure class="solo">
+          <div class="frame"><video muted playsinline loop preload="metadata"
+            src="media/hd/g00003-m004-c000-000.mp4" data-cues="[]"
+            aria-label="Hero #2 · g00003-m004-c000-000 · 55/86 nondiag checks, task 0.596 (provisional)"></video></div>
+          <figcaption><span>1080p HD Sim</span><strong>Hero #2 · g00003-m004-c000-000 · 55/86 nondiag checks, task 0.596 (provisional)</strong></figcaption>
+        </figure>
+          </div>
+          <ol class="questions">
+            <li>Looking at these two mechanisms—g00004-m004&#x27;s split sprung TPU95A tip and heel seats (front tip seat doing almost all needle work) closing against a shared steel rib vs. g00003-m004-c000-000&#x27;s 40.2-degree angled PETG cross slide converting jaw closure into oblique draw motion—which one do you expect will survive real FDM 0.4 mm tolerance and TPU friction better, and where will sim-to-real break first?</li>
+            <li>Our best Gen 4 design still trails a surgical Capio SLIM by 29.5 to 32.0 percentage points on needle pushing at 40-Newton grip force because it has to preserve everyday grasping on a single parallel motor. Where would you draw the line between generality and needle performance?</li>
+            <li>When I print the first pair for a real robot next month, what is the single physical test—curved suturing, straight pickup, or silicone push-through—that would make you say this evolved geometry truly works?</li>
+          </ol>
+        </div><aside class="speaker" hidden>[6:00–10:00 Q&amp;A · Use keys 1–5 or quick replay buttons to toggle Hero #1 &amp; #2, GET, needle_v2, Hero #1, or Hero #2. Ask one question at a time and listen.] Q1: Looking at these two mechanisms—g00004-m004&#x27;s split sprung TPU95A tip and heel seats (front tip seat doing almost all needle work) closing against a shared steel rib vs. g00003-m004-c000-000&#x27;s 40.2-degree angled PETG cross slide converting jaw closure into oblique draw motion—which one do you expect will survive real FDM 0.4 mm tolerance and TPU friction better, and where will sim-to-real break first? Q2: Our best Gen 4 design still trails a surgical Capio SLIM by 29.5 to 32.0 percentage points on needle pushing at 40-Newton grip force because it has to preserve everyday grasping on a single parallel motor. Where would you draw the line between generality and needle performance? Q3: When I print the first pair for a real robot next month, what is the single physical test—curved suturing, straight pickup, or silicone push-through—that would make you say this evolved geometry truly works?</aside></section>
+  <div id="bar">
+    <div class="buttons">
+      <button id="play" aria-label="Pause" title="Play or pause (K)">Ⅱ</button>
+      <button id="restart" title="Replay (R)" aria-label="Replay">↺</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Seek in video">
+      <button id="speed" title="Change video speed">1×</button>
+      <button id="zoom" title="Enlarge video (M)" aria-pressed="false">Enlarge</button>
+    </div>
+    <div id="steps" aria-label="Go to slide"></div>
+    <div class="buttons">
+      <button id="present" title="Presenter window (P)">Notes</button>
+      <button id="full" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button>
+      <button id="prev" aria-label="Previous slide" title="Previous slide">←</button>
+      <button id="next" aria-label="Next slide" title="Next slide">→</button>
+    </div>
+  </div>
+</main>
+<aside id="notes" hidden><b></b><p></p></aside>
+
+<script>(() => {
+  const byId = id => document.getElementById(id);
+  const slides = [...document.querySelectorAll('.slide')];
+  const acts = [...document.querySelectorAll('nav button')];
+  const allVideos = [...document.querySelectorAll('video')];
+  const options = slide => [...slide.querySelectorAll('.option')];
+  const rates = [1, 0.5, 0.25];
+  let index = 0, active = [], rate = 0, start = Date.now(), popup;
+  const clock = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+
+  // Support deduplicated single-file HTML bundle via Blob URLs.
+  if (window.__BUNDLE__) {
+    const urls = {};
+    const toUrl = key => {
+      if (!urls[key]) {
+        const bin = atob(window.__BUNDLE__[key]);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        urls[key] = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+      }
+      return urls[key];
+    };
+    for (const video of allVideos) {
+      const key = video.getAttribute('src');
+      if (key && window.__BUNDLE__[key]) {
+        video.dataset.origSrc = key;
+        video.src = toUrl(key);
+      }
+    }
+  }
+
+  function updateNotes() {
+    const slide = slides[index];
+    const elapsed = clock(Math.floor((Date.now() - start) / 1000));
+    const title = slide.dataset.time + ' · ' + slide.dataset.title + ' · Elapsed ' + elapsed;
+    const text = slide.querySelector('.speaker').textContent;
+    byId('notes').querySelector('b').textContent = title;
+    byId('notes').querySelector('p').textContent = text;
+    if (popup && !popup.closed) {
+      const doc = popup.document;
+      doc.querySelector('b').textContent = title;
+      doc.querySelector('p').textContent = text;
+      doc.querySelector('small').textContent = 'Next · ' + (slides[index + 1]?.dataset.title || 'End');
+    }
+  }
+
+  function present() {
+    popup = window.open('', 'tuesday-notes', 'width=800,height=620');
+    if (!popup) {
+      byId('notes').hidden = false;
+      return;
+    }
+    popup.document.title = 'Speaker notes';
+    popup.document.body.innerHTML = '<main style="font:22px/1.45 sans-serif;padding:18px;color:#10283e">' +
+      '<b></b><p></p><hr><small></small></main>';
+    updateNotes();
+  }
+
+  function playback(play, restart = false) {
+    for (const video of active) {
+      if (restart) video.currentTime = 0;
+      video.playbackRate = rates[rate];
+      if (!play) video.pause();
+      else video.play().catch(error => {
+        if (error.name !== 'AbortError') {
+          video.closest('figure').querySelector('strong').textContent = 'Playback unavailable · Try replay';
+        }
+      });
+    }
+  }
+
+  function indicators() {
+    const v = active[0];
+    if (!v) return;
+    byId('play').textContent = v.paused ? '▶' : 'Ⅱ';
+    byId('play').setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
+    byId('scrub').value = v.duration ? v.currentTime * 1000 / v.duration : 0;
+  }
+
+  for (const video of allVideos) {
+    const cues = JSON.parse(video.dataset.cues || '[]');
+    const caption = video.closest('figure').querySelector('strong');
+    const update = () => {
+      if (cues.length) {
+        const cue = cues.filter(c => c[0] <= video.currentTime).pop();
+        if (cue) caption.textContent = cue[1];
+      }
+      if (video === active[0]) indicators();
+    };
+    for (const event of ['play', 'pause', 'timeupdate', 'seeked']) video.addEventListener(event, update);
+    video.onclick = () => playback(video.paused);
+  }
+
+  function choose(slide, selected) {
+    zoom(false);
+    const choices = options(slide);
+    const reels = [...slide.querySelectorAll('.reel > *')];
+    choices.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === selected));
+      if (reels[i]) reels[i].hidden = i !== selected;
+    });
+    for (const v of allVideos) v.pause();
+    active = [...slide.querySelectorAll('video')].filter(v => !v.closest('[hidden]'));
+    byId('zoom').hidden = active.length !== 1;
+    playback(true, true);
+    indicators();
+  }
+
+  function zoom(on) {
+    if (on && (active.length !== 1 || matchMedia('(max-aspect-ratio:1/1)').matches)) return;
+    active[0]?.closest('figure').classList.toggle('enlarged', on);
+    byId('zoom').setAttribute('aria-pressed', String(on));
+    byId('zoom').textContent = on ? 'Restore' : 'Enlarge';
+  }
+
+  function show(number) {
+    index = Math.max(0, Math.min(slides.length - 1, number - 1));
+    const slide = slides[index];
+    slides.forEach((s, i) => {
+      s.hidden = i !== index;
+      byId('steps').children[i].toggleAttribute('aria-current', !s.hidden);
+    });
+    acts.forEach((button, i) => button.toggleAttribute('aria-current', slide.classList.contains('act' + (i + 1))));
+    byId('prev').disabled = index === 0;
+    byId('next').disabled = index === slides.length - 1;
+    byId('number').textContent = '0' + (index + 1) + ' / 0' + slides.length;
+    choose(slide, 0);
+    history.replaceState(null, '', '#' + (index + 1));
+    updateNotes();
+  }
+
+  slides.forEach((slide, i) => {
+    const step = document.createElement('button');
+    step.title = (i + 1) + ' · ' + slide.dataset.title;
+    step.setAttribute('aria-label', step.title);
+    step.onclick = () => show(i + 1);
+    byId('steps').appendChild(step);
+    options(slide).forEach((button, j) => button.onclick = () => choose(slide, j));
+  });
+  acts.forEach(b => b.onclick = () => show(+b.dataset.go));
+  byId('prev').onclick = () => show(index);
+  byId('next').onclick = () => show(index + 2);
+  byId('present').onclick = present;
+  byId('play').onclick = () => playback(active[0].paused);
+  byId('restart').onclick = () => playback(true, true);
+  byId('zoom').onclick = () => zoom(byId('zoom').getAttribute('aria-pressed') !== 'true');
+  byId('speed').onclick = () => {
+    rate = (rate + 1) % rates.length;
+    byId('speed').textContent = rates[rate] + '×';
+    active.forEach(v => { v.playbackRate = rates[rate]; });
+  };
+  byId('scrub').oninput = e => {
+    for (const video of active) {
+      if (video.duration) video.currentTime = e.target.value / 1000 * video.duration;
+    }
+  };
+  byId('full').onclick = () => document.fullscreenElement
+    ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const key = event.key.toLowerCase();
+    if (event.target.matches('input') && key.startsWith('arrow')) return;
+    if (event.target.matches('button') && (key === ' ' || key === 'enter')) return;
+    if (['arrowright', 'arrowdown', 'pagedown', ' ', 'enter'].includes(key)) show(index + 2);
+    else if (['arrowleft', 'arrowup', 'pageup', 'backspace'].includes(key)) show(index);
+    else if (key === 'home') show(1);
+    else if (key === 'end') show(slides.length);
+    else if (key === 'p') present();
+    else if (key === 'n') byId('notes').hidden = !byId('notes').hidden;
+    else if (key === 'escape') { byId('notes').hidden = true; zoom(false); }
+    else if (key === 'm') byId('zoom').click();
+    else if (key === 't') { start = Date.now(); updateNotes(); }
+    else if (key === 'r') playback(true, true);
+    else if (key === 'k') byId('play').click();
+    else if (key === 'f') byId('full').click();
+    else if (/^[12345]$/.test(key)) options(slides[index])[+key - 1]?.click();
+    else return;
+    event.preventDefault();
+  });
+  const fromHash = () => show(parseInt(location.hash.slice(1), 10) || 1);
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  setInterval(updateNotes, 1000);
+})();
+</script>
+</body>
+</html>
