@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Passive single-motor fingers for surgical needles</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root {
   --ink: #1A1A1A;
@@ -141,68 +141,151 @@ b {
   margin-bottom: 18px;
 }
 
-/* Slide 4: Evolutionary loop */
-.constraint-bar {
-  font-size: 26px;
-  line-height: 1.4;
+/* Slide 4: Code representation */
+.code-card {
+  width: 900px;
+  flex: none;
+  background: #F8F9FA;
+  border: 1px solid #E2E5EA;
+  border-radius: 14px;
+  padding: 26px 28px;
+}
+
+.code-file {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
   color: var(--muted);
-  text-align: center;
-  margin-bottom: 52px;
+  margin-bottom: 18px;
 }
 
-.loop-row {
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  gap: 24px;
+.code-block {
+  border-left: 4px solid #D96B43;
+  padding-left: 16px;
 }
 
-.loop-card {
-  flex: 1;
-  max-width: 372px;
-  background: var(--soft);
-  border-top: 5px solid var(--ink);
-  padding: 34px 28px 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.code-block.struct {
+  border-left-color: var(--kw);
+  margin-top: 24px;
 }
 
-.loop-card.accent {
-  border-top-color: var(--kw);
+.code-tag {
+  font-size: 16px;
+  font-weight: 600;
+  color: #B8522E;
+  margin-bottom: 10px;
 }
 
-.loop-card h3 {
-  font-size: 28px;
-  color: var(--ink);
-}
-
-.loop-card.accent h3 {
+.code-block.struct .code-tag {
   color: var(--kw);
 }
 
-.loop-card p {
-  font-size: 24px;
-  line-height: 1.45;
+.code-pre {
+  margin: 0;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre;
+  overflow: hidden;
+}
+
+.code-pre .cm {
   color: var(--muted);
 }
 
-.loop-arrow {
-  align-self: center;
-  flex: none;
-  font-size: 30px;
-  color: var(--muted);
-  user-select: none;
+/* Slide 5: 3-stage evolution flow */
+.evo-grid {
+  display: grid;
+  grid-template-columns: 1fr 150px 1fr 150px 1fr;
+  align-items: start;
+  width: 100%;
 }
 
-.lineage-strip {
-  margin-top: 64px;
+.evo-col {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.evo-title {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  text-align: center;
+  margin-top: 16px;
+}
+
+.evo-sub {
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 6px;
+}
+
+.evo-arrow {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  padding-top: 110px;
+  text-align: center;
+}
+
+/* Slide 10: 3-column versatility showcase */
+.trio-row {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+}
+
+.trio-col {
+  width: 544px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trio-head {
   font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--ink);
+  text-align: center;
+  margin-top: 16px;
+}
+
+.trio-sub {
+  font-size: 19.5px;
+  line-height: 1.38;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 6px;
+}
+
+.summary-bar {
+  margin-top: 34px;
+  padding: 18px 28px;
+  background: var(--soft);
+  border-radius: 12px;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--ink);
+  text-align: center;
+}
+
+.gaps-box {
+  margin-top: 22px;
+  padding: 16px 20px;
+  background: var(--soft);
+  border-left: 4px solid var(--muted);
+  border-radius: 8px;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
 /* Slides 5 & 7: 2-image studio showcase */
@@ -238,10 +321,10 @@ b {
   gap: 26px;
 }
 
-/* Slide 11: Backup metrics table */
+/* Slide 13: Backup metrics tables */
 table.res {
   border-collapse: collapse;
-  font-size: 21px;
+  font-size: 18.5px;
   color: var(--ink);
   width: 100%;
 }
@@ -250,14 +333,14 @@ table.res th {
   font-weight: 600;
   color: var(--muted);
   text-align: right;
-  padding: 12px 8px;
+  padding: 9px 7px;
   border-bottom: 2px solid var(--ink);
   white-space: nowrap;
 }
 
 table.res td {
   text-align: right;
-  padding: 14px 8px;
+  padding: 10px 7px;
   border-bottom: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -277,6 +360,14 @@ table.res td:last-child {
 table.res tr.ours td {
   color: var(--kw);
   font-weight: 600;
+}
+
+.tbl-label {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--ink);
+  margin-bottom: 8px;
 }
 
 /* Slide 13: 3-column rigor steps */
@@ -373,152 +464,199 @@ table.res tr.ours td {
         <p class="t">Two opposing demands:</p>
         <p><b>~1 mm wire</b> — flat table pickup &amp; two-hand handoff.</p>
         <p style="margin-top:26px"><b>Off-axis torque</b> (τ = r × F) — twists needle inside flat pads.</p>
-        <p style="margin-top:34px; font-size:24px; color:var(--muted)">Manual V-grooves hold 9/18 curved, break 10/12 straight.</p>
+        <p style="margin-top:34px; font-size:24px; color:var(--muted)">Manual V-grooves: 19/72 straight pickups (10/12 failed on ALOHA 5 N).</p>
       </div>
     </div>
     <p class="cap" style="margin-top:28px">Conceptual task illustration · zero gripper parts</p>
   </div>
 </section>
 
-<!-- Slide 4: Act 3 -->
-<section id="method">
-  <h2>How: <span class="kw">evolving</span> passive single-motor fingers</h2>
+<!-- Slide 4: Act 3A Representation -->
+<section id="repr">
+  <h2>Representation: short <span class="kw">code</span> + 9 knobs</h2>
   <div class="main">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 736" style="width:1680px; max-width:100%; height:auto; margin:0 auto; display:block" role="img" aria-label="Nested two-level evolutionary loop: outer LLM mutates discrete mechanism code from simulation failure traces, inner CMA-ES optimizes continuous geometry parameters theta in MuJoCo 86-check physics gate, paired with a concrete Gen 0 spoon to Gen 5 wedge-shoe evolution path">
-  <defs>
-    <marker id="k-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1A1A1A"/>
-    </marker>
-    <marker id="k-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6B6B6B"/>
-    </marker>
-    <marker id="k-kw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A3242A"/>
-    </marker>
-  </defs>
-
-  <rect width="1680" height="736" fill="#FFFFFF"/>
-
-  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
-    <!-- Top Data-Structure & Constraint Strip -->
-    <rect x="0" y="6" width="1680" height="62" rx="14" fill="#F7F7F7" stroke="#E2E2E2" stroke-width="1.5"/>
-    <text x="840" y="45" text-anchor="middle" font-size="22" fill="#6B6B6B">
-      One finger design = <tspan font-weight="600" fill="#A3242A">discrete mechanism code</tspan> + <tspan font-weight="600" fill="#1A1A1A">continuous geometry θ</tspan>   ·   same 1-DOF motor, 3D-printable (rigid + TPU + steel)
-    </text>
-
-    <!-- ================= LEFT: NESTED OUTER / INNER LOOP ================= -->
-    <!-- Outer Loop Box (LLM) -->
-    <rect x="116" y="96" width="844" height="378" rx="18" fill="#FFFFFF" stroke="#A3242A" stroke-width="2.5"/>
-
-    <!-- Outer Loop Header -->
-    <rect x="144" y="120" width="128" height="32" rx="6" fill="#A3242A"/>
-    <text x="208" y="142" text-anchor="middle" font-size="15" font-weight="600" letter-spacing="0.8" fill="#FFFFFF">OUTER LOOP</text>
-    <text x="288" y="144" font-size="25" font-weight="600" fill="#1A1A1A">LLM edits mechanism code</text>
-    <text x="144" y="179" font-size="19.5" fill="#6B6B6B">Reads sim failure trace → proposes structural changes (ramps, slides, V-beds)</text>
-
-    <!-- Inner Loop Box nested inside Outer Loop (CMA-ES <-> MuJoCo) -->
-    <rect x="144" y="204" width="788" height="244" rx="14" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2"/>
-    <rect x="168" y="224" width="124" height="30" rx="6" fill="#1A1A1A"/>
-    <text x="230" y="245" text-anchor="middle" font-size="15" font-weight="600" letter-spacing="0.8" fill="#FFFFFF">INNER LOOP</text>
-    <text x="308" y="247" font-size="23" font-weight="600" fill="#1A1A1A">CMA-ES tunes geometry θ</text>
-    <text x="168" y="279" font-size="18.5" fill="#6B6B6B">Fixes mechanism code → searches exact angles, clearances &amp; stiffness</text>
-
-    <!-- Inner Left Sub-card: Candidate theta -->
-    <rect x="168" y="302" width="284" height="122" rx="12" fill="#FFFFFF" stroke="#D4D4D4" stroke-width="1.5"/>
-    <text x="190" y="340" font-size="20.5" font-weight="600" fill="#1A1A1A">Candidate params θ</text>
-    <text x="190" y="372" font-size="17.5" fill="#6B6B6B">Ramp angles, jaw gaps,</text>
-    <text x="190" y="398" font-size="17.5" fill="#6B6B6B">pad thickness &amp; stiffness</text>
-
-    <!-- Inner Round-trip Arrows between CMA-ES and MuJoCo -->
-    <line x1="464" y1="344" x2="534" y2="344" stroke="#1A1A1A" stroke-width="3" marker-end="url(#k-ink)"/>
-    <text x="499" y="332" text-anchor="middle" font-size="16.5" font-weight="600" fill="#1A1A1A">test θ</text>
-    <line x1="542" y1="384" x2="472" y2="384" stroke="#6B6B6B" stroke-width="2.5" marker-end="url(#k-muted)"/>
-    <text x="507" y="408" text-anchor="middle" font-size="16" fill="#6B6B6B">score</text>
-
-    <!-- Inner Right Sub-card: MuJoCo 86-Check Gate -->
-    <rect x="554" y="302" width="354" height="122" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.75"/>
-    <text x="578" y="338" font-size="20.5" font-weight="600" fill="#1A1A1A">MuJoCo 86-Check Gate</text>
-    <text x="578" y="368" font-size="17.5" fill="#6B6B6B">Pickup · Torque-push · Handoff</text>
-    <text x="578" y="396" font-size="16" font-weight="600" fill="#A3242A">ALOHA &amp; YAM · kills 0 N dead parts</text>
-
-    <!-- Down Arrow: Inner Loop -> Archive -->
-    <line x1="731" y1="474" x2="731" y2="530" stroke="#1A1A1A" stroke-width="3" marker-end="url(#k-ink)"/>
-    <text x="746" y="510" font-size="17.5" fill="#6B6B6B">best θ + failure log</text>
-
-    <!-- Archive Box -->
-    <rect x="272" y="538" width="688" height="74" rx="14" fill="#F7F7F7" stroke="#D4D4D4" stroke-width="2"/>
-    <text x="616" y="570" text-anchor="middle" font-size="20.5" font-weight="600" fill="#1A1A1A">
-      Design Archive · <tspan fill="#A3242A">17 seeds → 217 designs</tspan>
-    </text>
-    <text x="616" y="597" text-anchor="middle" font-size="16" fill="#6B6B6B">
-      Starts from GET + 16 diverse seeds · keeps top survivors each generation
-    </text>
-
-    <!-- Bold Crimson Outer Feedback Return Path: Archive -> Outer Loop LLM -->
-    <path d="M 272 575 L 70 575 Q 46 575 46 551 L 46 164 Q 46 140 70 140 L 106 140" fill="none" stroke="#A3242A" stroke-width="3.5" marker-end="url(#k-kw)"/>
-    <!-- Generous white cutout mask behind rotated label -->
-    <rect x="18" y="246" width="56" height="252" rx="8" fill="#FFFFFF"/>
-    <text x="46" y="372" transform="rotate(-90 46 372)" text-anchor="middle" font-size="18.5" font-weight="600" fill="#A3242A">Score + why it failed</text>
-
-    <!-- ================= RIGHT: ONE REAL EVOLUTION PATH ================= -->
-    <rect x="1004" y="96" width="676" height="516" rx="18" fill="#F7F7F7" stroke="#E2E2E2" stroke-width="2"/>
-    <text x="1036" y="138" font-size="17" font-weight="600" letter-spacing="1.3" fill="#A3242A">ONE REAL EVOLUTION PATH (GEN 0 → GEN 5)</text>
-
-    <!-- Trace Card 1: Start -->
-    <rect x="1036" y="158" width="612" height="82" rx="12" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1.5"/>
-    <text x="1060" y="191" font-size="20" font-weight="600" fill="#1A1A1A">Start · Gen 0 raw spoon seed</text>
-    <text x="1060" y="222" font-size="18.5" fill="#6B6B6B">✗ Spins under twist &amp; collides during handoff</text>
-
-    <line x1="1342" y1="240" x2="1342" y2="266" stroke="#6B6B6B" stroke-width="2.5" marker-end="url(#k-muted)"/>
-
-    <!-- Trace Card 2: Outer LLM -->
-    <rect x="1036" y="274" width="612" height="82" rx="12" fill="#FFFFFF" stroke="#A3242A" stroke-width="1.75"/>
-    <text x="1060" y="307" font-size="20" font-weight="600" fill="#A3242A">Outer (LLM) · Edits mechanism code</text>
-    <text x="1060" y="338" font-size="18.5" fill="#1A1A1A">+ Adds fixed central V-bed &amp; 4 opposed wedge shoes</text>
-
-    <line x1="1342" y1="356" x2="1342" y2="382" stroke="#6B6B6B" stroke-width="2.5" marker-end="url(#k-muted)"/>
-
-    <!-- Trace Card 3: Inner CMA-ES -->
-    <rect x="1036" y="390" width="612" height="82" rx="12" fill="#FFFFFF" stroke="#D4D4D4" stroke-width="1.5"/>
-    <text x="1060" y="423" font-size="20" font-weight="600" fill="#1A1A1A">Inner (CMA-ES) · Tunes continuous θ</text>
-    <text x="1060" y="454" font-size="18.5" fill="#6B6B6B">Optimizes continuous angles, clearances &amp; stiffness in sim</text>
-
-    <line x1="1342" y1="472" x2="1342" y2="498" stroke="#A3242A" stroke-width="2.5" marker-end="url(#k-kw)"/>
-
-    <!-- Trace Card 4: Result Gen 5 -->
-    <rect x="1036" y="506" width="612" height="84" rx="12" fill="#FFFFFF" stroke="#A3242A" stroke-width="2.5"/>
-    <text x="1060" y="540" font-size="20.5" font-weight="600" fill="#1A1A1A">Gen 5 leader <tspan font-weight="400" fill="#6B6B6B">(next slide)</tspan></text>
-    <text x="1060" y="572" font-size="19" font-weight="600" fill="#A3242A">✓ 67 / 86 passed  ·  all 4 / 4 shoes carry real load</text>
-
-    <!-- ================= BOTTOM ONE-LINER ================= -->
-    <line x1="0" y1="652" x2="1680" y2="652" stroke="#E2E2E2" stroke-width="1.5"/>
-    <text x="840" y="702" text-anchor="middle" font-size="26" fill="#6B6B6B">
-      <tspan font-weight="600" fill="#A3242A">LLM</tspan> invents the mechanism (code)   ·   <tspan font-weight="600" fill="#1A1A1A">CMA-ES</tspan> dials in the millimeters (θ)   ·   <tspan font-weight="600" fill="#1A1A1A">Physics sim</tspan> keeps both honest.
-    </text>
-  </g>
-</svg>
+    <div class="split" style="gap:52px">
+      <div class="code-card">
+        <div class="code-file">g00005-m002 / genome/design.py (72 lines total)</div>
+        <div class="code-block">
+          <div class="code-tag">9 continuous knobs θ — tuned by CMA-ES</div>
+          <pre class="code-pre">shoe_angle      = d.param("shoe_angle",      52,   46,   54)   <span class="cm"># deg</span>
+shoe_projection = d.param("shoe_projection", 0.90, 0.82, 1.02) <span class="cm"># mm</span>
+shoe_spring     = d.param("shoe_spring",     780,  550,  800)  <span class="cm"># N/m</span>
+groove_depth    = d.param("groove_depth",    0.34, 0.24, 0.43) <span class="cm"># mm</span></pre>
+        </div>
+        <div class="code-block struct">
+          <div class="code-tag">Discrete structure — edited by LLM</div>
+          <pre class="code-pre">d.part("a", "shoe_left", "steel", [...], parent="frame",
+       joint="slide", axis=(-sin(52°), -cos(52°), 0),
+       spring=shoe_spring)
+d.contact("a.shoe_left", "b.anvil")</pre>
+        </div>
+      </div>
+      <div style="flex:1; min-width:0">
+        <img class="media-img" src="media/hero1_g00005_m002_cutaway_red.png" alt="Tip-up cutaway studio view of g00005-m002 showing frame, pad, grooved steel anvil, and twin 52-degree spring steel shoes" style="width:100%; max-height:450px; object-fit:contain; border-radius:10px">
+        <div style="font-size:20.5px; line-height:1.55; margin-top:20px; color:var(--muted)">
+          <p><b style="color:#1A1A1A">frame + pad</b> — 3D-printable PLA + soft TPU95A</p>
+          <p style="margin-top:6px"><b style="color:#1A1A1A">anvil + land</b> — grooved steel V-bed (0.34 mm groove)</p>
+          <p style="margin-top:6px"><b class="kw">shoe_left / shoe_right</b> — twin 52° shoes (2 per gripper · 4 across both hands)</p>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:25px; color:#6B6B6B; margin-top:26px">Because a finger is a 72-line parametric program — not a raw mesh — an LLM can edit mechanisms like code.</p>
   </div>
 </section>
 
-<!-- Slide 5: Act 4A Appearance -->
+<!-- Slide 5: Act 3B Evolution -->
+<section id="evolve">
+  <h2>Evolution: LLM edits <span class="kw">structure</span>, CMA-ES tunes <span class="kw">mm</span></h2>
+  <div class="main">
+    <p style="font-size:23px; color:#6B6B6B; margin-bottom:28px; text-align:center">Same 1-motor gripper · start from 17 simple finger programs (incl. GET) · 239 designs evaluated across Gen 0 → 5</p>
+
+    <div class="evo-grid">
+      <!-- Col 1: Gen 0 Ancestor -->
+      <div class="evo-col">
+        <img class="media-img" src="media/seed_f6_studio_red.png" alt="Gen 0 ancestor seed F6 with rigid steel V-tip and zero moving joints" style="height:330px; width:100%; object-fit:contain">
+        <p class="evo-title">1. Start · Gen 0 seed</p>
+        <p class="evo-sub">Rigid steel V-tip, 0 moving joints · spins under torque</p>
+      </div>
+
+      <!-- Arrow 1 -->
+      <div class="evo-arrow">
+        <p style="font-size:20px; font-weight:600; color:var(--kw); line-height:1.25">LLM edits code</p>
+        <svg viewBox="0 0 132 28" style="width:132px; height:28px; margin:10px 0 8px" aria-hidden="true">
+          <defs>
+            <marker id="evo-arr-kw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A3242A"/>
+            </marker>
+          </defs>
+          <line x1="8" y1="14" x2="118" y2="14" stroke="#A3242A" stroke-width="3.2" stroke-linecap="round" marker-end="url(#evo-arr-kw)"/>
+        </svg>
+        <p style="font-size:18px; color:var(--muted); line-height:1.3">+ twin 52° slide shoes</p>
+      </div>
+
+      <!-- Col 2: CMA-ES Visual Intuition SVG -->
+      <div class="evo-col">
+        <svg viewBox="0 0 460 330" style="height:330px; width:100%; display:block" role="img" aria-label="2D geometric intuition of CMA-ES: a broad initial sample cloud in angle theta and gap d narrows onto a tight crimson ellipse centered on the MuJoCo winning parameters 52 degrees, 0.34 mm, and 780 N/m">
+          <defs>
+            <marker id="cma-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A3242A"/>
+            </marker>
+          </defs>
+          <rect width="460" height="330" fill="#FFFFFF"/>
+          <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+            <!-- Soft concentric objective contours around sweet spot (304, 126) -->
+            <ellipse cx="304" cy="126" rx="142" ry="92" transform="rotate(-14 304 126)" fill="#F9F9FA" stroke="#EBECEE" stroke-width="1.3"/>
+            <ellipse cx="304" cy="126" rx="102" ry="64" transform="rotate(-14 304 126)" fill="#F4F4F6" stroke="#E2E4E8" stroke-width="1.3"/>
+            <ellipse cx="304" cy="126" rx="64" ry="39" transform="rotate(-14 304 126)" fill="#FBF2F2" stroke="#ECCDCD" stroke-width="1.3"/>
+
+            <!-- Clean L-axes -->
+            <line x1="46" y1="28" x2="46" y2="288" stroke="#1A1A1A" stroke-width="1.8"/>
+            <line x1="46" y1="288" x2="438" y2="288" stroke="#1A1A1A" stroke-width="1.8"/>
+            <text x="22" y="158" transform="rotate(-90 22 158)" text-anchor="middle" font-size="16" fill="#6B6B6B">gap d</text>
+            <text x="242" y="316" text-anchor="middle" font-size="16" fill="#6B6B6B">angle θ</text>
+
+            <!-- Round 1: wide dashed grey ellipse + muted grey scatter dots -->
+            <ellipse cx="182" cy="196" rx="106" ry="64" transform="rotate(-18 182 196)" fill="none" stroke="#8C8C8C" stroke-width="2" stroke-dasharray="7 5"/>
+            <g fill="#9A9A9A">
+              <circle cx="98" cy="222" r="4"/>
+              <circle cx="118" cy="186" r="4"/>
+              <circle cx="136" cy="240" r="4"/>
+              <circle cx="152" cy="160" r="4"/>
+              <circle cx="164" cy="212" r="4"/>
+              <circle cx="182" cy="194" r="4"/>
+              <circle cx="196" cy="238" r="4"/>
+              <circle cx="212" cy="176" r="4"/>
+              <circle cx="228" cy="214" r="4"/>
+              <circle cx="250" cy="186" r="4"/>
+              <circle cx="268" cy="158" r="4"/>
+              <circle cx="142" cy="196" r="4"/>
+            </g>
+            <text x="58" y="114" text-anchor="start" font-size="15.5" font-weight="600" fill="#6B6B6B">Round 1: sample cloud</text>
+
+            <!-- Migration arrow from Round 1 to Round k -->
+            <path d="M 206 184 Q 242 152 276 138" fill="none" stroke="#A3242A" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#cma-arr)"/>
+
+            <!-- Round k: tight solid crimson ellipse + crimson dots + center star -->
+            <ellipse cx="304" cy="126" rx="44" ry="26" transform="rotate(-14 304 126)" fill="#A3242A" fill-opacity="0.08" stroke="#A3242A" stroke-width="2.4"/>
+            <g fill="#A3242A">
+              <circle cx="280" cy="134" r="3.8"/>
+              <circle cx="294" cy="114" r="3.8"/>
+              <circle cx="318" cy="116" r="3.8"/>
+              <circle cx="328" cy="130" r="3.8"/>
+              <circle cx="308" cy="140" r="3.8"/>
+              <circle cx="292" cy="136" r="3.8"/>
+            </g>
+            <!-- Sweet-spot star at (304, 126) -->
+            <polygon points="304,116 307,123 314,123 308.5,127.5 310.5,134.5 304,130.5 297.5,134.5 299.5,127.5 294,123 301,123" fill="#A3242A" stroke="#FFFFFF" stroke-width="1"/>
+
+            <text x="312" y="42" text-anchor="middle" font-size="16" font-weight="600" fill="#A3242A">Round k: zoom into winners</text>
+            <text x="312" y="65" text-anchor="middle" font-size="14.5" fill="#1A1A1A">52° · 0.34 mm · 780 N/m</text>
+
+            <!-- Subtle corner note -->
+            <text x="436" y="274" text-anchor="end" font-size="14" fill="#6B6B6B">9 bounded params · 86 sim checks</text>
+          </g>
+        </svg>
+        <p class="evo-title">2. CMA-ES tunes mm</p>
+        <p class="evo-sub">Samples a cloud of θ in sim, shifts &amp; shrinks toward winners</p>
+      </div>
+
+      <!-- Arrow 2 -->
+      <div class="evo-arrow">
+        <p style="font-size:20px; font-weight:600; color:var(--ink); line-height:1.25">Keep survivors</p>
+        <svg viewBox="0 0 132 28" style="width:132px; height:28px; margin:10px 0 8px" aria-hidden="true">
+          <defs>
+            <marker id="evo-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1A1A1A"/>
+            </marker>
+          </defs>
+          <line x1="8" y1="14" x2="118" y2="14" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round" marker-end="url(#evo-arr-ink)"/>
+        </svg>
+        <p style="font-size:18px; color:var(--muted); line-height:1.3">Gen 0 → Gen 5</p>
+      </div>
+
+      <!-- Col 3: Gen 5 Leader -->
+      <div class="evo-col">
+        <img class="media-img" src="media/hero1_g00005_m002_studio_red.png" alt="Gen 5 leader g00005-m002 with twin 52-degree spring steel wedge shoes" style="height:330px; width:100%; object-fit:contain">
+        <p class="evo-title kw">3. Gen 5 leader (67 / 86)</p>
+        <p class="evo-sub">Spring steel wedge shoes lock the needle</p>
+      </div>
+    </div>
+
+    <!-- Thin dashed crimson return arc underneath Col 3 -> Arrow 1 / Col 1 -->
+    <svg viewBox="0 0 1712 58" style="height:54px; width:100%; display:block; margin-top:14px" role="img" aria-label="Feedback loop: MuJoCo failure logs feed the next LLM edit, filtering force spikes and 0 N dead parts">
+      <defs>
+        <marker id="ret-arr-kw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A3242A"/>
+        </marker>
+      </defs>
+      <path d="M 1476 4 L 1476 24 Q 1476 40 1460 40 L 560 40 Q 544 40 544 24 L 544 10" fill="none" stroke="#A3242A" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ret-arr-kw)"/>
+      <rect x="642" y="20" width="736" height="34" rx="17" fill="#FFFFFF" stroke="#E8C6C8" stroke-width="1.2"/>
+      <text x="1010" y="43" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="18.5" font-weight="600" fill="#A3242A">MuJoCo failure logs feed the next LLM edit (filters force spikes &amp; 0 N dead parts)</text>
+    </svg>
+
+    <p style="text-align:center; font-size:26px; margin-top:16px; color:#6B6B6B"><b class="kw">LLM</b> invents the mechanism (design.py) · <b style="color:#1A1A1A">CMA-ES</b> zooms in on the millimeters (d.param) · <b style="color:#1A1A1A">MuJoCo</b> keeps both honest.</p>
+  </div>
+</section>
+
+<!-- Slide 6: Act 4A Appearance -->
 <section id="hero1-look">
-  <h2>Design 1 (Gen 5): V-bed + <span class="kw">4 wedge shoes</span></h2>
+  <h2>Design 1 (Gen 5): V-anvil + <span class="kw">twin 52° wedge shoes</span></h2>
   <div class="main">
     <div class="studio-pair">
       <div class="studio-item">
         <img class="media-img" src="media/hero1_g00005_m002_studio_red.png" alt="3/4 studio view of Design 1 Gen 5 g00005-m002 evolved from F6 holding a crimson surgical needle" style="width:830px; height:467px; object-fit:contain">
-        <p class="sublabel">3/4 studio view (evolved from F6)</p>
+        <p class="sublabel" style="font-size:22px">3/4 studio view (evolved from F6)</p>
       </div>
       <div class="studio-item">
-        <img class="media-img" src="media/hero1_g00005_m002_cutaway_red.png" alt="Tip-up cutaway studio view of Design 1 exposing fixed V-bed anvil and opposed wedge shoes" style="width:830px; height:467px; object-fit:contain">
-        <p class="sublabel">Tip-up cutaway: fixed V-bed + opposed shoes</p>
+        <img class="media-img" src="media/hero1_g00005_m002_cutaway_red.png" alt="Tip-up cutaway studio view of Design 1 exposing grooved V-anvil and twin 52-degree steel shoes" style="width:830px; height:467px; object-fit:contain">
+        <p class="sublabel" style="font-size:21px">Tip-up cutaway: V-anvil + twin 52° shoes (2 per gripper · 4 across both hands)</p>
       </div>
     </div>
-    <p class="cap" style="margin-top:34px">CAD render · Bambu print next · one-way wedge clutch (evolved from F6)</p>
+    <p class="cap" style="margin-top:34px">CAD render · Bambu print next · twin 52° steel shoes (2 per gripper · 4 across both hands · 780 N/m) · classic wedge motif (novelty unchecked)</p>
   </div>
 </section>
 
-<!-- Slide 6: Act 4A Grasp & 2D Mechanism SVG -->
+<!-- Slide 7: Act 4A Grasp & 2D Mechanism SVG -->
 <section id="hero1-grasp">
   <h2>Design 1 grasps: ramps <span class="kw">resist slip</span></h2>
   <div class="main">
@@ -590,7 +728,7 @@ table.res tr.ours td {
 
           <!-- Bottom callout and load evidence -->
           <text x="330" y="438" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">Opposed ramps resist bidirectional slip</text>
-          <text x="330" y="476" text-anchor="middle" font-size="18" fill="#6B6B6B">All 4 shoes carry load (81–98% of trials · up to 92 N)</text>
+          <text x="330" y="476" text-anchor="middle" font-size="16.5" fill="#6B6B6B">Twin 52° shoes (2/gripper · 4 across both hands): 81–98% load · up to 92 N</text>
         </g>
       </svg>
     </div>
@@ -598,7 +736,7 @@ table.res tr.ours td {
   </div>
 </section>
 
-<!-- Slide 7: Act 4B Appearance -->
+<!-- Slide 8: Act 4B Appearance -->
 <section id="hero2-look">
   <h2>Design 2 (Gen 3): <span class="kw">40° cross-slide</span></h2>
   <div class="main">
@@ -616,7 +754,7 @@ table.res tr.ours td {
   </div>
 </section>
 
-<!-- Slide 8: Act 4B Grasp & 2D Mechanism SVG -->
+<!-- Slide 9: Act 4B Grasp & 2D Mechanism SVG -->
 <section id="hero2-grasp">
   <h2>Design 2 grasps: closing <span class="kw">pulls it tight</span></h2>
   <div class="main">
@@ -693,12 +831,37 @@ table.res tr.ours td {
   </div>
 </section>
 
-<!-- Slide 9: Act 5 Clean Human Numbers & Honest Limits -->
-<section id="numbers">
-  <h2>217 designs: failures drop <span class="kw">40 → 19</span></h2>
+<!-- Slide 10: Act 4C Versatility Showcase -->
+<section id="versatility">
+  <h2>Beyond curved needles: <span class="kw">straight</span>, <span class="kw">everyday</span> &amp; <span class="kw">side</span> grasp</h2>
   <div class="main">
-    <div class="split" style="gap:56px">
-      <svg viewBox="0 0 1020 580" style="width:1020px; height:580px; flex:none" role="img" aria-label="Evolution progress chart showing failed checks out of 86 dropping from 40 in Gen 0 to 32 in Gen 1, 31 in Gen 3, 26 in Gen 4, and 19 in Gen 5">
+    <div class="trio-row">
+      <div class="trio-col">
+        <video class="media-vid" src="media/hero1_g00005_m002_straight_clean.mp4" aria-label="Gen 5 g00005-m002 picking up a straight surgical needle with 0.058 mm slip" style="width:544px; height:360px; object-fit:contain" muted loop playsinline preload="auto"></video>
+        <p class="trio-head kw">Straight needle · 72 / 72 (100%)</p>
+        <p class="trio-sub">0.058 mm slip (vs manual V-groove 19/72 · 26%)</p>
+      </div>
+      <div class="trio-col">
+        <video class="media-vid" src="media/hero1_g00005_m002_cup_clean.mp4" aria-label="Gen 5 g00005-m002 lifting the Slide-1 everyday cup with 0.013 mm slip" style="width:544px; height:360px; object-fit:contain" muted loop playsinline preload="auto"></video>
+        <p class="trio-head">Everyday cup lift</p>
+        <p class="trio-sub">Same Slide-1 cup · 0.013 mm slip (nominal check)</p>
+      </div>
+      <div class="trio-col">
+        <video class="media-vid" src="media/hero1_g00005_m002_side_clean.mp4" aria-label="Gen 5 g00005-m002 performing a 0-degree horizontal side grasp on a wineglass with 0.007 mm slip" style="width:544px; height:360px; object-fit:contain" muted loop playsinline preload="auto"></video>
+        <p class="trio-head">0° horizontal side grasp (wineglass)</p>
+        <p class="trio-sub">0.007 mm slip · 57 passing side grasps (≤30°) in V21</p>
+      </div>
+    </div>
+    <div class="summary-bar"><b class="kw">Provisional outside-the-loop V21 (11,300 grasps):</b> passes <b>6 / 6 gates</b> on both ALOHA &amp; YAM — beats stock on everyday lift (97.0% / 99.6%) &amp; affordance (48.0% / 46.4%), 0 invalid contacts.</div>
+  </div>
+</section>
+
+<!-- Slide 11: Act 5 Clean Human Numbers & Honest Limits -->
+<section id="results">
+  <h2 style="font-size:49px">239 designs: needle failures drop <span class="kw">40 → 19</span>, everyday passes <span class="kw">6/6</span></h2>
+  <div class="main">
+    <div class="split" style="gap:52px">
+      <svg viewBox="0 0 1020 580" style="width:940px; height:535px; flex:none" role="img" aria-label="Evolution progress chart showing failed checks out of 86 dropping from 40 in Gen 0 to 32 in Gen 1, 31 in Gen 3, 26 in Gen 4, and 19 in Gen 5">
         <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
           <!-- Y-axis title -->
           <text x="30" y="270" transform="rotate(-90 30 270)" text-anchor="middle" font-size="21" fill="#6B6B6B">Failed checks (out of 86) &#8595;</text>
@@ -775,48 +938,62 @@ table.res tr.ours td {
           <text x="888" y="372" text-anchor="middle" font-size="20" font-weight="600" fill="#A3242A">(67/86 passed)</text>
         </g>
       </svg>
-      <div class="tldr" style="font-size:32px; line-height:1.55">
-        <p><b>67 / 86</b> passed on Gen 5 (+22 vs F4) · <b>2.6%</b> invalid.</p>
-        <p style="margin-top:26px"><b>Provisional (0 full passes yet):</b> 40 N push trails surgical Capio SLIM by <b>17–22 pts</b>; 5 N hold trails a hand V-groove by <b>24–25 pts</b>.</p>
-        <p style="margin-top:26px">Everyday grasp, removal ablation &amp; <b>Bambu prints</b> are next.</p>
+      <div class="tldr" style="font-size:25px; line-height:1.5">
+        <p><b>Needle suite (provisional):</b> 45/86 (best seed) → <b class="kw">67/86</b> (Gen 5: ALOHA 34/43, YAM 33/43) · <b class="kw">72/72</b> straight pickup · 23/36 push · 2.6% invalid.</p>
+        <p style="margin-top:20px"><b>Everyday V21 (outside-loop, 6/6 passed):</b> ALOHA 931/960 lift (+0.7%), 121/252 affordance (+4.4%); YAM 956/960 lift (+0.8%), 117/252 affordance (+6.0%); 12/36 fragile tie; 0/11,300 invalid.</p>
+        <div class="gaps-box"><b style="color:#1A1A1A">Honest gaps:</b> Simulation only (0 full 86/86 elites yet). Trails surgical Capio SLIM on 40 N push (-22 pp ALOHA); Gen 5 straight handoff hits hands_collide 36/72 (vs Gen 3 72/72). First Bambu print next.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Slide 10: Closing Q&A -->
+<!-- Slide 12: Closing Q&A -->
 <section id="questions">
   <h2>Three questions for <span class="kw">you</span></h2>
   <div class="main">
     <div class="q-list">
-      <p><b class="kw">1.</b> Opposed wedge ramps vs. 40° cross-slide — which survives <b>0.4 mm FDM</b> better?</p>
+      <p><b class="kw">1.</b> 52° twin steel wedge shoes (Gen 5) vs. 40° PETG cross-slide (Gen 3) — which survives <b>0.4 mm FDM</b> better?</p>
       <p><b class="kw">2.</b> Single-motor everyday grasp vs. surgical SLIM (<b>17–22 pp</b> gap) — where is the <b style="white-space:nowrap">right line</b>?</p>
       <p><b class="kw">3.</b> First Bambu print next month — which <b>one real test</b> convinces you?</p>
     </div>
   </div>
 </section>
 
-<!-- Slide 11: Backup All Metrics -->
+<!-- Slide 13: Backup All Metrics -->
 <section id="backup-table">
   <h2>Backup: all metrics <span class="kw">side by side</span></h2>
   <div class="main">
+    <p class="tbl-label">Needle evolution suite (86 checks · 239 archived records, completed_generations=5, elites=0)</p>
     <table class="res">
       <thead>
         <tr>
           <th>design</th>
-          <th>passed / 86</th>
-          <th>failed / 86</th>
-          <th>ALOHA pass</th>
-          <th>YAM pass</th>
+          <th>passed/86</th>
+          <th>failed/86</th>
+          <th>ALOHA</th>
+          <th>YAM</th>
           <th>task</th>
-          <th>push proxy</th>
-          <th>handoff chk</th>
-          <th>rec_hold chk</th>
+          <th>push</th>
+          <th>str. pick</th>
+          <th>str. handoff</th>
           <th>hold</th>
           <th>invalid</th>
         </tr>
       </thead>
       <tbody>
+        <tr>
+          <td>needle_v2 (manual V-groove baseline)</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>19 / 72</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
         <tr>
           <td>F4 (best valid Gen 0 seed, E10 passed)</td>
           <td>45 / 86</td>
@@ -838,8 +1015,8 @@ table.res tr.ours td {
           <td>27 / 43</td>
           <td>0.596</td>
           <td>14 / 36</td>
-          <td>12 / 12</td>
-          <td>12 / 12</td>
+          <td>72 / 72</td>
+          <td>72 / 72</td>
           <td>5 / 12</td>
           <td>5.2%</td>
         </tr>
@@ -851,8 +1028,8 @@ table.res tr.ours td {
           <td>31 / 43</td>
           <td>0.533</td>
           <td>19 / 36</td>
-          <td>12 / 12</td>
-          <td>11 / 12</td>
+          <td>—</td>
+          <td>—</td>
           <td>6 / 12</td>
           <td>4.3%</td>
         </tr>
@@ -864,18 +1041,49 @@ table.res tr.ours td {
           <td>33 / 43</td>
           <td>0.574</td>
           <td>23 / 36</td>
-          <td>12 / 12</td>
-          <td>12 / 12</td>
+          <td>72 / 72</td>
+          <td>36 / 72*</td>
           <td>8 / 12</td>
           <td>2.6%</td>
         </tr>
       </tbody>
     </table>
-    <p style="font-size:20px; color:var(--muted); margin-top:26px; line-height:1.45">217 archived designs (164 eligible Gen ≥ 1; elites = 0). Failed splits: Gen 5 ALOHA 9/43, YAM 10/43; Gen 4 ALOHA 14/43, YAM 12/43; Gen 3 ALOHA 15/43, YAM 16/43. Handoff/rec_hold are non-inferiority checks vs baselines. Formal E10 removal ablation, V21 98-object grasp &amp; X2 novelty checks not yet run.</p>
+
+    <p class="tbl-label" style="margin-top:26px">Outside-the-loop V21 everyday grasp suite — Gen 5 g00005-m002 vs. stock (11,300 grasps · 6 / 6 gates passed)</p>
+    <table class="res">
+      <thead>
+        <tr>
+          <th>platform</th>
+          <th>everyday lift</th>
+          <th>affordance</th>
+          <th>fragile</th>
+          <th>invalid (all)</th>
+          <th>penetrations (all)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ALOHA (Gen 5 vs stock)</td>
+          <td><b class="kw">931 / 960</b> vs 924 / 960 (+0.7%)</td>
+          <td><b class="kw">121 / 252</b> vs 110 / 252 (+4.4%)</td>
+          <td>12 / 36 vs 12 / 36 (tie)</td>
+          <td rowspan="2" style="vertical-align:middle">0 / 11,300</td>
+          <td rowspan="2" style="vertical-align:middle">4 / 11,300 (egad_D0 @ 40 N)</td>
+        </tr>
+        <tr>
+          <td>YAM (Gen 5 vs stock)</td>
+          <td><b class="kw">956 / 960</b> vs 948 / 960 (+0.8%)</td>
+          <td><b class="kw">117 / 252</b> vs 102 / 252 (+6.0%)</td>
+          <td>12 / 36 vs 12 / 36 (tie)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:17.5px; color:var(--muted); margin-top:18px; line-height:1.45">Archive: 239 records (completed_generations=5, elites=0). Curved handoff / rec_hold non-inferiority: Gen 5 12/12 &amp; 12/12, Gen 4 12/12 &amp; 11/12, Gen 3 12/12 &amp; 12/12. *Gen 5 straight handoff hits hands_collide 36/72 (vs Gen 3 72/72). Gen 4 rear heel_seat caveat: 8/2878 L, 0/358 R. Formal E10 removal ablation &amp; X2 novelty checks pending.</p>
   </div>
 </section>
 
-<!-- Slide 12: Backup Gen 4 Studio Bonus -->
+<!-- Slide 14: Backup Gen 4 Studio Bonus -->
 <section id="backup-gen4">
   <h2>Backup: Gen 4 <span class="kw">paired sprung seats</span> (60/86)</h2>
   <div class="main">
@@ -890,7 +1098,7 @@ table.res tr.ours td {
   </div>
 </section>
 
-<!-- Slide 13: Backup Why Trust Early Sim Gains -->
+<!-- Slide 15: Backup Why Trust Early Sim Gains -->
 <section id="backup-rigor">
   <h2>Backup: why trust early sim <span class="kw">gains</span>?</h2>
   <div class="main">
