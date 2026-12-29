@@ -365,12 +365,12 @@ table.res tr.ours td {
 
 <!-- Slide 3: Act 2 -->
 <section id="task">
-  <h2>Suturing couples <span class="kw">tiny grasp</span> with <span class="kw">high torque</span></h2>
+  <h2>Suturing needs a <span class="kw">tiny grasp</span> and <span class="kw">high torque</span></h2>
   <div class="main">
     <div class="split" style="gap:56px">
       <img class="media-img" src="media/task_suturing_studio_red.png" alt="Conceptual studio illustration of a crimson curved surgical needle and thread piercing a silicone pad with no gripper parts" style="width:1080px; height:608px; object-fit:contain; flex:none">
       <div class="tldr">
-        <p class="t">Two opposing physics:</p>
+        <p class="t">Two opposing demands:</p>
         <p><b>~1 mm wire</b> — flat table pickup &amp; two-hand handoff.</p>
         <p style="margin-top:26px"><b>Off-axis torque</b> (τ = r × F) — twists needle inside flat pads.</p>
         <p style="margin-top:34px; font-size:24px; color:var(--muted)">Manual V-grooves hold 9/18 curved, break 10/12 straight.</p>
@@ -384,7 +384,7 @@ table.res tr.ours td {
 <section id="method">
   <h2>How: <span class="kw">evolving</span> passive single-motor fingers</h2>
   <div class="main">
-    <p class="constraint-bar">1-DOF parallel actuator · 3D-printable rigid + TPU + steel inserts · asymmetric fingers allowed</p>
+    <p class="constraint-bar">One parallel motor · 3D-printable rigid + TPU + steel inserts · asymmetric fingers allowed</p>
     <div class="loop-row">
       <div class="loop-card">
         <h3>1. Seed library</h3>
@@ -393,16 +393,16 @@ table.res tr.ours td {
       <span class="loop-arrow" aria-hidden="true">&#8594;</span>
       <div class="loop-card accent">
         <h3>2. LLM mutator</h3>
-        <p>Mutates discrete mechanism topology</p>
+        <p>LLM invents new finger shapes</p>
       </div>
       <span class="loop-arrow" aria-hidden="true">&#8594;</span>
       <div class="loop-card accent">
         <h3>3. CMA-ES tuner</h3>
-        <p>Optimizes continuous angles &amp; clearances</p>
+        <p>CMA-ES tunes dimensions &amp; clearances</p>
       </div>
       <span class="loop-arrow" aria-hidden="true">&#8594;</span>
       <div class="loop-card">
-        <h3>4. 86-check gate</h3>
+        <h3>4. 86-test physics gate</h3>
         <p>Pickup, torque-push &amp; handoff across ALOHA &amp; YAM</p>
       </div>
     </div>
@@ -431,7 +431,7 @@ table.res tr.ours td {
         <p class="sublabel">Tip-up cutaway: fixed V-bed + opposed shoes</p>
       </div>
     </div>
-    <p class="cap" style="margin-top:34px">CAD render · Bambu print next · classic wedge-clutch motif (novelty unchecked)</p>
+    <p class="cap" style="margin-top:34px">CAD render · Bambu print next · one-way wedge clutch (evolved from F6)</p>
   </div>
 </section>
 
@@ -507,11 +507,11 @@ table.res tr.ours td {
 
           <!-- Bottom callout and load evidence -->
           <text x="330" y="438" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">Opposed ramps resist bidirectional slip</text>
-          <text x="330" y="476" text-anchor="middle" font-size="18" fill="#6B6B6B">4 / 4 shoes carry needle load (81–98% of episodes · up to 92 N)</text>
+          <text x="330" y="476" text-anchor="middle" font-size="18" fill="#6B6B6B">All 4 shoes carry load (81–98% of trials · up to 92 N)</text>
         </g>
       </svg>
     </div>
-    <p class="cap" style="margin-top:26px">Simulation · 16× / 400× slower · 67 / 86 passed · 23 / 36 pushing proxy</p>
+    <p class="cap" style="margin-top:26px">Simulation · 16× / 400× slower · 67 / 86 passed · 23 / 36 needle-push tests</p>
   </div>
 </section>
 
@@ -535,7 +535,7 @@ table.res tr.ours td {
 
 <!-- Slide 8: Act 4B Grasp & 2D Mechanism SVG -->
 <section id="hero2-grasp">
-  <h2>Design 2 grasps: closure becomes <span class="kw">oblique draw</span></h2>
+  <h2>Design 2 grasps: closing <span class="kw">pulls it tight</span></h2>
   <div class="main">
     <div class="split" style="gap:48px">
       <video class="media-vid" src="media/hero2_g00003_m004_grasp_clean.mp4" aria-label="Simulation replay of Design 2 g00003-m004 grasping and seating a crimson curved needle via oblique draw" style="width:980px; height:551px; object-fit:contain; flex:none" muted loop playsinline preload="auto"></video>
@@ -597,11 +597,11 @@ table.res tr.ours td {
 
           <!-- Force decomposition labels with generous clearance -->
           <text x="368" y="346" text-anchor="end" font-size="16" font-weight="600" fill="#A3242A">Normal clamp &#8594;</text>
-          <text x="458" y="148" text-anchor="middle" font-size="16" font-weight="600" fill="#A3242A">Lateral draw &#8595;</text>
+          <text x="458" y="148" text-anchor="middle" font-size="16" font-weight="600" fill="#A3242A">Sideways pull &#8595;</text>
           <line x1="458" y1="156" x2="458" y2="190" stroke="#D4D4D4" stroke-width="1.4" stroke-dasharray="3 3"/>
 
           <!-- Bottom callout and load evidence -->
-          <text x="330" y="438" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">Normal clamp + oblique lateral draw</text>
+          <text x="330" y="438" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">Normal clamp + sideways pull into corner</text>
           <text x="330" y="476" text-anchor="middle" font-size="18" fill="#6B6B6B">99.6% active slide contact (15–41 N median)</text>
         </g>
       </svg>
@@ -642,7 +642,7 @@ table.res tr.ours td {
 
           <!-- Reference line y = 0 -->
           <line x1="112" y1="472" x2="988" y2="472" stroke="#6B6B6B" stroke-width="1.6" stroke-dasharray="8 7" opacity="0.65"/>
-          <text x="980" y="458" text-anchor="end" font-size="19" fill="#6B6B6B">0 failed · full elite gate</text>
+          <text x="980" y="458" text-anchor="end" font-size="19" fill="#6B6B6B">0 failed · full pass gate</text>
 
           <!-- Reference line y = 41 (y = 96.6) -->
           <line x1="112" y1="96.6" x2="988" y2="96.6" stroke="#6B6B6B" stroke-width="1.6" stroke-dasharray="3 6" opacity="0.75"/>
@@ -694,7 +694,7 @@ table.res tr.ours td {
       </svg>
       <div class="tldr" style="font-size:32px; line-height:1.55">
         <p><b>67 / 86</b> passed on Gen 5 (+22 vs F4) · <b>2.6%</b> invalid.</p>
-        <p style="margin-top:26px"><b>Provisional (0 elites):</b> 40 N push trails surgical SLIM by <b>17–22 pp</b>; 5 N hold trails needle_v2 by <b>24–25 pp</b>.</p>
+        <p style="margin-top:26px"><b>Provisional (0 full passes yet):</b> 40 N push trails surgical Capio SLIM by <b>17–22 pts</b>; 5 N hold trails a hand V-groove by <b>24–25 pts</b>.</p>
         <p style="margin-top:26px">Everyday grasp, removal ablation &amp; <b>Bambu prints</b> are next.</p>
       </div>
     </div>
