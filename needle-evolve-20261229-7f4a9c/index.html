@@ -1,26 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Can passive fingers learn a needle?</title>
+<title>Passive single-motor fingers for surgical needles</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
 <style>
 :root {
   --ink: #1A1A1A;
   --muted: #6B6B6B;
-  --faint: #C9C9C9;
-  --line: #DADADA;
+  --faint: #D4D4D4;
+  --line: #E2E2E2;
+  --soft: #F7F7F7;
   --kw: #A3242A;
-  --accent: #E8875A;
 }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 html, body {
   margin: 0;
   height: 100%;
   background: #FFFFFF;
+  color: var(--ink);
   overflow: hidden;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
 #stage {
   position: absolute;
   left: 50%;
@@ -28,145 +38,214 @@ html, body {
   width: 1920px;
   height: 1080px;
   transform-origin: 0 0;
-}
-section {
-  padding: 72px 112px;
   background: #FFFFFF;
-  color: var(--ink);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 32px;
-  line-height: 1.35;
-  box-sizing: border-box;
 }
+
 #stage > section {
   position: absolute;
   inset: 0;
   width: 1920px;
   height: 1080px;
+  padding: 58px 104px 50px;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 32px;
+  line-height: 1.38;
   display: none;
   overflow: hidden;
 }
+
 #stage > section.on {
   display: flex;
   flex-direction: column;
 }
-#stage > section.divider.on {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-section.divider h2 {
-  font-size: 72px;
-  color: var(--kw);
-  text-align: center;
-}
-h1, h2, h3 {
+
+h2 {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-  margin: 0;
+  font-size: 52px;
   font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -0.5px;
+  margin: 0;
+  color: var(--ink);
 }
-h1 { font-size: 72px; font-weight: 600; line-height: 1.1; letter-spacing: -0.5px; margin: 0; }
-h2 { font-size: 52px; font-weight: 600; line-height: 1.15; letter-spacing: -0.5px; margin: 0; }
-h3 { font-size: 32px; font-weight: 600; margin: 0; }
-p { margin: 0; }
-b { font-weight: 600; }
-.kw { color: var(--kw); }
-.small { font-size: 24px; color: var(--muted); }
-.col { display: flex; flex-direction: column; gap: 20px; }
+
+h3 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+b {
+  font-weight: 600;
+}
+
+.kw {
+  color: var(--kw);
+}
+
 .main {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
-.vid {
+
+/* Seamless unboxed studio media */
+.media-vid,
+.media-img {
   display: block;
-  border-radius: 8px;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
+  background: #FFFFFF;
+}
+
+.media-vid {
   cursor: pointer;
 }
-.vidrow {
-  display: flex;
-  gap: 32px;
-  margin-top: 16px;
-}
-.vidrow p {
-  flex: 1;
-  font-size: 24px;
+
+.cap {
+  font-size: 22px;
+  line-height: 1.35;
   color: var(--muted);
   text-align: center;
-  margin: 0;
+  margin-top: 14px;
 }
-.vidrow p.us {
-  color: var(--kw);
-  font-weight: 600;
-}
+
 .split {
   display: flex;
-  gap: 56px;
   align-items: center;
 }
+
 .tldr {
   flex: 1;
-  font-size: 36px;
-  line-height: 1.48;
+  min-width: 0;
+  font-size: 34px;
+  line-height: 1.5;
+  color: var(--ink);
 }
-.tldr .t,
-.tldr b {
+
+.tldr .t {
   color: var(--kw);
   font-weight: 600;
+  margin-bottom: 18px;
 }
-.flow {
+
+/* Slide 4: Evolutionary loop */
+.constraint-bar {
+  font-size: 26px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.loop-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 24px;
+}
+
+.loop-card {
+  flex: 1;
+  max-width: 372px;
+  background: var(--soft);
+  border-top: 5px solid var(--ink);
+  padding: 34px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.loop-card.accent {
+  border-top-color: var(--kw);
+}
+
+.loop-card h3 {
+  font-size: 28px;
+  color: var(--ink);
+}
+
+.loop-card.accent h3 {
+  color: var(--kw);
+}
+
+.loop-card p {
+  font-size: 24px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.loop-arrow {
+  align-self: center;
+  flex: none;
+  font-size: 30px;
+  color: var(--muted);
+  user-select: none;
+}
+
+.lineage-strip {
+  margin-top: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 36px;
-}
-.box.wm {
-  background: var(--accent);
-  color: #FFFFFF;
-  border-radius: 14px;
-  padding: 28px 40px;
-  font-size: 34px;
-  font-weight: 600;
-  text-align: center;
-}
-.box.io {
+  gap: 18px;
+  font-size: 24px;
   color: var(--ink);
-  font-size: 34px;
-  font-weight: 400;
-  text-align: center;
 }
-.arrow {
-  font-size: 44px;
-  color: var(--muted);
-}
-.steps {
+
+/* Slides 5 & 7: 2-image studio showcase */
+.studio-pair {
   display: flex;
-  gap: 56px;
+  gap: 36px;
+  align-items: flex-start;
   justify-content: center;
 }
-.step {
-  width: 510px;
-  border-top: 6px solid var(--kw);
-  padding-top: 24px;
+
+.studio-item {
+  width: 830px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-.step h3 {
-  color: var(--kw);
-  font-size: 34px;
-}
-.step p {
-  font-size: 28px;
+
+.sublabel {
+  font-size: 24px;
+  line-height: 1.35;
   color: var(--ink);
-  margin-top: 14px;
-  line-height: 1.4;
+  text-align: center;
+  margin-top: 16px;
 }
+
+/* Slide 10: Questions */
+.q-list {
+  font-size: 40px;
+  line-height: 1.78;
+  max-width: 1620px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* Slide 11: Backup metrics table */
 table.res {
   border-collapse: collapse;
   font-size: 21px;
   color: var(--ink);
   width: 100%;
 }
+
 table.res th {
   font-weight: 600;
   color: var(--muted);
@@ -175,26 +254,58 @@ table.res th {
   border-bottom: 2px solid var(--ink);
   white-space: nowrap;
 }
+
 table.res td {
   text-align: right;
-  padding: 16px 8px;
+  padding: 14px 8px;
   border-bottom: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
 table.res th:first-child,
 table.res td:first-child {
   text-align: left;
   padding-left: 0;
 }
+
 table.res th:last-child,
 table.res td:last-child {
   padding-right: 0;
 }
+
 table.res tr.ours td {
   color: var(--kw);
   font-weight: 600;
 }
+
+/* Slide 13: 3-column rigor steps */
+.steps {
+  display: flex;
+  gap: 56px;
+  justify-content: center;
+}
+
+.step {
+  flex: 1;
+  max-width: 530px;
+  border-top: 5px solid var(--kw);
+  padding-top: 26px;
+}
+
+.step h3 {
+  font-size: 34px;
+  color: var(--kw);
+}
+
+.step p {
+  font-size: 28px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin-top: 16px;
+}
+
+/* Whisper-quiet bottom-center navigation */
 #nav {
   position: fixed;
   bottom: 10px;
@@ -205,290 +316,526 @@ table.res tr.ours td {
   user-select: none;
   display: flex;
   align-items: center;
+  gap: 10px;
+  background: transparent;
 }
+
 #nav button {
   background: none;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  border-radius: 6px;
-  padding: 4px 12px;
-  margin: 0 6px;
+  border: none;
+  color: var(--muted);
+  padding: 2px 8px;
   cursor: pointer;
   font-family: inherit;
   font-size: 14px;
+  line-height: 1.2;
 }
+
+#nav button:hover {
+  color: var(--ink);
+}
+
 #nav #count {
-  min-width: 56px;
+  min-width: 54px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-</style></head>
+</style>
+</head>
 <body>
 <div id="stage">
 
-<section id="cover">
-<h1 style="margin-top:8px">Can passive fingers learn a <span class="kw">needle</span>?</h1>
-<div class="main">
-<div style="display:flex; gap:32px; justify-content:center; margin-top:28px">
-<video src="media/GET_D501_cup_v21.mp4" aria-label="GET D501 gripper lifting an everyday cup cleanly with 0.15 mm slip" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
-<video src="media/GET_D501_v21.mp4" aria-label="GET D501 gripper on a curved needle spinning 108 degrees at 5 N" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
-</div>
-<div class="vidrow" style="width:1696px; margin:20px auto 0">
-<p>Everyday cup · <b>0.15 mm</b> slip</p>
-<p class="us">Curved needle · <b>108°</b> spin at 5 N</p>
-</div>
-</div>
-</section>
-
+<!-- Slide 1: Act 1A -->
 <section id="get-cup">
-<h2>GET lifts everyday objects <span class="kw">cleanly</span></h2>
-<div class="main">
-<video src="media/GET_D501_cup_v21.mp4" aria-label="GET D501 gripper lifting a cup cleanly on YAM at 5 N grip force" class="vid" style="width:1380px; height:776px; object-fit:contain; margin:0 auto" muted loop playsinline></video>
-<div class="vidrow" style="width:1380px; margin:16px auto 0"><p>GET D501 on YAM (5 N grip) · 30.2 mm lift · 0.15 mm slip</p></div>
-</div>
+  <h2>GET lifts everyday objects <span class="kw">cleanly</span></h2>
+  <div class="main">
+    <video class="media-vid" src="media/get_cup_clean.mp4" aria-label="GET D501 gripper lifting an everyday cup cleanly on YAM at 5 N with 0.15 mm slip" style="width:1480px; height:832px; object-fit:contain; margin:0 auto" muted loop playsinline preload="auto"></video>
+    <p class="cap">GET D501 on YAM (5 N) · 0.15 mm slip · simulation</p>
+  </div>
 </section>
 
+<!-- Slide 2: Act 1B -->
 <section id="get-needle">
-<h2>On a needle, puncture torque spins it <span class="kw">108°</span></h2>
-<div class="main">
-<video src="media/GET_D501_v21.mp4" aria-label="GET D501 grasping a curved needle on ALOHA at 5 N grip force, rotating 108.4 degrees under puncture torque" class="vid" style="width:1380px; height:776px; object-fit:contain; margin:0 auto" muted loop playsinline></video>
-<div class="vidrow" style="width:1380px; margin:16px auto 0"><p>GET D501 on ALOHA · 5 N grip force · 108.4° rotation · 5.07 mm slip</p></div>
-</div>
+  <h2>On a needle, puncture torque spins it <span class="kw">108°</span></h2>
+  <div class="main">
+    <video class="media-vid" src="media/get_needle_slip_clean.mp4" aria-label="GET D501 gripper on a curved surgical needle on ALOHA at 5 N rotating 108.4 degrees with 5.07 mm slip" style="width:1480px; height:832px; object-fit:contain; margin:0 auto" muted loop playsinline preload="auto"></video>
+    <p class="cap">GET D501 on ALOHA (5 N) · 108.4° spin · 5.07 mm slip · simulation</p>
+  </div>
 </section>
 
-<section id="hand-vgroove">
-<h2>Hand-designed V-grooves <span class="kw">break</span> straight pickup</h2>
-<div class="main">
-<div class="split">
-<video src="media/needle_v2_v21.mp4" aria-label="Hand-designed V-groove needle_v2 fingers holding curved needle but failing straight needle pickup" class="vid" style="width:1080px; height:608px; object-fit:contain; flex:none" muted loop playsinline></video>
-<div class="tldr">
-<p class="t">TLDR:</p>
-<p>Curved needle held: <b>9 / 18</b>.<br><br>Straight pickup failed: <b>10 / 12</b>.<br><br>Every hand patch fixed one mode and broke another.</p>
-</div>
-</div>
-</div>
+<!-- Slide 3: Act 2 -->
+<section id="task">
+  <h2>Suturing couples <span class="kw">tiny grasp</span> with <span class="kw">high torque</span></h2>
+  <div class="main">
+    <div class="split" style="gap:56px">
+      <img class="media-img" src="media/task_suturing_studio_red.png" alt="Conceptual studio illustration of a crimson curved surgical needle and thread piercing a silicone pad with no gripper parts" style="width:1080px; height:608px; object-fit:contain; flex:none">
+      <div class="tldr">
+        <p class="t">Two opposing physics:</p>
+        <p><b>~1 mm wire</b> — flat table pickup &amp; two-hand handoff.</p>
+        <p style="margin-top:26px"><b>Off-axis torque</b> (τ = r × F) — twists needle inside flat pads.</p>
+        <p style="margin-top:34px; font-size:24px; color:var(--muted)">Manual V-grooves hold 9/18 curved, break 10/12 straight.</p>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:28px">Conceptual task illustration · zero gripper parts</p>
+  </div>
 </section>
 
-<section id="div-evolve" class="divider">
-<h2>Let evolution discover<br>the finger geometry</h2>
+<!-- Slide 4: Act 3 -->
+<section id="method">
+  <h2>How: <span class="kw">evolving</span> passive single-motor fingers</h2>
+  <div class="main">
+    <p class="constraint-bar">1-DOF parallel actuator · 3D-printable rigid + TPU + steel inserts · asymmetric fingers allowed</p>
+    <div class="loop-row">
+      <div class="loop-card">
+        <h3>1. Seed library</h3>
+        <p>17 diverse starting mechanisms (GET included)</p>
+      </div>
+      <span class="loop-arrow" aria-hidden="true">&#8594;</span>
+      <div class="loop-card accent">
+        <h3>2. LLM mutator</h3>
+        <p>Mutates discrete mechanism topology</p>
+      </div>
+      <span class="loop-arrow" aria-hidden="true">&#8594;</span>
+      <div class="loop-card accent">
+        <h3>3. CMA-ES tuner</h3>
+        <p>Optimizes continuous angles &amp; clearances</p>
+      </div>
+      <span class="loop-arrow" aria-hidden="true">&#8594;</span>
+      <div class="loop-card">
+        <h3>4. 86-check gate</h3>
+        <p>Pickup, torque-push &amp; handoff across ALOHA &amp; YAM</p>
+      </div>
+    </div>
+    <div class="lineage-strip">
+      <span style="color:var(--muted)">Winning lineage:</span>
+      <span>F6 (raw spoon, fails)</span>
+      <span style="color:var(--muted)" aria-hidden="true">&#8594;</span>
+      <span>Gen 1</span>
+      <span style="color:var(--muted)" aria-hidden="true">&#8594;</span>
+      <span style="color:var(--kw); font-weight:600">Gen 5 leader (67 / 86 passed)</span>
+    </div>
+  </div>
 </section>
 
-<section id="how-loop">
-<h2>How: an <span class="kw">evolutionary</span> finger loop</h2>
-<div class="main">
-<div class="flow">
-<div class="col" style="gap:14px; align-items:center"><p class="box io">17 diverse seeds</p><p class="small">(GET included)</p></div>
-<p class="arrow">&#8594;</p>
-<p class="box wm">LLM + CMA<br>Evolution</p>
-<p class="arrow">&#8594;</p>
-<div class="col" style="gap:14px; align-items:center"><p class="box io">86-check needle</p><p class="small">&amp; everyday-grasp gate</p></div>
-</div>
-<p style="margin-top:104px; text-align:center; font-size:28px; color:#6B6B6B">Single parallel actuator · 3D-printable rigid + TPU + simple steel inserts · asymmetric fingers allowed</p>
-</div>
+<!-- Slide 5: Act 4A Appearance -->
+<section id="hero1-look">
+  <h2>Design 1 (Gen 5): V-bed + <span class="kw">4 wedge shoes</span></h2>
+  <div class="main">
+    <div class="studio-pair">
+      <div class="studio-item">
+        <img class="media-img" src="media/hero1_g00005_m002_studio_red.png" alt="3/4 studio view of Design 1 Gen 5 g00005-m002 evolved from F6 holding a crimson surgical needle" style="width:830px; height:467px; object-fit:contain">
+        <p class="sublabel">3/4 studio view (evolved from F6)</p>
+      </div>
+      <div class="studio-item">
+        <img class="media-img" src="media/hero1_g00005_m002_cutaway_red.png" alt="Tip-up cutaway studio view of Design 1 exposing fixed V-bed anvil and opposed wedge shoes" style="width:830px; height:467px; object-fit:contain">
+        <p class="sublabel">Tip-up cutaway: fixed V-bed + opposed shoes</p>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:34px">CAD render · Bambu print next · classic wedge-clutch motif (novelty unchecked)</p>
+  </div>
 </section>
 
-<section id="raw-seeds">
-<h2>Human asymmetric seeds still <span class="kw">fail</span></h2>
-<div class="main">
-<div style="display:flex; gap:32px; justify-content:center">
-<video src="media/hd/F6.mp4" aria-label="Gen 0 seed F6 spoon backstop slipping under twist and colliding in handoff" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
-<video src="media/hd/F7.mp4" aria-label="Gen 0 seed F7 exposed tip guide whose moving door carries 0 N load" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
-</div>
-<div class="vidrow" style="width:1696px; margin:20px auto 0">
-<p><b>F6</b> (spoon backstop): slips under twist &amp; collides in handoff</p>
-<p><b>F7</b> (exposed tip): 46/86 checks, but moving door carries <b>0 N</b></p>
-</div>
-</div>
+<!-- Slide 6: Act 4A Grasp & 2D Mechanism SVG -->
+<section id="hero1-grasp">
+  <h2>Design 1 grasps: ramps <span class="kw">resist slip</span></h2>
+  <div class="main">
+    <div class="split" style="gap:48px">
+      <video class="media-vid" src="media/hero1_g00005_m002_grasp_clean.mp4" aria-label="Simulation replay of Design 1 g00005-m002 grasping and holding a crimson curved needle" style="width:980px; height:551px; object-fit:contain; flex:none" muted loop playsinline preload="auto"></video>
+      <svg viewBox="0 0 660 520" style="width:660px; height:520px; flex:none" role="img" aria-label="2D cross-section of Design 1 showing upper jaw closure onto a fixed V-bed anvil with two opposed converging ramps carrying Shoe L and Shoe R around the needle">
+        <defs>
+          <marker id="arr-ink-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A1A1A"/>
+          </marker>
+          <marker id="arr-red-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#A3242A"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+          <!-- Top jaw closure arrow -->
+          <text x="330" y="30" text-anchor="middle" font-size="21" font-weight="600" fill="#1A1A1A">F<tspan dy="5" font-size="14">jaw</tspan><tspan dy="-5"> &#8595;</tspan></text>
+          <line x1="330" y1="42" x2="330" y2="92" stroke="#1A1A1A" stroke-width="3.2" marker-end="url(#arr-ink-1)"/>
+          <text x="352" y="72" text-anchor="start" font-size="18" fill="#6B6B6B">Closes onto V-bed</text>
+
+          <!-- Upper jaw housing with converging left & right ramp walls -->
+          <path d="M 108 100 L 552 100 L 552 246 L 478 246 L 512 140 L 148 140 L 182 246 L 108 246 Z" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Bold converging ramp rail guides -->
+          <line x1="148" y1="140" x2="186" y2="258" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="512" y1="140" x2="474" y2="258" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- Outer ramp labels -->
+          <text x="96" y="182" text-anchor="end" font-size="16" fill="#6B6B6B">Ramp</text>
+          <text x="564" y="182" text-anchor="start" font-size="16" fill="#6B6B6B">Ramp</text>
+
+          <!-- Shoe L & Shoe R (steel wedge shoes sliding along converging ramps) -->
+          <polygon points="164,174 294,174 304,254 190,254" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+          <text x="239" y="220" text-anchor="middle" font-size="18" font-weight="600" fill="#1A1A1A">Shoe L</text>
+
+          <polygon points="366,174 496,174 470,254 356,254" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+          <text x="421" y="220" text-anchor="middle" font-size="18" font-weight="600" fill="#1A1A1A">Shoe R</text>
+
+          <!-- Central needle label & dashed leader -->
+          <text x="330" y="164" text-anchor="middle" font-size="16" fill="#6B6B6B">Needle</text>
+          <line x1="330" y1="173" x2="330" y2="246" stroke="#D4D4D4" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+          <!-- Crimson needle cross-section -->
+          <circle cx="330" cy="276" r="18" fill="#A3242A"/>
+
+          <!-- Bidirectional crimson slip resistance arrows flanking needle -->
+          <line x1="304" y1="276" x2="236" y2="276" stroke="#A3242A" stroke-width="3" marker-end="url(#arr-red-1)"/>
+          <line x1="356" y1="276" x2="424" y2="276" stroke="#A3242A" stroke-width="3" marker-end="url(#arr-red-1)"/>
+          <text x="224" y="282" text-anchor="end" font-size="16" font-weight="600" fill="#A3242A">Slip &#8592;</text>
+          <text x="436" y="282" text-anchor="start" font-size="16" font-weight="600" fill="#A3242A">&#8594; Slip</text>
+
+          <!-- Fixed central V-bed anvil -->
+          <path d="M 196 300 L 284 300 L 330 330 L 376 300 L 464 300 L 464 374 L 196 374 Z" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+          <text x="330" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#1A1A1A">Fixed V-bed anvil</text>
+
+          <!-- Fixed base hatch lines -->
+          <line x1="184" y1="374" x2="476" y2="374" stroke="#1A1A1A" stroke-width="2"/>
+          <g stroke="#6B6B6B" stroke-width="1.5">
+            <line x1="206" y1="374" x2="194" y2="388"/>
+            <line x1="234" y1="374" x2="222" y2="388"/>
+            <line x1="262" y1="374" x2="250" y2="388"/>
+            <line x1="290" y1="374" x2="278" y2="388"/>
+            <line x1="318" y1="374" x2="306" y2="388"/>
+            <line x1="346" y1="374" x2="334" y2="388"/>
+            <line x1="374" y1="374" x2="362" y2="388"/>
+            <line x1="402" y1="374" x2="390" y2="388"/>
+            <line x1="430" y1="374" x2="418" y2="388"/>
+            <line x1="458" y1="374" x2="446" y2="388"/>
+          </g>
+
+          <!-- Bottom callout and load evidence -->
+          <text x="330" y="438" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">Opposed ramps resist bidirectional slip</text>
+          <text x="330" y="476" text-anchor="middle" font-size="18" fill="#6B6B6B">4 / 4 shoes carry needle load (81–98% of episodes · up to 92 N)</text>
+        </g>
+      </svg>
+    </div>
+    <p class="cap" style="margin-top:26px">Simulation · 16× / 400× slower · 67 / 86 passed · 23 / 36 pushing proxy</p>
+  </div>
 </section>
 
-<section id="progress">
-<h2>217 designs: failures drop <span class="kw">40 → 19</span></h2>
-<div class="main">
-<div class="split">
-<svg viewBox="0 0 1100 620" style="width:1100px; height:620px; flex:none" role="img" aria-label="Evolution progress chart showing failed nondiagnostic checks out of 86 dropping from 40 in Gen 0 to 32 in Gen 1, 31 in Gen 3, 26 in Gen 4, and 19 in Gen 5">
-  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
-    <!-- Y-axis label -->
-    <text x="32" y="285" transform="rotate(-90 32 285)" text-anchor="middle" font-size="22" fill="#6B6B6B">Failed nondiagnostic checks (out of 86) &#8595;</text>
-
-    <!-- L-axes (clean Matplotlib style) -->
-    <line x1="118" y1="48" x2="118" y2="528" stroke="#1A1A1A" stroke-width="2"/>
-    <line x1="118" y1="528" x2="1056" y2="528" stroke="#1A1A1A" stroke-width="2"/>
-
-    <!-- Y ticks: y(v) = 504 - (v / 45) * 452 -->
-    <g fill="#6B6B6B" font-size="20" text-anchor="end">
-      <line x1="110" y1="504" x2="118" y2="504" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="102" y="511">0</text>
-      <line x1="110" y1="403.6" x2="118" y2="403.6" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="102" y="410.6">10</text>
-      <line x1="110" y1="303.1" x2="118" y2="303.1" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="102" y="310.1">20</text>
-      <line x1="110" y1="202.7" x2="118" y2="202.7" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="102" y="209.7">30</text>
-      <line x1="110" y1="102.2" x2="118" y2="102.2" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="102" y="109.2">40</text>
-      <line x1="110" y1="52" x2="118" y2="52" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="102" y="59">45</text>
-    </g>
-
-    <!-- Reference line y = 0 -->
-    <line x1="118" y1="504" x2="1056" y2="504" stroke="#6B6B6B" stroke-width="1.75" stroke-dasharray="8 7" opacity="0.65"/>
-    <text x="1048" y="490" text-anchor="end" font-size="20" fill="#6B6B6B">0 failed · full elite gate</text>
-
-    <!-- Reference line y = 41 (y = 92.2) -->
-    <line x1="118" y1="92.2" x2="1056" y2="92.2" stroke="#6B6B6B" stroke-width="1.75" stroke-dasharray="3 6" opacity="0.7"/>
-    <text x="1048" y="76" text-anchor="end" font-size="20" fill="#6B6B6B">Best valid Gen 0 seed F4 (41 failed / 45 passed)</text>
-
-    <!-- X ticks & labels (5 evenly spaced points: 195, 385, 575, 765, 955) -->
-    <g text-anchor="middle">
-      <line x1="195" y1="528" x2="195" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="195" y="564" font-size="22" font-weight="600" fill="#1A1A1A">Gen 0</text>
-
-      <line x1="385" y1="528" x2="385" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="385" y="564" font-size="22" font-weight="600" fill="#1A1A1A">Gen 1</text>
-      <text x="385" y="592" font-size="18" fill="#6B6B6B">g00001-m002</text>
-
-      <line x1="575" y1="528" x2="575" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="575" y="564" font-size="22" font-weight="600" fill="#1A1A1A">Gen 3</text>
-      <text x="575" y="592" font-size="18" fill="#6B6B6B">g00003-m004</text>
-
-      <line x1="765" y1="528" x2="765" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="765" y="564" font-size="22" font-weight="600" fill="#1A1A1A">Gen 4</text>
-      <text x="765" y="592" font-size="18" fill="#6B6B6B">g00004-m004</text>
-
-      <line x1="955" y1="528" x2="955" y2="536" stroke="#1A1A1A" stroke-width="1.5"/>
-      <text x="955" y="564" font-size="22" font-weight="600" fill="#A3242A">Gen 5</text>
-      <text x="955" y="592" font-size="18" font-weight="600" fill="#A3242A">g00005-m002</text>
-    </g>
-
-    <!-- Progress polyline: (195,102.2) -> (385,182.6) -> (575,192.6) -> (765,242.8) -> (955,313.2) -->
-    <polyline points="195,102.2 385,182.6 575,192.6 765,242.8 955,313.2" fill="none" stroke="#A3242A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
-
-    <!-- Gen 0 point (40 failed) -->
-    <circle cx="195" cy="102.2" r="8" fill="#6B6B6B" stroke="#FFFFFF" stroke-width="2.5"/>
-    <text x="195" y="76" text-anchor="middle" font-size="22" font-weight="600" fill="#6B6B6B">40</text>
-
-    <!-- Gen 1 point (32 failed) -->
-    <circle cx="385" cy="182.6" r="8.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.5"/>
-    <text x="385" y="158" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">32</text>
-
-    <!-- Gen 3 point (31 failed) -->
-    <circle cx="575" cy="192.6" r="8.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.5"/>
-    <text x="575" y="168" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">31</text>
-
-    <!-- Gen 4 point (26 failed) -->
-    <circle cx="765" cy="242.8" r="8.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.5"/>
-    <text x="765" y="218" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">26</text>
-
-    <!-- Gen 5 point (19 failed) -->
-    <circle cx="955" cy="313.2" r="14" fill="none" stroke="#A3242A" stroke-width="2.5" opacity="0.35"/>
-    <circle cx="955" cy="313.2" r="10.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="3"/>
-    <text x="955" y="360" text-anchor="middle" font-size="23" font-weight="600" fill="#A3242A">19 failed</text>
-    <text x="955" y="389" text-anchor="middle" font-size="21" font-weight="600" fill="#A3242A">(67/86 passed)</text>
-  </g>
-</svg>
-<div class="tldr">
-<p class="t">TLDR:</p>
-<p><b>217</b> archived designs (164 eligible Gen ≥ 1).<br><br>Failures drop steadily: <b style="white-space:nowrap">40 → 32 → 31 → 26 → 19</b>.<br><br><b>Provisional:</b> 0 elites yet — evolution is still running.</p>
-</div>
-</div>
-</div>
+<!-- Slide 7: Act 4B Appearance -->
+<section id="hero2-look">
+  <h2>Design 2 (Gen 3): <span class="kw">40° cross-slide</span></h2>
+  <div class="main">
+    <div class="studio-pair">
+      <div class="studio-item">
+        <img class="media-img" src="media/hero2_g00003_m004_studio_red.png" alt="3/4 studio view of Design 2 Gen 3 g00003-m004 showing 40.2 degree dovetail tracks and crimson needle" style="width:830px; height:467px; object-fit:contain">
+        <p class="sublabel">3/4 studio view (40.2° dovetail tracks)</p>
+      </div>
+      <div class="studio-item">
+        <img class="media-img" src="media/hero2_g00003_m004_cutaway_red.png" alt="Oblique cutaway studio view of Design 2 showing steel lands and 0.22 mm relief" style="width:830px; height:467px; object-fit:contain">
+        <p class="sublabel">Oblique cutaway: steel lands &amp; 0.22 mm relief</p>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:34px">CAD render · Bambu print next · 55 / 86 passed · task score 0.596</p>
+  </div>
 </section>
 
-<section id="hero1">
-<h2>Gen 5 leader: opposed ramp <span class="kw">shoes</span></h2>
-<div class="main">
-<video src="media/hd/g00005-m002.mp4" aria-label="Gen 5 leader g00005-m002 with opposed ramp shoes, 67 of 86 checks passed" class="vid" style="width:1420px; height:799px; object-fit:contain; margin:0 auto" muted loop playsinline></video>
-<div class="vidrow" style="width:1420px; margin:16px auto 0"><p class="us">Provisional · 67 / 86 passed (19 failed) · 23 / 36 needle-pushing proxy (run best) · 2.6% invalid · 4/4 shoes active (81–98%)</p></div>
-</div>
+<!-- Slide 8: Act 4B Grasp & 2D Mechanism SVG -->
+<section id="hero2-grasp">
+  <h2>Design 2 grasps: closure becomes <span class="kw">oblique draw</span></h2>
+  <div class="main">
+    <div class="split" style="gap:48px">
+      <video class="media-vid" src="media/hero2_g00003_m004_grasp_clean.mp4" aria-label="Simulation replay of Design 2 g00003-m004 grasping and seating a crimson curved needle via oblique draw" style="width:980px; height:551px; object-fit:contain; flex:none" muted loop playsinline preload="auto"></video>
+      <svg viewBox="0 0 660 520" style="width:660px; height:520px; flex:none" role="img" aria-label="2D cross-section of Design 2 showing horizontal parallel jaw push F_jaw guided along a 40.2 degree inclined rail into normal clamp plus oblique lateral draw seating the needle into the opposing corner">
+        <defs>
+          <marker id="arr-ink-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A1A1A"/>
+          </marker>
+          <marker id="arr-red-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#A3242A"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+          <!-- Left parallel jaw input arrow -->
+          <text x="94" y="196" text-anchor="middle" font-size="21" font-weight="600" fill="#1A1A1A">F<tspan dy="5" font-size="14">jaw</tspan><tspan dy="-5"> &#8594;</tspan></text>
+          <line x1="24" y1="217" x2="164" y2="217" stroke="#1A1A1A" stroke-width="3.2" marker-end="url(#arr-ink-2)"/>
+          <text x="94" y="250" text-anchor="middle" font-size="16" fill="#6B6B6B">Single parallel motor</text>
+
+          <!-- Horizontal reference line & 40.2° angle arc cleanly above the rail -->
+          <text x="200" y="42" text-anchor="start" font-size="17" fill="#6B6B6B">40.2° inclined guide rail</text>
+          <line x1="200" y1="62" x2="348" y2="62" stroke="#6B6B6B" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <!-- Angle arc: center (200,62), r=86, 0 deg -> 40.2 deg: (286,62) to (265.7,117.5) -->
+          <path d="M 286 62 A 86 86 0 0 1 265.7 117.5" fill="none" stroke="#A3242A" stroke-width="2.6"/>
+          <text x="298" y="102" text-anchor="start" font-size="22" font-weight="600" fill="#A3242A">40.2°</text>
+
+          <!-- Inclined 40.2° guide rail bar (exact slope: dx=192, dy=162 -> 40.16°) -->
+          <polygon points="186,79 200,62 392,224 378,241" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="186" y1="79" x2="378" y2="241" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round"/>
+
+          <!-- Sliding block riding flush along the underside of the 40.2° rail -->
+          <polygon points="184,142 261,142 336,205 336,292 184,292" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+          <text x="260" y="242" text-anchor="middle" font-size="18" font-weight="600" fill="#1A1A1A">Sliding block</text>
+
+          <!-- Opposing fixed corner anvil on the right -->
+          <path d="M 484 164 L 566 164 L 566 364 L 384 364 L 384 316 L 484 316 Z" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+          <text x="480" y="347" text-anchor="middle" font-size="17" font-weight="600" fill="#1A1A1A">Opposing corner</text>
+
+          <!-- Fixed right-wall hatch lines -->
+          <g stroke="#6B6B6B" stroke-width="1.5">
+            <line x1="566" y1="178" x2="580" y2="166"/>
+            <line x1="566" y1="208" x2="580" y2="196"/>
+            <line x1="566" y1="238" x2="580" y2="226"/>
+            <line x1="566" y1="268" x2="580" y2="256"/>
+            <line x1="566" y1="298" x2="580" y2="286"/>
+            <line x1="566" y1="328" x2="580" y2="316"/>
+            <line x1="566" y1="358" x2="580" y2="346"/>
+          </g>
+
+          <!-- Crimson needle cross-section seated in corner -->
+          <circle cx="458" cy="290" r="18" fill="#A3242A"/>
+
+          <!-- Crimson force decomposition arrows -->
+          <!-- Resultant oblique draw vector -->
+          <line x1="348" y1="210" x2="432" y2="274" stroke="#A3242A" stroke-width="3.2" marker-end="url(#arr-red-2)"/>
+          <!-- Horizontal normal clamp component -->
+          <line x1="348" y1="290" x2="430" y2="290" stroke="#A3242A" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arr-red-2)"/>
+          <!-- Downward lateral draw component -->
+          <line x1="458" y1="198" x2="458" y2="262" stroke="#A3242A" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arr-red-2)"/>
+
+          <!-- Force decomposition labels with generous clearance -->
+          <text x="368" y="346" text-anchor="end" font-size="16" font-weight="600" fill="#A3242A">Normal clamp &#8594;</text>
+          <text x="458" y="148" text-anchor="middle" font-size="16" font-weight="600" fill="#A3242A">Lateral draw &#8595;</text>
+          <line x1="458" y1="156" x2="458" y2="190" stroke="#D4D4D4" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+          <!-- Bottom callout and load evidence -->
+          <text x="330" y="438" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">Normal clamp + oblique lateral draw</text>
+          <text x="330" y="476" text-anchor="middle" font-size="18" fill="#6B6B6B">99.6% active slide contact (15–41 N median)</text>
+        </g>
+      </svg>
+    </div>
+    <p class="cap" style="margin-top:26px">Simulation · 99.6% active slide contact · second passive strategy from one motor</p>
+  </div>
 </section>
 
-<section id="hero2">
-<h2>Gen 4 runner-up: paired sprung <span class="kw">seats</span></h2>
-<div class="main">
-<video src="media/hd/g00004-m004.mp4" aria-label="Gen 4 runner-up g00004-m004 with paired sprung TPU95A seats, 60 of 86 checks passed" class="vid" style="width:1420px; height:799px; object-fit:contain; margin:0 auto" muted loop playsinline></video>
-<div class="vidrow" style="width:1420px; margin:16px auto 0"><p class="us">Provisional · 60 / 86 passed (26 failed) · 19 / 36 needle-pushing proxy · task 0.533 · front tips active (70–96%)</p></div>
-</div>
+<!-- Slide 9: Act 5 Clean Human Numbers & Honest Limits -->
+<section id="numbers">
+  <h2>217 designs: failures drop <span class="kw">40 → 19</span></h2>
+  <div class="main">
+    <div class="split" style="gap:56px">
+      <svg viewBox="0 0 1020 580" style="width:1020px; height:580px; flex:none" role="img" aria-label="Evolution progress chart showing failed checks out of 86 dropping from 40 in Gen 0 to 32 in Gen 1, 31 in Gen 3, 26 in Gen 4, and 19 in Gen 5">
+        <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+          <!-- Y-axis title -->
+          <text x="30" y="270" transform="rotate(-90 30 270)" text-anchor="middle" font-size="21" fill="#6B6B6B">Failed checks (out of 86) &#8595;</text>
+
+          <!-- Clean L-axes -->
+          <line x1="112" y1="48" x2="112" y2="494" stroke="#1A1A1A" stroke-width="2"/>
+          <line x1="112" y1="494" x2="988" y2="494" stroke="#1A1A1A" stroke-width="2"/>
+
+          <!-- Y ticks: y(v) = 472 - (v / 45) * 412 -->
+          <g fill="#6B6B6B" font-size="19" text-anchor="end">
+            <line x1="104" y1="472" x2="112" y2="472" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="96" y="479">0</text>
+            <line x1="104" y1="380.4" x2="112" y2="380.4" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="96" y="387.4">10</text>
+            <line x1="104" y1="288.9" x2="112" y2="288.9" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="96" y="295.9">20</text>
+            <line x1="104" y1="197.3" x2="112" y2="197.3" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="96" y="204.3">30</text>
+            <line x1="104" y1="105.8" x2="112" y2="105.8" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="96" y="112.8">40</text>
+            <line x1="104" y1="60" x2="112" y2="60" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="96" y="67">45</text>
+          </g>
+
+          <!-- Reference line y = 0 -->
+          <line x1="112" y1="472" x2="988" y2="472" stroke="#6B6B6B" stroke-width="1.6" stroke-dasharray="8 7" opacity="0.65"/>
+          <text x="980" y="458" text-anchor="end" font-size="19" fill="#6B6B6B">0 failed · full elite gate</text>
+
+          <!-- Reference line y = 41 (y = 96.6) -->
+          <line x1="112" y1="96.6" x2="988" y2="96.6" stroke="#6B6B6B" stroke-width="1.6" stroke-dasharray="3 6" opacity="0.75"/>
+          <text x="980" y="80" text-anchor="end" font-size="19" fill="#6B6B6B">Best valid seed F4 (41 failed / 45 passed)</text>
+
+          <!-- X ticks & labels (5 evenly spaced points: 184, 360, 536, 712, 888) -->
+          <g text-anchor="middle">
+            <line x1="184" y1="494" x2="184" y2="502" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="184" y="530" font-size="21" font-weight="600" fill="#1A1A1A">Gen 0</text>
+
+            <line x1="360" y1="494" x2="360" y2="502" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="360" y="530" font-size="21" font-weight="600" fill="#1A1A1A">Gen 1</text>
+
+            <line x1="536" y1="494" x2="536" y2="502" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="536" y="530" font-size="21" font-weight="600" fill="#1A1A1A">Gen 3</text>
+
+            <line x1="712" y1="494" x2="712" y2="502" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="712" y="530" font-size="21" font-weight="600" fill="#1A1A1A">Gen 4</text>
+
+            <line x1="888" y1="494" x2="888" y2="502" stroke="#1A1A1A" stroke-width="1.5"/>
+            <text x="888" y="530" font-size="21" font-weight="600" fill="#A3242A">Gen 5</text>
+          </g>
+
+          <!-- Bold cardinal-red polyline: (184,105.8) -> (360,179.0) -> (536,188.2) -> (712,233.9) -> (888,298.0) -->
+          <polyline points="184,105.8 360,179.0 536,188.2 712,233.9 888,298.0" fill="none" stroke="#A3242A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+          <!-- Gen 0 (40) -->
+          <circle cx="184" cy="105.8" r="8" fill="#6B6B6B" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="172" y="142" text-anchor="middle" font-size="21" font-weight="600" fill="#6B6B6B">40</text>
+
+          <!-- Gen 1 (32) -->
+          <circle cx="360" cy="179.0" r="8.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="360" y="154" text-anchor="middle" font-size="21" font-weight="600" fill="#A3242A">32</text>
+
+          <!-- Gen 3 (31) -->
+          <circle cx="536" cy="188.2" r="8.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="536" y="163" text-anchor="middle" font-size="21" font-weight="600" fill="#A3242A">31</text>
+
+          <!-- Gen 4 (26) -->
+          <circle cx="712" cy="233.9" r="8.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="712" y="209" text-anchor="middle" font-size="21" font-weight="600" fill="#A3242A">26</text>
+
+          <!-- Gen 5 (19 failed · 67/86 passed) -->
+          <circle cx="888" cy="298.0" r="14" fill="none" stroke="#A3242A" stroke-width="2.5" opacity="0.32"/>
+          <circle cx="888" cy="298.0" r="10" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.8"/>
+          <text x="888" y="344" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">19 failed</text>
+          <text x="888" y="372" text-anchor="middle" font-size="20" font-weight="600" fill="#A3242A">(67/86 passed)</text>
+        </g>
+      </svg>
+      <div class="tldr" style="font-size:32px; line-height:1.55">
+        <p><b>67 / 86</b> passed on Gen 5 (+22 vs F4) · <b>2.6%</b> invalid.</p>
+        <p style="margin-top:26px"><b>Provisional (0 elites):</b> 40 N push trails surgical SLIM by <b>17–22 pp</b>; 5 N hold trails needle_v2 by <b>24–25 pp</b>.</p>
+        <p style="margin-top:26px">Everyday grasp, removal ablation &amp; <b>Bambu prints</b> are next.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="gaps">
-<h2>Where they still <span class="kw">fall short</span></h2>
-<div class="main">
-<div class="tldr" style="flex:0; font-size:38px; line-height:1.65; max-width:1660px; display:flex; flex-direction:column; gap:24px">
-<p><b>Gen 5</b> cuts the 40 N push gap vs surgical Capio SLIM to <b>17–22 pp</b> (down from 30–32 pp), but <b>5 N hold</b> still trails needle_v2 by <b>24–25 pp</b>.</p>
-<p><b>Gen 5</b> is a classic wedge-clutch motif evolved from F6 (<b>novelty unchecked</b>); <b>Gen 4</b> loads front tip seats (70–96%), while rear heel seats rarely touch needles (<b>8 / 2,878</b> giver, <b>0 / 358</b> receiver).</p>
-<p>Formal removal ablation (<b>E10</b>) &amp; 98-object grasp (<b>V21</b>) are <b>not run yet</b> — gated behind an 86/86 elite.</p>
-</div>
-<p style="margin-top:44px; font-size:24px; color:#6B6B6B">All candidates pass automated contact-load telemetry (zero unloaded joints in T0 dwell); Gen 5 loads all 4 shoes in 80.5–97.6% of needle episodes.</p>
-</div>
-</section>
-
-<section id="rigor">
-<h2>Why trust early sim <span class="kw">gains</span>?</h2>
-<div class="main">
-<div class="steps">
-<div class="step on"><h3>1. Quarantine bad sims</h3><p>Excluded sim_unreliable lineages from ranking.</p></div>
-<div class="step on"><h3>2. Kill force spikes</h3><p>Rejected a 23,084 N unphysical rocker outlier.</p></div>
-<div class="step on"><h3>3. Catch dead parts</h3><p>Flagged F7’s 0 N door; telemetry verified on every joint.</p></div>
-</div>
-</div>
-</section>
-
+<!-- Slide 10: Closing Q&A -->
 <section id="questions">
-<h2>Three questions for <span class="kw">you</span></h2>
-<div class="main">
-<div style="font-size:40px; line-height:1.75; max-width:1696px; display:flex; flex-direction:column; gap:24px">
-<p><b class="kw">1.</b> Opposed ramp shoes vs. split TPU seats — which survives <b>0.4 mm FDM</b> better?</p>
-<p><b class="kw">2.</b> Single-motor everyday grasp vs. surgical SLIM (<b>17–22 pp</b> gap) — where is the <b style="white-space:nowrap">right line</b>?</p>
-<p><b class="kw">3.</b> First Bambu print next month — which <b>one real test</b> convinces you?</p>
-</div>
-</div>
+  <h2>Three questions for <span class="kw">you</span></h2>
+  <div class="main">
+    <div class="q-list">
+      <p><b class="kw">1.</b> Opposed wedge ramps vs. 40° cross-slide — which survives <b>0.4 mm FDM</b> better?</p>
+      <p><b class="kw">2.</b> Single-motor everyday grasp vs. surgical SLIM (<b>17–22 pp</b> gap) — where is the <b style="white-space:nowrap">right line</b>?</p>
+      <p><b class="kw">3.</b> First Bambu print next month — which <b>one real test</b> convinces you?</p>
+    </div>
+  </div>
 </section>
 
+<!-- Slide 11: Backup All Metrics -->
 <section id="backup-table">
-<h2>Backup: all metrics <span class="kw">side by side</span></h2>
-<div class="main">
-<table class="res">
-<tr><th>design</th><th>passed / 86</th><th>failed / 86</th><th>ALOHA pass</th><th>YAM pass</th><th>task</th><th>push proxy</th><th>handoff chk</th><th>rec_hold chk</th><th>hold</th><th>invalid</th></tr>
-<tr><td>F4 (best valid Gen 0 seed, E10 passed)</td><td>45 / 86</td><td>41 / 86</td><td>—</td><td>—</td><td>0.488</td><td>—</td><td>—</td><td>—</td><td>10 / 12</td><td>—</td></tr>
-<tr><td>Gen 4 · g00004-m004 (Provisional)</td><td>60 / 86</td><td>26 / 86</td><td>29 / 43</td><td>31 / 43</td><td>0.533</td><td>19 / 36</td><td>12 / 12</td><td>11 / 12</td><td>6 / 12</td><td>4.3%</td></tr>
-<tr class="ours"><td>Gen 5 · g00005-m002 (Provisional)</td><td>67 / 86</td><td>19 / 86</td><td>34 / 43</td><td>33 / 43</td><td>0.574</td><td>23 / 36</td><td>12 / 12</td><td>12 / 12</td><td>8 / 12</td><td>2.6%</td></tr>
-</table>
-<p style="margin-top:28px; font-size:21px; color:#6B6B6B; line-height:1.45">217 archived designs (164 eligible Gen ≥ 1; elites = 0). Failed splits: Gen 5 ALOHA 9/43, YAM 10/43; Gen 4 ALOHA 14/43, YAM 12/43. Handoff/rec_hold are non-inferiority checks vs baselines. Top gaps: Gen 5 5 N hold vs needle_v2 (24.7 pp YAM, 24.2 pp ALOHA) &amp; 40 N push vs Capio SLIM (22.0 pp ALOHA, 17.0 pp YAM); Gen 4 40 N push vs SLIM (32.0 pp ALOHA, 29.5 pp YAM).</p>
-</div>
+  <h2>Backup: all metrics <span class="kw">side by side</span></h2>
+  <div class="main">
+    <table class="res">
+      <thead>
+        <tr>
+          <th>design</th>
+          <th>passed / 86</th>
+          <th>failed / 86</th>
+          <th>ALOHA pass</th>
+          <th>YAM pass</th>
+          <th>task</th>
+          <th>push proxy</th>
+          <th>handoff chk</th>
+          <th>rec_hold chk</th>
+          <th>hold</th>
+          <th>invalid</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>F4 (best valid Gen 0 seed, E10 passed)</td>
+          <td>45 / 86</td>
+          <td>41 / 86</td>
+          <td>—</td>
+          <td>—</td>
+          <td>0.488</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>10 / 12</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Gen 3 · g00003-m004-c000-000 (Provisional)</td>
+          <td>55 / 86</td>
+          <td>31 / 86</td>
+          <td>28 / 43</td>
+          <td>27 / 43</td>
+          <td>0.596</td>
+          <td>14 / 36</td>
+          <td>12 / 12</td>
+          <td>12 / 12</td>
+          <td>5 / 12</td>
+          <td>5.2%</td>
+        </tr>
+        <tr>
+          <td>Gen 4 · g00004-m004 (Provisional)</td>
+          <td>60 / 86</td>
+          <td>26 / 86</td>
+          <td>29 / 43</td>
+          <td>31 / 43</td>
+          <td>0.533</td>
+          <td>19 / 36</td>
+          <td>12 / 12</td>
+          <td>11 / 12</td>
+          <td>6 / 12</td>
+          <td>4.3%</td>
+        </tr>
+        <tr class="ours">
+          <td>Gen 5 · g00005-m002 (Provisional)</td>
+          <td>67 / 86</td>
+          <td>19 / 86</td>
+          <td>34 / 43</td>
+          <td>33 / 43</td>
+          <td>0.574</td>
+          <td>23 / 36</td>
+          <td>12 / 12</td>
+          <td>12 / 12</td>
+          <td>8 / 12</td>
+          <td>2.6%</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:20px; color:var(--muted); margin-top:26px; line-height:1.45">217 archived designs (164 eligible Gen ≥ 1; elites = 0). Failed splits: Gen 5 ALOHA 9/43, YAM 10/43; Gen 4 ALOHA 14/43, YAM 12/43; Gen 3 ALOHA 15/43, YAM 16/43. Handoff/rec_hold are non-inferiority checks vs baselines. Formal E10 removal ablation, V21 98-object grasp &amp; X2 novelty checks not yet run.</p>
+  </div>
 </section>
 
-<section id="backup-pair">
-<h2>Backup: side-by-side <span class="kw">mechanisms</span></h2>
-<div class="main">
-<div style="display:flex; gap:32px; justify-content:center">
-<video src="media/hd/g00005-m002.mp4" aria-label="Gen 5 g00005-m002 opposed ramp shoes from F6" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
-<video src="media/hd/g00004-m004.mp4" aria-label="Gen 4 g00004-m004 paired TPU95A seats and rib" class="vid" style="width:832px; height:468px; object-fit:contain" muted loop playsinline></video>
-</div>
-<div class="vidrow" style="width:1696px; margin:20px auto 0">
-<p class="us">Gen 5 (g00005-m002): opposed ramp shoes from F6 (67/86, 4/4 shoes active 81–98%)</p>
-<p class="us">Gen 4 (g00004-m004): paired TPU95A seats + rib (60/86, front tips 70–96%)</p>
-</div>
-</div>
+<!-- Slide 12: Backup Gen 4 Studio Bonus -->
+<section id="backup-gen4">
+  <h2>Backup: Gen 4 <span class="kw">paired sprung seats</span> (60/86)</h2>
+  <div class="main">
+    <div class="split" style="gap:56px">
+      <img class="media-img" src="media/backup_g00004_m004_studio_red.png" alt="3/4 studio view of Gen 4 g00004-m004 paired sprung TPU seats holding a crimson needle" style="width:1020px; height:574px; object-fit:contain; flex:none">
+      <div class="tldr" style="font-size:32px; line-height:1.55">
+        <p><b>60 / 86</b> passed (26 failed) · <b>19 / 36</b> pushing proxy.</p>
+        <p style="margin-top:26px">Front tip seats carry <b>70–96%</b> of needle load; rear heel seats load mostly in empty-jaw dwell (<b>8 / 2,878</b> L, <b>0 / 358</b> R).</p>
+        <p style="margin-top:26px; font-size:24px; color:var(--muted)">CAD render · Bambu print next · formal E10 pending.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="backup-seeds">
-<h2>Backup: Gen 0 <span class="kw">seeds</span></h2>
-<div class="main">
-<div style="display:flex; gap:26px; justify-content:center">
-<video src="media/hd/F4.mp4" aria-label="Gen 0 seed F4 best valid seed" class="vid" style="width:548px; height:308px; object-fit:contain" muted loop playsinline></video>
-<video src="media/hd/F1.mp4" aria-label="Gen 0 seed F1 pleated probe" class="vid" style="width:548px; height:308px; object-fit:contain" muted loop playsinline></video>
-<video src="media/hd/F8.mp4" aria-label="Gen 0 seed F8 retractable-claw probe" class="vid" style="width:548px; height:308px; object-fit:contain" muted loop playsinline></video>
-</div>
-<div class="vidrow" style="width:1696px; margin:20px auto 0; gap:26px">
-<p class="us">F4 · Best valid seed (45/86, E10 passed)</p>
-<p>F1 · Pleated probe (partly new vs F-FOLD2)</p>
-<p>F8 · Retractable-claw probe (non-novel)</p>
-</div>
-</div>
+<!-- Slide 13: Backup Why Trust Early Sim Gains -->
+<section id="backup-rigor">
+  <h2>Backup: why trust early sim <span class="kw">gains</span>?</h2>
+  <div class="main">
+    <div class="steps">
+      <div class="step">
+        <h3>1. Quarantine bad sims</h3>
+        <p>Excluded sim_unreliable lineages from ranking.</p>
+      </div>
+      <div class="step">
+        <h3>2. Kill force spikes</h3>
+        <p>Rejected a 23,084 N unphysical rocker outlier.</p>
+      </div>
+      <div class="step">
+        <h3>3. Catch dead parts</h3>
+        <p>Flagged F7’s 0 N door; contact-load telemetry verified on every joint.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 </div>
-<div id="nav"><button id="prev" aria-label="Previous slide">&#8592;</button><span id="count"></span><button id="next" aria-label="Next slide">&#8594;</button></div>
+
+<div id="nav" aria-label="Slide navigation">
+  <button id="prev" type="button" aria-label="Previous slide">&#8592;</button>
+  <span id="count"></span>
+  <button id="next" type="button" aria-label="Next slide">&#8594;</button>
+</div>
+
 <script>
 const S = [...document.querySelectorAll('#stage > section')];
 let i = 0;
@@ -503,9 +850,10 @@ function fit() {
 function show(n) {
   i = Math.max(0, Math.min(S.length - 1, n));
   S.forEach((s, j) => {
-    s.classList.toggle('on', j === i);
+    const active = j === i;
+    s.classList.toggle('on', active);
     s.querySelectorAll('video').forEach(v => {
-      if (j === i) {
+      if (active) {
         v.currentTime = 0;
         v.play().catch(() => {});
       } else {
@@ -532,24 +880,35 @@ document.querySelectorAll('#stage video').forEach(v => {
 });
 
 addEventListener('keydown', e => {
-  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
-  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
-  else if (e.key === 'Home') { e.preventDefault(); show(0); }
-  else if (e.key === 'End') { e.preventDefault(); show(S.length - 1); }
-  else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); replayCurrent(); }
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) {
+    e.preventDefault();
+    show(i + 1);
+  } else if (['ArrowLeft', 'PageUp'].includes(e.key)) {
+    e.preventDefault();
+    show(i - 1);
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    show(0);
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    show(S.length - 1);
+  } else if (e.key === 'r' || e.key === 'R') {
+    e.preventDefault();
+    replayCurrent();
+  }
 });
 
 document.getElementById('prev').onclick = () => show(i - 1);
 document.getElementById('next').onclick = () => show(i + 1);
 
 let x0 = null;
-addEventListener('touchstart', e => { x0 = e.touches[0].clientX; });
+addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
 addEventListener('touchend', e => {
   if (x0 === null) return;
   const d = e.changedTouches[0].clientX - x0;
   if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1));
   x0 = null;
-});
+}, { passive: true });
 
 addEventListener('hashchange', () => {
   const n = parseInt(location.hash.slice(1), 10);
@@ -560,4 +919,5 @@ addEventListener('resize', fit);
 fit();
 show((parseInt(location.hash.slice(1), 10) || 1) - 1);
 </script>
-</body></html>
+</body>
+</html>
