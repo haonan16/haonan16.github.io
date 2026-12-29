@@ -1162,6 +1162,83 @@ model-viewer.viewer-3d {
   color: var(--kw);
 }
 
+/* Slide 13: Interactive 2-vs-3 contact geometric schematic */
+.sc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sc-tag {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: none;
+}
+
+.sc-svg {
+  width: 1580px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.sc-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 1120px;
+  max-width: 100%;
+  margin: 18px auto 0;
+  padding: 11px 22px;
+  background: #FAFAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+}
+
+.sc-play {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid #D1D5DB;
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.sc-play:hover {
+  border-color: var(--kw);
+  color: var(--kw);
+  background: #FDF7F7;
+}
+
+.sc-range {
+  flex: 1;
+  min-width: 240px;
+  accent-color: #A3242A;
+  cursor: pointer;
+  height: 6px;
+  margin: 0;
+}
+
+.sc-info {
+  min-width: 356px;
+  text-align: right;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .res-takeaways {
   display: flex;
   flex-direction: column;
@@ -2625,7 +2702,105 @@ table.res tr.ours td {
   </div>
 </section>
 
-<!-- Slide 13: Act 5 Clean Human Numbers & Honest Limits -->
+<!-- Slide 13: Interactive 2-vs-3 Contact Geometric Schematic -->
+<section id="spring-conformance">
+  <div class="sc-head">
+    <h2>How a <span class="kw">third contact</span> can form</h2>
+    <span class="sc-tag">Fixed pose · schematic</span>
+  </div>
+  <div class="main">
+    <svg id="triSvg" class="sc-svg" viewBox="0 112 1280 590" role="img" aria-label="Fixed-pose geometric schematic comparing rigid paired tips on GET D501 making 2 contacts against independent spring-mounted sliding pads on Gen 5 making 3 contacts">
+      <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+        <!-- Center vertical divider -->
+        <path d="M640 147 V669" fill="none" stroke="#E2E2E2" stroke-width="1.5"/>
+
+        <!-- Left panel: GET D501 (rigid paired tips, 2 contacts) -->
+        <g data-view="fixed">
+          <text x="320" y="176" text-anchor="middle" font-size="26" font-weight="600" fill="#1A1A1A">GET D501</text>
+
+          <!-- Fixed right triangle (5-12-13) -->
+          <path d="M416 216 V552 H276 Z" fill="#CEE1F2" stroke="#416689" stroke-width="2.4" stroke-linejoin="round"/>
+
+          <!-- Left rigid paired tips moving together -->
+          <path d="M186 280 Q186 274 192 274 H206 Q212 274 212 280 H285.333 A26 26 0 0 1 285.333 332 H212 V436 H285.333 A26 26 0 0 1 285.333 488 H212 V488 Q212 494 206 494 H192 Q186 494 186 488 Z" fill="#E5E7EB" stroke="#4B5563" stroke-width="2.2" stroke-linejoin="round"/>
+
+          <!-- Right opposing rounded tip touching (416, 384) -->
+          <path d="M510 280 Q510 274 516 274 H526 Q532 274 532 280 V488 Q532 494 526 494 H516 Q510 494 510 488 V410 H442 A26 26 0 0 1 442 358 H510 Z" fill="#E5E7EB" stroke="#4B5563" stroke-width="2.2" stroke-linejoin="round"/>
+
+          <!-- Dashed crimson Gap callout -->
+          <path d="M319 306 H371" fill="none" stroke="#A3242A" stroke-width="2.2" stroke-dasharray="5 4"/>
+          <path d="M319 299 V313 M371 299 V313" fill="none" stroke="#A3242A" stroke-width="2"/>
+          <text x="345" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#A3242A">Gap</text>
+
+          <!-- 2 crimson contact markers -->
+          <circle cx="309.333" cy="472" r="13" fill="#A3242A" opacity="0.18"/>
+          <circle class="contact" cx="309.333" cy="472" r="7.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.4"/>
+          <circle cx="416" cy="384" r="13" fill="#A3242A" opacity="0.18"/>
+          <circle class="contact" cx="416" cy="384" r="7.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.4"/>
+
+          <!-- Panel summary -->
+          <text x="320" y="616" text-anchor="middle" font-size="26" font-weight="600" fill="#1A1A1A">2 contacts</text>
+          <text x="320" y="650" text-anchor="middle" font-size="20" font-weight="400" fill="#6B6B6B">Tips move together</text>
+        </g>
+
+        <!-- Right panel: Gen 5 (independent spring-mounted pads, pre-rendered end frame progress=1) -->
+        <g data-view="sliding" transform="translate(640,0)">
+          <text x="320" y="176" text-anchor="middle" font-size="26" font-weight="600" fill="#1A1A1A">Gen 5</text>
+
+          <!-- Identical fixed right triangle (5-12-13) -->
+          <path d="M416 216 V552 H276 Z" fill="#CEE1F2" stroke="#416689" stroke-width="2.4" stroke-linejoin="round"/>
+
+          <!-- Right opposing rounded tip touching (416, 384) -->
+          <path d="M510 280 Q510 274 516 274 H526 Q532 274 532 280 V488 Q532 494 526 494 H516 Q510 494 510 488 V410 H442 A26 26 0 0 1 442 358 H510 Z" fill="#E5E7EB" stroke="#4B5563" stroke-width="2.2" stroke-linejoin="round"/>
+
+          <!-- Dynamic sliding jaw, springs, pads, Compresses callout & contacts -->
+          <g id="triSlideDyn">
+            <!-- Linear guide tracks -->
+            <line x1="206" y1="306" x2="313.333" y2="306" stroke="#E5E7EB" stroke-width="4" stroke-linecap="round"/>
+            <line x1="206" y1="462" x2="248.333" y2="462" stroke="#E5E7EB" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Moving left jaw bar (l=195) -->
+            <rect x="184" y="274" width="22" height="220" rx="6" fill="#E5E7EB" stroke="#4B5563" stroke-width="2.2"/>
+
+            <!-- Upper & lower coil springs -->
+            <path d="M206.00 306 L215.00 306 L221.38 296 L234.14 316 L246.90 296 L259.67 316 L272.43 296 L285.19 316 L297.95 296 L304.33 306 L313.33 306" fill="none" stroke="#B46326" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M206.00 462 L211.93 462 L214.10 452 L218.46 472 L222.81 452 L227.17 472 L231.52 452 L235.87 472 L240.23 452 L242.41 462 L248.33 462" fill="none" stroke="#B46326" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Upper & lower independent sliding pads -->
+            <path d="M313.333 280 H350.333 A26 26 0 0 1 350.333 332 H313.333 Z" fill="#F3F4F6" stroke="#374151" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M248.333 436 H285.333 A26 26 0 0 1 285.333 488 H248.333 Z" fill="#F3F4F6" stroke="#374151" stroke-width="2.2" stroke-linejoin="round"/>
+
+            <!-- Compresses callout -->
+            <g opacity="1">
+              <path d="M227.17 512 V481 M222.17 487 L227.17 480 L232.17 487" fill="none" stroke="#B46326" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="213" y="534" text-anchor="middle" font-size="18" font-weight="600" fill="#B46326">Compresses</text>
+            </g>
+
+            <!-- 3 crimson contact markers -->
+            <circle cx="309.333" cy="472" r="13" fill="#A3242A" opacity="0.18"/>
+            <circle class="contact" cx="309.333" cy="472" r="7.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.4"/>
+            <circle cx="416" cy="384" r="13" fill="#A3242A" opacity="0.18"/>
+            <circle class="contact" cx="416" cy="384" r="7.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.4"/>
+            <circle cx="374.333" cy="316" r="13" fill="#A3242A" opacity="0.18"/>
+            <circle class="contact" cx="374.333" cy="316" r="7.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.4"/>
+
+            <!-- Panel summary -->
+            <text x="320" y="616" text-anchor="middle" font-size="26" font-weight="600" fill="#A3242A">3 contacts</text>
+            <text x="320" y="650" text-anchor="middle" font-size="20" font-weight="400" fill="#6B6B6B">Pads can slide separately</text>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <div class="sc-controls" aria-label="Interactive jaw closing schematic controls">
+      <button id="triPlay" class="sc-play" type="button">&#8635; Replay close</button>
+      <input id="triSweep" class="sc-range" type="range" min="0" max="1000" step="1" value="1000" aria-label="Jaw closing progress">
+      <output id="triInfo" class="sc-info" for="triSweep">Upper pad reaches slope — 3 contacts</output>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 14: Act 5 Clean Human Numbers & Honest Limits -->
 <section id="results">
   <h2 style="font-size:48px">Five generations cut failures in half — <span class="kw">without losing everyday grasps</span></h2>
   <div class="main">
@@ -2990,7 +3165,7 @@ document.querySelectorAll('#stage video').forEach(v => {
 });
 
 addEventListener('keydown', e => {
-  if (e.target && e.target.closest('.repr-controls, .repr-viz-bar, .mv-anim-bar')) {
+  if (e.target && e.target.closest('.repr-controls, .repr-viz-bar, .mv-anim-bar, .sc-controls')) {
     if (['ArrowRight', 'ArrowLeft', ' ', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) {
       return;
     }
@@ -3018,11 +3193,11 @@ document.getElementById('next').onclick = () => show(i + 1);
 
 let x0 = null;
 addEventListener('touchstart', e => {
-  if (e.target && e.target.closest('model-viewer, input, button, .repr-controls, .repr-viz-bar, .mv-anim-bar')) return;
+  if (e.target && e.target.closest('model-viewer, input, button, .repr-controls, .repr-viz-bar, .mv-anim-bar, .sc-controls')) return;
   x0 = e.touches[0].clientX;
 }, { passive: true });
 addEventListener('touchend', e => {
-  if (e.target && e.target.closest('model-viewer, input, button, .repr-controls, .repr-viz-bar, .mv-anim-bar')) { x0 = null; return; }
+  if (e.target && e.target.closest('model-viewer, input, button, .repr-controls, .repr-viz-bar, .mv-anim-bar, .sc-controls')) { x0 = null; return; }
   if (x0 === null) return;
   const d = e.changedTouches[0].clientX - x0;
   if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1));
@@ -3464,6 +3639,161 @@ addEventListener('hashchange', () => {
   const n = parseInt(location.hash.slice(1), 10);
   if (n >= 1 && n <= S.length && n - 1 !== i) show(n - 1);
 });
+
+/* ==================== Slide 13: Interactive 2-vs-3 Contact Schematic ==================== */
+(function initSpringConformance() {
+  const dyn = document.getElementById('triSlideDyn');
+  const sweep = document.getElementById('triSweep');
+  const playBtn = document.getElementById('triPlay');
+  const info = document.getElementById('triInfo');
+  if (!dyn || !sweep || !playBtn || !info) return;
+
+  const slope = 5 / 12;
+  const r = 26;
+  const top = 306;
+  const low = 462;
+  const R = 416;
+  const apex = 216;
+  const cx = y => R - (y - apex) * slope - r * Math.hypot(1, slope);
+  const a = cx(top);
+  const b = cx(low);
+  const gap = a - b;
+  const l0 = 122;
+  const metThreshold = gap / (gap + 8);
+
+  function spring(x0, x1, y) {
+    const len = x1 - x0;
+    const stub = Math.min(9, len * 0.14);
+    const s0 = x0 + stub;
+    const s1 = x1 - stub;
+    const span = s1 - s0;
+    const peaks = 7;
+    const amp = 10;
+    const pts = [`M${x0.toFixed(2)} ${y}`, `L${s0.toFixed(2)} ${y}`];
+    for (let k = 0; k < peaks; k++) {
+      const px = s0 + ((k + 0.5) / peaks) * span;
+      const py = y + (k % 2 === 0 ? -amp : amp);
+      pts.push(`L${px.toFixed(2)} ${py}`);
+    }
+    pts.push(`L${s1.toFixed(2)} ${y}`, `L${x1.toFixed(2)} ${y}`);
+    return pts.join(' ');
+  }
+
+  function padPath(x, y) {
+    const back = (x - 37).toFixed(3);
+    const xc = x.toFixed(3);
+    return `M${back} ${y - r} H${xc} A${r} ${r} 0 0 1 ${xc} ${y + r} H${back} Z`;
+  }
+
+  function render(f) {
+    const t = Math.max(0, Math.min(1, f));
+    const advance = (gap + 8) * t;
+    const l = l0 + advance;
+    const upper = Math.min(a, b + advance);
+    const met = upper >= a - 1e-5;
+    const compOp = t > 0.28 ? Math.min(1, (t - 0.28) / 0.18) : 0;
+    const xm = ((l + 11) + (b - 37)) / 2;
+    const compX = Math.min(xm - 14, 213);
+
+    const upperSpringStroke = t > metThreshold ? '#B46326' : '#8C7A6B';
+    const lowerSpringStroke = t > 0.02 ? '#B46326' : '#8C7A6B';
+    const lowerSpringW = (2.6 + 0.7 * t).toFixed(2);
+
+    const compMarkup = compOp > 0.01 ? `
+      <g opacity="${compOp.toFixed(3)}">
+        <path d="M${xm.toFixed(2)} 512 V481 M${(xm - 5).toFixed(2)} 487 L${xm.toFixed(2)} 480 L${(xm + 5).toFixed(2)} 487" fill="none" stroke="#B46326" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="${compX.toFixed(2)}" y="534" text-anchor="middle" font-size="18" font-weight="600" fill="#B46326">Compresses</text>
+      </g>` : '';
+
+    const upperContact = met ? `
+      <circle cx="374.333" cy="316" r="13" fill="#A3242A" opacity="0.18"/>
+      <circle class="contact" cx="374.333" cy="316" r="7.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.4"/>` : '';
+
+    dyn.innerHTML = `
+      <line x1="${(l + 11).toFixed(2)}" y1="${top}" x2="${(upper - 37).toFixed(3)}" y2="${top}" stroke="#E5E7EB" stroke-width="4" stroke-linecap="round"/>
+      <line x1="${(l + 11).toFixed(2)}" y1="${low}" x2="${(b - 37).toFixed(3)}" y2="${low}" stroke="#E5E7EB" stroke-width="4" stroke-linecap="round"/>
+      <rect x="${(l - 11).toFixed(2)}" y="274" width="22" height="220" rx="6" fill="#E5E7EB" stroke="#4B5563" stroke-width="2.2"/>
+      <path d="${spring(l + 11, upper - 37, top)}" fill="none" stroke="${upperSpringStroke}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${spring(l + 11, b - 37, low)}" fill="none" stroke="${lowerSpringStroke}" stroke-width="${lowerSpringW}" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${padPath(upper, top)}" fill="#F3F4F6" stroke="#374151" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="${padPath(b, low)}" fill="#F3F4F6" stroke="#374151" stroke-width="2.2" stroke-linejoin="round"/>
+      ${compMarkup}
+      <circle cx="309.333" cy="472" r="13" fill="#A3242A" opacity="0.18"/>
+      <circle class="contact" cx="309.333" cy="472" r="7.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.4"/>
+      <circle cx="416" cy="384" r="13" fill="#A3242A" opacity="0.18"/>
+      <circle class="contact" cx="416" cy="384" r="7.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.4"/>
+      ${upperContact}
+      <text x="320" y="616" text-anchor="middle" font-size="26" font-weight="600" fill="${met ? '#A3242A' : '#1A1A1A'}">${met ? '3 contacts' : '2 contacts'}</text>
+      <text x="320" y="650" text-anchor="middle" font-size="20" font-weight="400" fill="#6B6B6B">Pads can slide separately</text>
+    `;
+
+    if (t < 0.002) {
+      info.textContent = 'Lower pad touches slope';
+    } else if (t < metThreshold) {
+      info.textContent = 'Lower spring yields as jaw closes';
+    } else {
+      info.textContent = 'Upper pad reaches slope — 3 contacts';
+    }
+  }
+
+  let rafId = null;
+  function stopAnim() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function replay() {
+    stopAnim();
+    sweep.value = '0';
+    render(0);
+    const t0 = performance.now();
+    const holdMs = 850;
+    const sweepMs = 2900;
+    function step(now) {
+      const dt = now - t0;
+      if (dt < holdMs) {
+        render(0);
+        rafId = requestAnimationFrame(step);
+        return;
+      }
+      const u = Math.min(1, (dt - holdMs) / sweepMs);
+      const eased = 0.5 - 0.5 * Math.cos(Math.PI * u);
+      sweep.value = String(Math.round(eased * 1000));
+      render(eased);
+      if (u < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        rafId = null;
+      }
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  function guard(el) {
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => {
+      el.addEventListener(ev, e => e.stopPropagation());
+    });
+    el.addEventListener('keydown', e => {
+      if (['ArrowLeft', 'ArrowRight', ' ', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) {
+        e.stopPropagation();
+      }
+    });
+  }
+
+  guard(sweep);
+  guard(playBtn);
+
+  sweep.addEventListener('input', () => {
+    stopAnim();
+    render(Number(sweep.value) / 1000);
+  });
+
+  playBtn.addEventListener('click', replay);
+
+  render(Number(sweep.value) / 1000);
+})();
 
 addEventListener('resize', fit);
 fit();
