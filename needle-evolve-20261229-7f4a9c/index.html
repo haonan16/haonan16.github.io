@@ -1125,70 +1125,76 @@ model-viewer.viewer-3d {
   text-align: center;
 }
 
-/* Slide 12: 3-column versatility showcase */
-#stage > section#versatility {
-  padding: 58px 36px 50px;
-}
-
-#versatility h2 {
-  margin-left: 68px;
-}
-
-.trio-row {
-  display: flex;
-  gap: 18px;
-  justify-content: center;
+/* Slide 12: Airy 2x2 versatility showcase */
+.quad-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
   width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
 }
 
-.trio-col {
-  flex: 1;
+.quad-cell {
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.trio-head {
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--ink);
-  text-align: center;
-  margin-top: 18px;
+.quad-cell video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 356px;
+  object-fit: cover;
 }
 
-.trio-sub {
-  font-size: 19.5px;
-  line-height: 1.38;
-  color: var(--muted);
+.quad-head {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
   text-align: center;
-  margin-top: 6px;
+  margin-top: 10px;
+}
+
+.quad-head.kw {
+  color: var(--kw);
+}
+
+/* Slide 13: 2x2 GET vs. Gen 5 comparison */
+.cmp-grid {
+  max-width: 1180px;
+  gap: 16px 28px;
+}
+
+.cmp-grid .quad-cell video {
+  max-height: 324px;
+}
+
+.cmp-grid .quad-head {
+  font-size: 22.5px;
+  margin-top: 8px;
 }
 
 .res-takeaways {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 44px;
 }
 
 .res-h {
   font-size: 31px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.26;
   color: var(--ink);
 }
 
 .res-p {
-  font-size: 23px;
-  line-height: 1.45;
+  font-size: 24px;
+  line-height: 1.48;
   color: var(--muted);
-  margin-top: 8px;
-}
-
-.res-gap {
-  padding-left: 20px;
-  border-left: 4px solid #D4D4D4;
+  margin-top: 10px;
 }
 
 .summary-bar {
@@ -1246,10 +1252,10 @@ model-viewer.viewer-3d {
   gap: 36px;
 }
 
-/* Slide 13: Backup metrics tables */
+/* Slide 16: Backup metrics tables */
 table.res {
   border-collapse: collapse;
-  font-size: 18.5px;
+  font-size: 18px;
   color: var(--ink);
   width: 100%;
 }
@@ -1258,14 +1264,14 @@ table.res th {
   font-weight: 600;
   color: var(--muted);
   text-align: right;
-  padding: 9px 7px;
+  padding: 7px 7px;
   border-bottom: 2px solid var(--ink);
   white-space: nowrap;
 }
 
 table.res td {
   text-align: right;
-  padding: 10px 7px;
+  padding: 7.5px 7px;
   border-bottom: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1719,6 +1725,7 @@ table.res tr.ours td {
       <rect x="895" y="22" width="360" height="34" rx="17" fill="#FFFFFF" stroke="#E8C6C8" stroke-width="1.2"/>
       <text x="1075" y="45" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="18.5" font-weight="600" fill="#A3242A">Sim failures → next LLM edit</text>
     </svg>
+    <p class="cap" style="margin-top:22px; font-size:20px">Same asymmetric outer shell inherited from Gen 0 F6 — evolution upgraded the fingertip mechanism (38/86 → 67/86).</p>
   </div>
 </section>
 
@@ -2563,26 +2570,56 @@ table.res tr.ours td {
 
 <!-- Slide 12: Act 4C Versatility Showcase -->
 <section id="versatility">
-  <h2>Same Gen 5 fingers: <span class="kw">straight</span>, <span class="kw">everyday</span> &amp; <span class="kw">side</span> grasp</h2>
+  <h2>Same Gen 5 fingers: <span class="kw">straight, cup, side &amp; handle</span></h2>
   <div class="main">
-    <div class="trio-row">
-      <div class="trio-col">
-        <video class="media-vid" src="media/hero1_g00005_m002_straight_clean.mp4" aria-label="Gen 5 g00005-m002 picking up a straight surgical needle with 0.058 mm slip" style="width:100%; height:380px; object-fit:cover" muted loop playsinline preload="auto"></video>
-        <p class="trio-head kw">Straight · 12 / 12</p>
+    <div class="quad-grid">
+      <div class="quad-cell">
+        <video class="media-vid" src="media/hero1_g00005_m002_straight_clean.mp4" aria-label="Gen 5 g00005-m002 picking up a straight surgical needle with 0.058 mm slip" muted loop playsinline preload="auto"></video>
+        <p class="quad-head kw">Straight · 12 / 12</p>
       </div>
-      <div class="trio-col">
-        <video class="media-vid" src="media/hero1_g00005_m002_cup_clean.mp4" aria-label="Gen 5 g00005-m002 lifting the Slide-1 everyday cup with 0.013 mm slip" style="width:100%; height:380px; object-fit:cover" muted loop playsinline preload="auto"></video>
-        <p class="trio-head">Cup (YAM)</p>
+      <div class="quad-cell">
+        <video class="media-vid" src="media/hero1_g00005_m002_cup_clean.mp4" aria-label="Gen 5 g00005-m002 lifting the Slide-1 everyday cup with 0.013 mm slip" muted loop playsinline preload="auto"></video>
+        <p class="quad-head">Cup (YAM)</p>
       </div>
-      <div class="trio-col">
-        <video class="media-vid" src="media/hero1_g00005_m002_side_clean.mp4" aria-label="Gen 5 g00005-m002 performing a 0-degree horizontal side grasp on a wineglass with 0.007 mm slip" style="width:100%; height:380px; object-fit:cover" muted loop playsinline preload="auto"></video>
-        <p class="trio-head">Side 0°</p>
+      <div class="quad-cell">
+        <video class="media-vid" src="media/hero1_g00005_m002_side_clean.mp4" aria-label="Gen 5 g00005-m002 performing a 0-degree horizontal side grasp on a wineglass with 0.007 mm slip" muted loop playsinline preload="auto"></video>
+        <p class="quad-head">Side 0°</p>
+      </div>
+      <div class="quad-cell">
+        <video class="media-vid" src="media/hero1_g00005_m002_hammer_clean.mp4" aria-label="Gen 5 g00005-m002 grasping a hammer by the handle in simulation" muted loop playsinline preload="auto"></video>
+        <p class="quad-head">Hammer handle</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Slide 13: Act 5 Clean Human Numbers & Honest Limits -->
+<!-- Slide 13: Act 4D Direct Comparison — GET vs. Gen 5 -->
+<section id="compare-get">
+  <h2>Same object, same 5 N policy: <span class="kw">GET vs. Gen 5</span></h2>
+  <div class="main">
+    <div class="quad-grid cmp-grid">
+      <div class="quad-cell">
+        <video class="media-vid" src="media/get_needle_slip_clean.mp4" aria-label="GET D501 gripper on a curved surgical needle on ALOHA at 5 N spinning 108 degrees under push load" muted loop playsinline preload="auto"></video>
+        <p class="quad-head">GET D501 · spins 108°</p>
+      </div>
+      <div class="quad-cell">
+        <video class="media-vid" src="media/hero1_g00005_m002_grasp_clean.mp4" aria-label="Gen 5 g00005-m002 gripper holding the curved surgical needle steady on ALOHA under 5 N push load" muted loop playsinline preload="auto"></video>
+        <p class="quad-head"><span class="kw">Gen 5</span> · holds under 5 N push</p>
+      </div>
+      <div class="quad-cell">
+        <video class="media-vid" src="media/get_cup_clean.mp4" aria-label="GET D501 gripper lifting the YCB cup on YAM at 5 N with 30.2 mm lift and 0.15 mm slip" muted loop playsinline preload="auto"></video>
+        <p class="quad-head">GET D501 · 30.2 mm lift · 0.15 mm slip</p>
+      </div>
+      <div class="quad-cell">
+        <video class="media-vid" src="media/hero1_g00005_m002_cup_clean.mp4" aria-label="Gen 5 g00005-m002 gripper lifting the same YCB cup on YAM at 5 N with 30.0 mm lift and 0.013 mm slip" muted loop playsinline preload="auto"></video>
+        <p class="quad-head"><span class="kw">Gen 5</span> · 30.0 mm lift · 0.013 mm slip</p>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:20px; font-size:20px">Same object, same nominal 5 N robot policy · simulation</p>
+  </div>
+</section>
+
+<!-- Slide 14: Act 5 Clean Human Numbers & Honest Limits -->
 <section id="results">
   <h2 style="font-size:48px">Five generations cut failures in half — <span class="kw">without losing everyday grasps</span></h2>
   <div class="main">
@@ -2590,7 +2627,7 @@ table.res tr.ours td {
       <svg viewBox="0 0 1020 580" style="width:940px; height:535px; flex:none" role="img" aria-label="Evolution progress chart showing failed checks out of 86 dropping from 40 in Gen 0 to 32 in Gen 1, 31 in Gen 3, 26 in Gen 4, and 19 in Gen 5">
         <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
           <!-- Y-axis title -->
-          <text x="30" y="270" transform="rotate(-90 30 270)" text-anchor="middle" font-size="21" fill="#6B6B6B">Failed checks (out of 86) &#8595;</text>
+          <text x="30" y="270" transform="rotate(-90 30 270)" text-anchor="middle" font-size="21" fill="#6B6B6B">Failed needle tests (out of 86) &#8595;</text>
 
           <!-- Clean L-axes -->
           <line x1="112" y1="48" x2="112" y2="494" stroke="#1A1A1A" stroke-width="2"/>
@@ -2666,16 +2703,12 @@ table.res tr.ours td {
       </svg>
       <div class="tldr res-takeaways">
         <div class="res-item">
-          <p class="res-h">1. Suturing climbs <span class="kw">45 → 67 / 86</span></p>
-          <p class="res-p">Half the failures of our best starting design (100% straight pickups).</p>
+          <p class="res-h">1. Needle suite: <span class="kw">45 → 67 / 86</span> tests passed</p>
+          <p class="res-p">Pickup, twist hold, push &amp; two-hand handoff · 2 robots × 3 grip forces (sim; 0 full passes yet).</p>
         </div>
         <div class="res-item">
-          <p class="res-h">2. Everyday grasps match stock (<span class="kw">6 / 6</span>)</p>
-          <p class="res-p">Same fingers still lift cups, fragile items, and side grasps (provisional).</p>
-        </div>
-        <div class="res-item res-gap">
-          <p class="res-h">3. What’s left (honest gaps)</p>
-          <p class="res-p">Still simulation-only — no 86/86 elite yet; real Bambu print &amp; ablation next.</p>
+          <p class="res-h">2. Everyday grasp: matches stock on <span class="kw">98 objects</span></p>
+          <p class="res-p">6-DoF multi-angle grasps (top, side &amp; handle) — lift, functional &amp; fragile across ALOHA &amp; YAM (provisional sim).</p>
         </div>
       </div>
     </div>
@@ -2694,7 +2727,7 @@ table.res tr.ours td {
   </div>
 </section>
 
-<!-- Slide 15: Backup All Metrics -->
+<!-- Slide 16: Backup All Metrics -->
 <section id="backup-table">
   <h2>Backup: all metrics <span class="kw">side by side</span></h2>
   <div class="main">
@@ -2716,6 +2749,18 @@ table.res tr.ours td {
         </tr>
       </thead>
       <tbody>
+        <tr>
+          <td>GET D501 (stock / GET baseline)</td>
+          <td>20 / 86</td>
+          <td>66 / 86</td>
+          <td colspan="8" style="text-align:left; color:var(--muted); font-size:16px">B1 GET-based seed 20/86; orig. GET D501: 108° needle spin under 5 N push, 0.15 mm nominal YCB cup slip</td>
+        </tr>
+        <tr>
+          <td>Gen 0 · F6 (before evolution)</td>
+          <td>38 / 86</td>
+          <td>48 / 86</td>
+          <td colspan="8" style="text-align:left; color:var(--muted); font-size:16px">Rigid steel V-tip on PLA frame + TPU pad, zero moving joints</td>
+        </tr>
         <tr>
           <td>needle_v2 (manual V-groove baseline)</td>
           <td>—</td>
@@ -2784,7 +2829,7 @@ table.res tr.ours td {
       </tbody>
     </table>
 
-    <p class="tbl-label" style="margin-top:26px">Outside-the-loop V21 everyday grasp suite — Gen 5 g00005-m002 vs. stock (11,300 grasps · 6 / 6 gates passed)</p>
+    <p class="tbl-label" style="margin-top:20px">Outside-the-loop V21 everyday grasp suite — Gen 5 g00005-m002 vs. stock (11,300 grasps · 6 / 6 gates passed)</p>
     <table class="res">
       <thead>
         <tr>
@@ -2814,8 +2859,9 @@ table.res tr.ours td {
       </tbody>
     </table>
 
-    <p style="font-size:17.5px; color:var(--muted); margin-top:16px; line-height:1.42">Archive: 241 designs (205 ranked + 27 T0-failed + 9 sim-unreliable/unknown; 8 quarantined affected-cma-unknown + 2 display exclusions never promoted; 0 elites). V21 matches stock (ALOHA candidate gap: 5,596 vs 1,944; fresh-seed V21 pending). 60-trial audit refuted wedging (+0.06–0.08 N only; V-groove unused, center stop 0 N). Curved handoff / rec_hold non-inferiority: Gen 5 12/12 &amp; 12/12, Gen 4 12/12 &amp; 11/12, Gen 3 12/12 &amp; 12/12. *Gen 5 straight handoff hits hands_collide 36/72 (vs Gen 3 72/72). Formal E10 removal ablation &amp; X2 novelty checks pending.</p>
-    <p style="font-size:16.5px; color:var(--muted); margin-top:8px; line-height:1.38"><b>Latest live archive (21:07 snapshot):</b> 247 designs (211 ranked, 0 elites) — #1 unchanged at 67/86, followed by 4 Gen 5 CMA-ES children (66, 65, 64, 64/86).</p>
+    <p style="font-size:16.5px; color:var(--muted); margin-top:10px; line-height:1.38"><b>Hammer handle (ycb_048_hammer, affordance_supp):</b> 15/24 paired vs 14/24 stock (15/15 on-handle among passing grasps; ALOHA 8/12, YAM 7/12).</p>
+    <p style="font-size:17px; color:var(--muted); margin-top:10px; line-height:1.4">Archive: 241 designs (205 ranked + 27 T0-failed + 9 sim-unreliable/unknown; 8 quarantined affected-cma-unknown + 2 display exclusions never promoted; 0 elites). V21 matches stock (ALOHA candidate gap: 5,596 vs 1,944; fresh-seed V21 pending). 60-trial audit refuted wedging (+0.06–0.08 N only; V-groove unused, center stop 0 N). Curved handoff / rec_hold non-inferiority: Gen 5 12/12 &amp; 12/12, Gen 4 12/12 &amp; 11/12, Gen 3 12/12 &amp; 12/12. *Gen 5 straight handoff hits hands_collide 36/72 (vs Gen 3 72/72). Formal E10 removal ablation &amp; X2 novelty checks pending.</p>
+    <p style="font-size:16.5px; color:var(--muted); margin-top:7px; line-height:1.36"><b>Latest live archive (21:07 snapshot):</b> 247 designs (211 ranked, 0 elites) — #1 unchanged at 67/86, followed by 4 Gen 5 CMA-ES children (66, 65, 64, 64/86).</p>
   </div>
 </section>
 
