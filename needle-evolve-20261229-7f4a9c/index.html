@@ -384,36 +384,119 @@ table.res tr.ours td {
 <section id="method">
   <h2>How: <span class="kw">evolving</span> passive single-motor fingers</h2>
   <div class="main">
-    <p class="constraint-bar">One parallel motor · 3D-printable rigid + TPU + steel inserts · asymmetric fingers allowed</p>
-    <div class="loop-row">
-      <div class="loop-card">
-        <h3>1. Seed library</h3>
-        <p>17 diverse starting mechanisms (GET included)</p>
-      </div>
-      <span class="loop-arrow" aria-hidden="true">&#8594;</span>
-      <div class="loop-card accent">
-        <h3>2. LLM mutator</h3>
-        <p>LLM invents new finger shapes</p>
-      </div>
-      <span class="loop-arrow" aria-hidden="true">&#8594;</span>
-      <div class="loop-card accent">
-        <h3>3. CMA-ES tuner</h3>
-        <p>CMA-ES tunes dimensions &amp; clearances</p>
-      </div>
-      <span class="loop-arrow" aria-hidden="true">&#8594;</span>
-      <div class="loop-card">
-        <h3>4. 86-test physics gate</h3>
-        <p>Pickup, torque-push &amp; handoff across ALOHA &amp; YAM</p>
-      </div>
-    </div>
-    <div class="lineage-strip">
-      <span style="color:var(--muted)">Winning lineage:</span>
-      <span>F6 (raw spoon, fails)</span>
-      <span style="color:var(--muted)" aria-hidden="true">&#8594;</span>
-      <span>Gen 1</span>
-      <span style="color:var(--muted)" aria-hidden="true">&#8594;</span>
-      <span style="color:var(--kw); font-weight:600">Gen 5 leader (67 / 86 passed)</span>
-    </div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 736" style="width:1680px; max-width:100%; height:auto; margin:0 auto; display:block" role="img" aria-label="Nested two-level evolutionary loop: outer LLM mutates discrete mechanism code from simulation failure traces, inner CMA-ES optimizes continuous geometry parameters theta in MuJoCo 86-check physics gate, paired with a concrete Gen 0 spoon to Gen 5 wedge-shoe evolution path">
+  <defs>
+    <marker id="k-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1A1A1A"/>
+    </marker>
+    <marker id="k-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6B6B6B"/>
+    </marker>
+    <marker id="k-kw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A3242A"/>
+    </marker>
+  </defs>
+
+  <rect width="1680" height="736" fill="#FFFFFF"/>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+    <!-- Top Data-Structure & Constraint Strip -->
+    <rect x="0" y="6" width="1680" height="62" rx="14" fill="#F7F7F7" stroke="#E2E2E2" stroke-width="1.5"/>
+    <text x="840" y="45" text-anchor="middle" font-size="22" fill="#6B6B6B">
+      One finger design = <tspan font-weight="600" fill="#A3242A">discrete mechanism code</tspan> + <tspan font-weight="600" fill="#1A1A1A">continuous geometry θ</tspan>   ·   same 1-DOF motor, 3D-printable (rigid + TPU + steel)
+    </text>
+
+    <!-- ================= LEFT: NESTED OUTER / INNER LOOP ================= -->
+    <!-- Outer Loop Box (LLM) -->
+    <rect x="116" y="96" width="844" height="378" rx="18" fill="#FFFFFF" stroke="#A3242A" stroke-width="2.5"/>
+
+    <!-- Outer Loop Header -->
+    <rect x="144" y="120" width="128" height="32" rx="6" fill="#A3242A"/>
+    <text x="208" y="142" text-anchor="middle" font-size="15" font-weight="600" letter-spacing="0.8" fill="#FFFFFF">OUTER LOOP</text>
+    <text x="288" y="144" font-size="25" font-weight="600" fill="#1A1A1A">LLM edits mechanism code</text>
+    <text x="144" y="179" font-size="19.5" fill="#6B6B6B">Reads sim failure trace → proposes structural changes (ramps, slides, V-beds)</text>
+
+    <!-- Inner Loop Box nested inside Outer Loop (CMA-ES <-> MuJoCo) -->
+    <rect x="144" y="204" width="788" height="244" rx="14" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2"/>
+    <rect x="168" y="224" width="124" height="30" rx="6" fill="#1A1A1A"/>
+    <text x="230" y="245" text-anchor="middle" font-size="15" font-weight="600" letter-spacing="0.8" fill="#FFFFFF">INNER LOOP</text>
+    <text x="308" y="247" font-size="23" font-weight="600" fill="#1A1A1A">CMA-ES tunes geometry θ</text>
+    <text x="168" y="279" font-size="18.5" fill="#6B6B6B">Fixes mechanism code → searches exact angles, clearances &amp; stiffness</text>
+
+    <!-- Inner Left Sub-card: Candidate theta -->
+    <rect x="168" y="302" width="284" height="122" rx="12" fill="#FFFFFF" stroke="#D4D4D4" stroke-width="1.5"/>
+    <text x="190" y="340" font-size="20.5" font-weight="600" fill="#1A1A1A">Candidate params θ</text>
+    <text x="190" y="372" font-size="17.5" fill="#6B6B6B">Ramp angles, jaw gaps,</text>
+    <text x="190" y="398" font-size="17.5" fill="#6B6B6B">pad thickness &amp; stiffness</text>
+
+    <!-- Inner Round-trip Arrows between CMA-ES and MuJoCo -->
+    <line x1="464" y1="344" x2="534" y2="344" stroke="#1A1A1A" stroke-width="3" marker-end="url(#k-ink)"/>
+    <text x="499" y="332" text-anchor="middle" font-size="16.5" font-weight="600" fill="#1A1A1A">test θ</text>
+    <line x1="542" y1="384" x2="472" y2="384" stroke="#6B6B6B" stroke-width="2.5" marker-end="url(#k-muted)"/>
+    <text x="507" y="408" text-anchor="middle" font-size="16" fill="#6B6B6B">score</text>
+
+    <!-- Inner Right Sub-card: MuJoCo 86-Check Gate -->
+    <rect x="554" y="302" width="354" height="122" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.75"/>
+    <text x="578" y="338" font-size="20.5" font-weight="600" fill="#1A1A1A">MuJoCo 86-Check Gate</text>
+    <text x="578" y="368" font-size="17.5" fill="#6B6B6B">Pickup · Torque-push · Handoff</text>
+    <text x="578" y="396" font-size="16" font-weight="600" fill="#A3242A">ALOHA &amp; YAM · kills 0 N dead parts</text>
+
+    <!-- Down Arrow: Inner Loop -> Archive -->
+    <line x1="731" y1="474" x2="731" y2="530" stroke="#1A1A1A" stroke-width="3" marker-end="url(#k-ink)"/>
+    <text x="746" y="510" font-size="17.5" fill="#6B6B6B">best θ + failure log</text>
+
+    <!-- Archive Box -->
+    <rect x="272" y="538" width="688" height="74" rx="14" fill="#F7F7F7" stroke="#D4D4D4" stroke-width="2"/>
+    <text x="616" y="570" text-anchor="middle" font-size="20.5" font-weight="600" fill="#1A1A1A">
+      Design Archive · <tspan fill="#A3242A">17 seeds → 217 designs</tspan>
+    </text>
+    <text x="616" y="597" text-anchor="middle" font-size="16" fill="#6B6B6B">
+      Starts from GET + 16 diverse seeds · keeps top survivors each generation
+    </text>
+
+    <!-- Bold Crimson Outer Feedback Return Path: Archive -> Outer Loop LLM -->
+    <path d="M 272 575 L 70 575 Q 46 575 46 551 L 46 164 Q 46 140 70 140 L 106 140" fill="none" stroke="#A3242A" stroke-width="3.5" marker-end="url(#k-kw)"/>
+    <!-- Generous white cutout mask behind rotated label -->
+    <rect x="18" y="246" width="56" height="252" rx="8" fill="#FFFFFF"/>
+    <text x="46" y="372" transform="rotate(-90 46 372)" text-anchor="middle" font-size="18.5" font-weight="600" fill="#A3242A">Score + why it failed</text>
+
+    <!-- ================= RIGHT: ONE REAL EVOLUTION PATH ================= -->
+    <rect x="1004" y="96" width="676" height="516" rx="18" fill="#F7F7F7" stroke="#E2E2E2" stroke-width="2"/>
+    <text x="1036" y="138" font-size="17" font-weight="600" letter-spacing="1.3" fill="#A3242A">ONE REAL EVOLUTION PATH (GEN 0 → GEN 5)</text>
+
+    <!-- Trace Card 1: Start -->
+    <rect x="1036" y="158" width="612" height="82" rx="12" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1.5"/>
+    <text x="1060" y="191" font-size="20" font-weight="600" fill="#1A1A1A">Start · Gen 0 raw spoon seed</text>
+    <text x="1060" y="222" font-size="18.5" fill="#6B6B6B">✗ Spins under twist &amp; collides during handoff</text>
+
+    <line x1="1342" y1="240" x2="1342" y2="266" stroke="#6B6B6B" stroke-width="2.5" marker-end="url(#k-muted)"/>
+
+    <!-- Trace Card 2: Outer LLM -->
+    <rect x="1036" y="274" width="612" height="82" rx="12" fill="#FFFFFF" stroke="#A3242A" stroke-width="1.75"/>
+    <text x="1060" y="307" font-size="20" font-weight="600" fill="#A3242A">Outer (LLM) · Edits mechanism code</text>
+    <text x="1060" y="338" font-size="18.5" fill="#1A1A1A">+ Adds fixed central V-bed &amp; 4 opposed wedge shoes</text>
+
+    <line x1="1342" y1="356" x2="1342" y2="382" stroke="#6B6B6B" stroke-width="2.5" marker-end="url(#k-muted)"/>
+
+    <!-- Trace Card 3: Inner CMA-ES -->
+    <rect x="1036" y="390" width="612" height="82" rx="12" fill="#FFFFFF" stroke="#D4D4D4" stroke-width="1.5"/>
+    <text x="1060" y="423" font-size="20" font-weight="600" fill="#1A1A1A">Inner (CMA-ES) · Tunes continuous θ</text>
+    <text x="1060" y="454" font-size="18.5" fill="#6B6B6B">Optimizes continuous angles, clearances &amp; stiffness in sim</text>
+
+    <line x1="1342" y1="472" x2="1342" y2="498" stroke="#A3242A" stroke-width="2.5" marker-end="url(#k-kw)"/>
+
+    <!-- Trace Card 4: Result Gen 5 -->
+    <rect x="1036" y="506" width="612" height="84" rx="12" fill="#FFFFFF" stroke="#A3242A" stroke-width="2.5"/>
+    <text x="1060" y="540" font-size="20.5" font-weight="600" fill="#1A1A1A">Gen 5 leader <tspan font-weight="400" fill="#6B6B6B">(next slide)</tspan></text>
+    <text x="1060" y="572" font-size="19" font-weight="600" fill="#A3242A">✓ 67 / 86 passed  ·  all 4 / 4 shoes carry real load</text>
+
+    <!-- ================= BOTTOM ONE-LINER ================= -->
+    <line x1="0" y1="652" x2="1680" y2="652" stroke="#E2E2E2" stroke-width="1.5"/>
+    <text x="840" y="702" text-anchor="middle" font-size="26" fill="#6B6B6B">
+      <tspan font-weight="600" fill="#A3242A">LLM</tspan> invents the mechanism (code)   ·   <tspan font-weight="600" fill="#1A1A1A">CMA-ES</tspan> dials in the millimeters (θ)   ·   <tspan font-weight="600" fill="#1A1A1A">Physics sim</tspan> keeps both honest.
+    </text>
+  </g>
+</svg>
   </div>
 </section>
 
