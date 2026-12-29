@@ -152,127 +152,550 @@ model-viewer.viewer-3d {
   margin-bottom: 18px;
 }
 
-/* Slide 4: Code representation */
-.code-card {
-  width: 820px;
-  flex: none;
-  background: #F8F9FA;
-  border: 1px solid #E2E5EA;
-  border-radius: 14px;
-  padding: 24px 28px;
+/* Slide 4: Interactive Representation (Sliders + 2-Level Assembly Tree + Live 2D/3D) */
+.repr-grid {
+  display: grid;
+  grid-template-columns: 790px minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+  width: 100%;
+  height: 706px;
 }
 
-.code-head {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 16px;
-  color: var(--muted);
+.repr-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 20px 24px;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.repr-sec-head {
+  display: flex;
   align-items: center;
-  border-bottom: 1px solid #E5E7EB;
-  padding-bottom: 10px;
-  margin-bottom: 16px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
-.code-block {
-  border-left: 4px solid #C25934;
-  padding-left: 14px;
-  margin-bottom: 18px;
-}
-
-.code-block.struct {
-  border-left-color: #A3242A;
-  margin-bottom: 0;
-}
-
-.code-tag {
-  font-size: 15px;
+.repr-eyebrow {
+  font-size: 13.5px;
   font-weight: 700;
-  color: #C25934;
+  letter-spacing: 0.75px;
   text-transform: uppercase;
-  letter-spacing: 0.3px;
-}
-
-.code-block.struct .code-tag {
-  color: #A3242A;
-}
-
-.code-pre {
-  margin: 6px 0 0;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 17px;
-  line-height: 1.52;
-  color: var(--ink);
-  white-space: pre;
-  overflow: hidden;
-}
-
-.code-block.struct .code-pre {
-  font-size: 16.5px;
-  line-height: 1.50;
-}
-
-.code-pre .cm {
   color: var(--muted);
+}
+
+.repr-eyebrow.kw {
+  color: var(--kw);
+}
+
+.repr-pill-btn {
+  background: #FFFFFF;
+  border: 1px solid #D8DCE2;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.repr-pill-btn:hover {
+  border-color: var(--kw);
+  color: var(--kw);
+  background: #FDF7F7;
+}
+
+.repr-seg {
+  display: inline-flex;
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.repr-seg button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+
+.repr-seg button.active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.repr-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: opacity 0.2s;
+}
+
+.repr-sliders.dimmed {
+  opacity: 0.36;
+}
+
+.repr-slider-row {
+  display: grid;
+  grid-template-columns: 28px 236px minmax(0, 1fr) 98px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #FAFAFB;
+  border: 1px solid #ECEEF2;
+  border-radius: 10px;
+}
+
+.repr-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+  flex: none;
+}
+
+.repr-badge.b1 { background: #A3242A; }
+.repr-badge.b2 { background: #C25934; }
+.repr-badge.b3 { background: #525252; }
+.repr-badge.b4 { background: #737373; }
+
+.repr-sname {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.repr-ssub {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.repr-range {
+  width: 100%;
+  accent-color: #A3242A;
+  cursor: pointer;
+  height: 6px;
+  margin: 0;
+}
+
+.repr-val {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.repr-divider {
+  height: 1px;
+  background: #E5E7EB;
+  margin: 15px 0 14px;
+  flex: none;
+}
+
+/* 2-Level Assembly Tree */
+.repr-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+}
+
+.repr-tree-root {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.repr-tree-root span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.repr-tree-branch {
+  margin-left: 10px;
+  padding-left: 16px;
+  border-left: 1.5px solid #D8DCE2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.repr-branch-label {
+  position: relative;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #374151;
+  padding: 2px 0;
+}
+
+.repr-branch-label::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  width: 11px;
+  height: 1.5px;
+  background: #D8DCE2;
+}
+
+.repr-branch-label span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.repr-tree-leaves {
+  margin-left: 10px;
+  padding-left: 16px;
+  border-left: 1.5px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.repr-leaf {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid #ECEEF2;
+  background: #FFFFFF;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  width: 100%;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.repr-leaf::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  width: 15px;
+  height: 1.5px;
+  background: #E5E7EB;
+}
+
+.repr-leaf:hover,
+.repr-leaf.active {
+  border-color: var(--kw);
+  background: #FDF7F7;
+}
+
+.repr-leaf[hidden] {
+  display: none !important;
+}
+
+.repr-leaf-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.repr-leaf-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.repr-leaf-tag.added {
+  background: #FDECEC;
+  color: #A3242A;
+  border: 1px solid #F3C6C8;
+}
+
+.repr-leaf-tag.edited {
+  background: #FFF3EE;
+  color: #C25934;
+  border: 1px solid #F1CFC0;
+}
+
+.repr-leaf-meta {
+  margin-left: auto;
+  font-size: 13.5px;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+}
+
+/* Right visual panel */
+.repr-viz-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.repr-viz-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.repr-2d-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.repr-2d-pane[hidden],
+.repr-3d-pane[hidden] {
+  display: none !important;
+}
+
+#r-svg {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: block;
+}
+
+.repr-explain {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #F8F9FA;
+  border: 1px solid #ECEEF2;
+  border-radius: 10px;
+  font-size: 14.5px;
+  line-height: 1.38;
+  color: var(--ink);
+  min-height: 48px;
+}
+
+.repr-3d-pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.repr-3d-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #F4F4F5;
+  border: 1px solid #E5E7EB;
 }
 
 .pipe-bar {
-  margin-top: 28px;
-  padding: 14px 24px;
+  margin-top: 20px;
+  padding: 12px 22px;
   background: #F7F7F7;
   border-radius: 12px;
   text-align: center;
-  font-size: 21px;
+  font-size: 20px;
   color: #1A1A1A;
 }
 
-/* Slide 6: 4-gate scoring cards */
-.gate-grid {
+/* Slide 6: Ultra-clean plain-English 2x2 scoring cards */
+.score-grid-2x2 {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
   width: 100%;
+  max-width: 1580px;
+  margin: 0 auto;
 }
 
-.gate-card {
-  background: #F8F9FA;
+.score-card {
+  background: #FFFFFF;
   border: 1px solid #E5E7EB;
-  border-top: 6px solid #3A404A;
-  border-radius: 14px;
-  padding: 36px 28px;
+  border-radius: 18px;
+  padding: 46px 52px;
+  min-height: 296px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
 }
 
-.gate-eyebrow {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.gate-anchor {
-  font-size: 40px;
+.score-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.5px;
-  color: #1A1A1A;
+  letter-spacing: 0.9px;
+  color: #9CA3AF;
   margin-bottom: 16px;
 }
 
-.gate-body {
-  font-size: 22px;
-  line-height: 1.42;
-  color: #1A1A1A;
+.score-title {
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  margin-bottom: 16px;
 }
 
-.gate-stat {
-  font-size: 20px;
-  font-weight: 600;
-  margin-top: 28px;
+.score-body {
+  font-size: 26px;
+  line-height: 1.45;
+  color: #4B5563;
 }
+
+/* Slides 8 & 10: Progressive 3D animation controls overlay */
+.mv-wrap {
+  position: relative;
+  width: 830px;
+}
+
+.mv-anim-bar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.mv-anim-bar[hidden] {
+  display: none !important;
+}
+
+.mv-play-btn {
+  background: #1A1A1A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mv-play-btn:hover {
+  background: var(--kw);
+}
+
+.mv-scrub {
+  flex: 1;
+  accent-color: #A3242A;
+  cursor: pointer;
+  margin: 0;
+}
+
+.mv-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: #F3F4F6;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Slide 11: Pure-CSS 60fps kinematic loop panel */
+.kin-panel {
+  width: 680px;
+  flex: none;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kin-static-head {
+  height: 32px;
+  line-height: 32px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 17.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.kin-subcap {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Slide 11 Design 2 keyframes (5.6s linear infinite) */
+@keyframes d2-pusher {
+  0%, 14% { transform: translate(0px, 0px); }
+  54%, 82% { transform: translate(60px, 0px); }
+  92%, 100% { transform: translate(0px, 0px); }
+}
+@keyframes d2-slide {
+  0%, 14% { transform: translate(0px, 0px); }
+  54%, 82% { transform: translate(60px, 50.7px); }
+  92%, 100% { transform: translate(0px, 0px); }
+}
+@keyframes d2-needle {
+  0%, 34% { transform: translate(0px, 0px); }
+  54%, 82% { transform: translate(30px, 25.35px); }
+  92%, 100% { transform: translate(0px, 0px); }
+}
+@keyframes d2-lock {
+  0%, 52% { opacity: 0; }
+  56%, 80% { opacity: 1; }
+  86%, 100% { opacity: 0; }
+}
+
+.d2-pusher { animation: d2-pusher 5.6s linear infinite; }
+.d2-slide { animation: d2-slide 5.6s linear infinite; }
+.d2-needle { animation: d2-needle 5.6s linear infinite; }
+.d2-lock { animation: d2-lock 5.6s linear infinite; }
 
 /* Slide 5: 3-stage evolution flow */
 .evo-grid {
@@ -315,13 +738,71 @@ model-viewer.viewer-3d {
   text-align: center;
 }
 
-/* Slide 6: 241-node lineage tree right-side hero cards */
+/* Slide 7: 241-node lineage tree 3-column layout (Gen 0 prototype -> tree -> winners) */
+.lin-grid {
+  display: grid;
+  grid-template-columns: 236px 28px minmax(0, 1fr) 256px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.lin-proto-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lin-proto-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.lin-proto-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border-radius: 6px;
+}
+
+.lin-proto-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 10px;
+  line-height: 1.25;
+}
+
+.lin-proto-sub {
+  font-size: 13.5px;
+  line-height: 1.32;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.lin-arrow-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .lin-stack {
-  width: 320px;
+  width: 100%;
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .lin-card {
@@ -329,7 +810,7 @@ model-viewer.viewer-3d {
   border: 1px solid #E6E6E6;
   border-left: 5px solid var(--muted);
   border-radius: 10px;
-  padding: 8px 14px 10px;
+  padding: 8px 12px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -346,15 +827,15 @@ model-viewer.viewer-3d {
 
 .lin-card img {
   display: block;
-  width: 280px;
-  height: 146px;
+  width: 100%;
+  height: 126px;
   object-fit: contain;
   background: #FFFFFF;
   border-radius: 4px;
 }
 
 .lin-title {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink);
@@ -367,7 +848,7 @@ model-viewer.viewer-3d {
 }
 
 .lin-sub {
-  font-size: 14.5px;
+  font-size: 13.5px;
   line-height: 1.25;
   color: var(--muted);
   margin-top: 2px;
@@ -613,211 +1094,174 @@ table.res tr.ours td {
 
 <!-- Slide 4: Act 3A Representation -->
 <section id="repr">
-  <h2>Representation: <span class="kw">parametric DSL</span> compiles to MuJoCo + STL</h2>
+  <h2>Representation: <span class="kw">sliders</span> for geometry, <span class="kw">tree</span> for parts</h2>
   <div class="main">
-    <div class="split" style="gap:44px; align-items:center; justify-content:center">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" style="width:820px; height:560px; flex:none; display:block" role="img" aria-label="Visual breakdown of the 72-line parametric hardware DSL g00005-m002/genome/design.py: top section shows 4 key continuous CMA-ES knobs with mini physical icons and range sliders (shoe angle 52 deg, shoe projection 0.90 mm, shoe spring 780 N/m, groove depth 0.34 mm); bottom section shows LLM-edited discrete parts and joints color-coded with matching badges 1, 2, 3 to the 3D cutaway render">
-        <defs>
-          <marker id="v-kw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A3242A"/>
-          </marker>
-          <marker id="v-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C25934"/>
-          </marker>
-        </defs>
+    <div class="repr-grid">
+      <!-- LEFT COLUMN: Controls Card -->
+      <div class="repr-card repr-controls">
+        <div class="repr-sec-head">
+          <span class="repr-eyebrow">1. CONTINUOUS PARAMETERS · CMA-ES TUNES</span>
+          <button id="r-reset" type="button" class="repr-pill-btn">Reset Gen 5</button>
+        </div>
 
-        <!-- Card frame -->
-        <rect x="2" y="2" width="816" height="556" rx="16" fill="#F7F7F7" stroke="#E2E2E2" stroke-width="2"/>
+        <div id="r-sliders" class="repr-sliders">
+          <div class="repr-slider-row">
+            <span class="repr-badge b1">1</span>
+            <div>
+              <div class="repr-sname">Ramp angle</div>
+              <div id="r-sub-angle" class="repr-ssub">52° sliding rail</div>
+            </div>
+            <input id="r-angle" class="repr-range" type="range" min="30" max="65" step="1" value="52" aria-label="Ramp angle in degrees">
+            <span id="r-val-angle" class="repr-val">52°</span>
+          </div>
 
-        <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
-          <!-- Top File Header -->
-          <text x="26" y="34" font-size="16" font-weight="600" fill="#1A1A1A" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">g00005-m002 / genome/design.py</text>
-          <text x="794" y="34" text-anchor="end" font-size="15" font-weight="600" fill="#6B6B6B">72 lines → MJCF + STL</text>
-          <line x1="22" y1="48" x2="798" y2="48" stroke="#E2E2E2" stroke-width="1.5"/>
+          <div class="repr-slider-row">
+            <span class="repr-badge b1">1</span>
+            <div>
+              <div class="repr-sname">Shoe protrude</div>
+              <div class="repr-ssub">proud of land</div>
+            </div>
+            <input id="r-protrude" class="repr-range" type="range" min="0.20" max="1.50" step="0.05" value="0.90" aria-label="Shoe protrusion in millimeters">
+            <span id="r-val-protrude" class="repr-val">0.90 mm</span>
+          </div>
 
-          <!-- ==================== BLOCK 1: VISUAL KNOBS (CMA-ES) ==================== -->
-          <text x="26" y="76" font-size="14.5" font-weight="700" letter-spacing="0.9" fill="#6B6B6B">CONTINUOUS KNOBS θ ∈ [0,1]⁹ · TUNED BY CMA-ES</text>
+          <div class="repr-slider-row">
+            <span class="repr-badge b1">1</span>
+            <div>
+              <div class="repr-sname">Spring k</div>
+              <div class="repr-ssub">return stiffness</div>
+            </div>
+            <input id="r-spring" class="repr-range" type="range" min="200" max="1400" step="20" value="780" aria-label="Return spring stiffness in N/m">
+            <span id="r-val-spring" class="repr-val">780 N/m</span>
+          </div>
 
-          <!-- ROW 1: (1) shoe_angle = 52 deg -->
-          <rect x="22" y="90" width="776" height="54" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
-          <!-- Badge 1 -->
-          <circle cx="48" cy="117" r="13" fill="#A3242A"/>
-          <text x="48" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">1</text>
-          <!-- Mini icon: 52° angled slide rail + wedge block -->
-          <g transform="translate(74, 97)">
-            <line x1="4" y1="36" x2="40" y2="36" stroke="#D4D4D4" stroke-width="1.5" stroke-dasharray="3 2"/>
-            <line x1="6" y1="36" x2="34" y2="10" stroke="#A3242A" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="14,22 30,8 36,14 20,28" fill="#FDECEC" stroke="#A3242A" stroke-width="1.6"/>
-            <path d="M 22 36 A 16 16 0 0 0 18 25" fill="none" stroke="#A3242A" stroke-width="1.5"/>
-          </g>
-          <text x="128" y="114" font-size="16" font-weight="700" fill="#A3242A" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">shoe_angle</text>
-          <text x="128" y="134" font-size="13.5" fill="#6B6B6B">Tilt of sliding steel wedge</text>
-          <!-- Range Slider: 46 .. 52 .. 54 (pos = 75%) -->
-          <text x="424" y="122" text-anchor="end" font-size="13" fill="#6B6B6B">46°</text>
-          <line x1="436" y1="117" x2="620" y2="117" stroke="#E2E2E2" stroke-width="5" stroke-linecap="round"/>
-          <line x1="436" y1="117" x2="574" y2="117" stroke="#A3242A" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="574" cy="117" r="7.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.2"/>
-          <text x="632" y="122" font-size="13" fill="#6B6B6B">54°</text>
-          <text x="782" y="123" text-anchor="end" font-size="17" font-weight="700" fill="#1A1A1A">52°</text>
+          <div class="repr-slider-row">
+            <span class="repr-badge b2">2</span>
+            <div>
+              <div class="repr-sname">V-groove depth</div>
+              <div class="repr-ssub">opposing notch (contact on lip)</div>
+            </div>
+            <input id="r-groove" class="repr-range" type="range" min="0.10" max="0.60" step="0.02" value="0.34" aria-label="V-groove depth in millimeters">
+            <span id="r-val-groove" class="repr-val">0.34 mm</span>
+          </div>
+        </div>
 
-          <!-- ROW 2: (1) shoe_projection = 0.90 mm -->
-          <rect x="22" y="152" width="776" height="54" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
-          <circle cx="48" cy="179" r="13" fill="#A3242A"/>
-          <text x="48" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">1</text>
-          <!-- Mini icon: shoe sticking out past flat land -->
-          <g transform="translate(74, 159)">
-            <rect x="4" y="20" width="34" height="16" rx="2" fill="#E5E7EB" stroke="#6B6B6B" stroke-width="1.5"/>
-            <rect x="13" y="8" width="16" height="16" rx="2" fill="#FDECEC" stroke="#A3242A" stroke-width="1.8"/>
-            <line x1="36" y1="8" x2="36" y2="20" stroke="#A3242A" stroke-width="2"/>
-          </g>
-          <text x="128" y="176" font-size="16" font-weight="700" fill="#A3242A" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">shoe_projection</text>
-          <text x="128" y="196" font-size="13.5" fill="#6B6B6B">How far wedge sticks out</text>
-          <!-- Range Slider: 0.82 .. 0.90 .. 1.02 (pos = 40%) -->
-          <text x="424" y="184" text-anchor="end" font-size="13" fill="#6B6B6B">0.82</text>
-          <line x1="436" y1="179" x2="620" y2="179" stroke="#E2E2E2" stroke-width="5" stroke-linecap="round"/>
-          <line x1="436" y1="179" x2="510" y2="179" stroke="#A3242A" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="510" cy="179" r="7.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.2"/>
-          <text x="632" y="184" font-size="13" fill="#6B6B6B">1.02</text>
-          <text x="782" y="185" text-anchor="end" font-size="17" font-weight="700" fill="#1A1A1A">0.90 mm</text>
+        <div class="repr-divider"></div>
 
-          <!-- ROW 3: (1) shoe_spring = 780 N/m -->
-          <rect x="22" y="214" width="776" height="54" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
-          <circle cx="48" cy="241" r="13" fill="#A3242A"/>
-          <text x="48" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">1</text>
-          <!-- Mini icon: zigzag coil spring -->
-          <g transform="translate(74, 221)">
-            <line x1="4" y1="8" x2="4" y2="32" stroke="#6B6B6B" stroke-width="2"/>
-            <polyline points="4,20 10,20 13,12 18,28 23,12 28,28 32,20 38,20" fill="none" stroke="#A3242A" stroke-width="2.2" stroke-linejoin="round"/>
-            <rect x="36" y="10" width="6" height="20" fill="#A3242A" rx="1"/>
-          </g>
-          <text x="128" y="238" font-size="16" font-weight="700" fill="#A3242A" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">shoe_spring</text>
-          <text x="128" y="258" font-size="13.5" fill="#6B6B6B">Return spring behind wedge</text>
-          <!-- Range Slider: 550 .. 780 .. 800 (pos = 92%) -->
-          <text x="424" y="246" text-anchor="end" font-size="13" fill="#6B6B6B">550</text>
-          <line x1="436" y1="241" x2="620" y2="241" stroke="#E2E2E2" stroke-width="5" stroke-linecap="round"/>
-          <line x1="436" y1="241" x2="605" y2="241" stroke="#A3242A" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="605" cy="241" r="7.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="2.2"/>
-          <text x="632" y="246" font-size="13" fill="#6B6B6B">800</text>
-          <text x="782" y="247" text-anchor="end" font-size="17" font-weight="700" fill="#1A1A1A">780 N/m</text>
+        <div class="repr-sec-head" style="margin-bottom:10px">
+          <span class="repr-eyebrow kw">2. DISCRETE PARTS TREE · LLM EDITS</span>
+          <div class="repr-seg" role="group" aria-label="Generation mode">
+            <button id="r-gen0" type="button">Gen 0 seed</button>
+            <button id="r-gen5" type="button" class="active">Gen 5 evolved</button>
+          </div>
+        </div>
 
-          <!-- ROW 4: (2) groove_depth = 0.34 mm -->
-          <rect x="22" y="276" width="776" height="54" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
-          <circle cx="48" cy="303" r="13" fill="#C25934"/>
-          <text x="48" y="308" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">2</text>
-          <!-- Mini icon: V-notch groove in steel anvil -->
-          <g transform="translate(74, 283)">
-            <path d="M 4 12 L 15 12 L 22 26 L 29 12 L 40 12 L 40 34 L 4 34 Z" fill="#FFF3EE" stroke="#C25934" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="22" cy="14" r="4.5" fill="#A3242A"/>
-          </g>
-          <text x="128" y="300" font-size="16" font-weight="700" fill="#C25934" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">groove_depth</text>
-          <text x="128" y="320" font-size="13.5" fill="#6B6B6B">Depth of V-notch in steel anvil</text>
-          <!-- Range Slider: 0.24 .. 0.34 .. 0.43 (pos = 53%) -->
-          <text x="424" y="308" text-anchor="end" font-size="13" fill="#6B6B6B">0.24</text>
-          <line x1="436" y1="303" x2="620" y2="303" stroke="#E2E2E2" stroke-width="5" stroke-linecap="round"/>
-          <line x1="436" y1="303" x2="533" y2="303" stroke="#C25934" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="533" cy="303" r="7.5" fill="#C25934" stroke="#FFFFFF" stroke-width="2.2"/>
-          <text x="632" y="308" font-size="13" fill="#6B6B6B">0.43</text>
-          <text x="782" y="309" text-anchor="end" font-size="17" font-weight="700" fill="#1A1A1A">0.34 mm</text>
+        <div class="repr-tree" aria-label="2-level discrete parts assembly tree">
+          <div class="repr-tree-root">Gripper Pair <span>(kinematic tree)</span></div>
+          <div class="repr-tree-branch">
+            <div class="repr-branch-label">Jaw A <span>(left finger)</span></div>
+            <div class="repr-tree-leaves">
+              <button type="button" class="repr-leaf" data-part="frame">
+                <span class="repr-badge b4">4</span>
+                <span class="repr-leaf-title">Frame + TPU pad</span>
+                <span class="repr-leaf-meta">fixed base</span>
+              </button>
+              <button type="button" class="repr-leaf" data-part="land">
+                <span class="repr-badge b3">3</span>
+                <span class="repr-leaf-title">Steel land</span>
+                <span class="repr-leaf-meta">fixed center</span>
+              </button>
+              <button type="button" class="repr-leaf" id="r-leaf-shoes" data-part="shoes">
+                <span class="repr-badge b1">1</span>
+                <span class="repr-leaf-title">Shoe L &amp; Shoe R</span>
+                <span class="repr-leaf-tag added">LLM added</span>
+                <span class="repr-leaf-meta">slide + spring</span>
+              </button>
+            </div>
 
-          <!-- ==================== BLOCK 2: DISCRETE PARTS & JOINTS (LLM) ==================== -->
-          <text x="26" y="362" font-size="14.5" font-weight="700" letter-spacing="0.9" fill="#A3242A">DISCRETE PARTS, JOINTS &amp; CONTACTS · EDITED BY LLM</text>
+            <div class="repr-branch-label" style="margin-top:4px">Jaw B <span>(opposing finger)</span></div>
+            <div class="repr-tree-leaves">
+              <button type="button" class="repr-leaf" id="r-leaf-anvil" data-part="anvil">
+                <span class="repr-badge b2">2</span>
+                <span id="r-anvil-title" class="repr-leaf-title">Grooved steel anvil</span>
+                <span id="r-anvil-tag" class="repr-leaf-tag edited">LLM edited</span>
+                <span id="r-anvil-meta" class="repr-leaf-meta">V-notch</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
 
-          <rect x="22" y="374" width="776" height="166" rx="12" fill="#FFFFFF" stroke="#A3242A" stroke-width="2"/>
+      <!-- RIGHT COLUMN: Visual Panel with 2-Mode Switcher -->
+      <div class="repr-card">
+        <div class="repr-sec-head repr-viz-bar" style="margin-bottom:10px">
+          <span id="r-viz-title" class="repr-viz-title">Live parametric cross-section (Gen 5 · 67/86)</span>
+          <div class="repr-seg" role="group" aria-label="Visual mode">
+            <button id="r-view-2d" type="button" class="active">Live 2D blueprint</button>
+            <button id="r-view-3d" type="button">3D cutaway photo</button>
+          </div>
+        </div>
 
-          <!-- Line 1: (1) shoe_left / shoe_right -->
-          <circle cx="48" cy="404" r="12" fill="#A3242A"/>
-          <text x="48" y="409" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
-          <text x="72" y="409" font-size="15.5" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" fill="#1A1A1A">
-            d.part(<tspan fill="#6B6B6B">"a"</tspan>, <tspan font-weight="700" fill="#A3242A">"shoe_left/right"</tspan>, <tspan fill="#6B6B6B">"steel"</tspan>, <tspan font-weight="700" fill="#A3242A">joint="slide"</tspan>, axis=52°)
-          </text>
+        <div class="repr-viz-body">
+          <div id="r-pane-2d" class="repr-2d-pane">
+            <svg id="r-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 355" role="img" aria-label="Live interactive 2D cross-section of the parametric finger geometry coupled to sliders and discrete assembly tree"></svg>
+            <div id="r-explain" class="repr-explain">Drag any slider to reshape the geometry, or hover/click a part in the tree to inspect it.</div>
+          </div>
 
-          <!-- Line 2: (2) anvil -->
-          <circle cx="48" cy="444" r="12" fill="#C25934"/>
-          <text x="48" y="449" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
-          <text x="72" y="449" font-size="15.5" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" fill="#1A1A1A">
-            d.part(<tspan fill="#6B6B6B">"b"</tspan>, <tspan font-weight="700" fill="#C25934">"anvil"</tspan>, <tspan fill="#6B6B6B">"steel"</tspan>, V_groove(depth=<tspan font-weight="700" fill="#C25934">groove_depth</tspan>))
-          </text>
+          <div id="r-pane-3d" class="repr-3d-pane" hidden>
+            <div class="repr-3d-frame">
+              <img src="media/hero1_g00005_m002_cutaway_red.png" alt="Annotated Gen 5 cutaway render" style="width:100%; height:100%; object-fit:cover; display:block">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" style="position:absolute; inset:0; width:100%; height:100%; display:block" role="img" aria-label="Annotated callout overlay for g00005-m002 cutaway: (1) twin 52-degree steel shoes shoe_left and shoe_right with 0.90 mm projection and 780 N/m springs, (2) 0.34 mm V-groove in steel b.anvil, (3) fixed central steel land, and (4) 3D-printable PLA frame plus TPU95A pad">
+                <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+                  <polyline points="564,340 856,340 1018,430" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+                  <polyline points="564,340 856,340 1018,430" fill="none" stroke="#A3242A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="1018" cy="430" r="11" fill="#A3242A" stroke="#FFFFFF" stroke-width="4"/>
+                  <circle cx="862" cy="646" r="24" fill="#A3242A" stroke="#FFFFFF" stroke-width="4"/>
+                  <text x="862" y="656" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF">1</text>
+                  <rect x="28" y="280" width="536" height="122" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#A3242A" stroke-width="3.5"/>
+                  <circle cx="72" cy="322" r="22" fill="#A3242A"/>
+                  <text x="72" y="332" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">1</text>
+                  <text x="108" y="332" font-size="31" font-weight="700" fill="#A3242A">shoe_left / shoe_right</text>
+                  <text x="52" y="378" font-size="25" fill="#1A1A1A">52° slide · 0.90 mm tip · 780 N/m</text>
 
-          <!-- Line 3: (3) land -->
-          <circle cx="48" cy="484" r="12" fill="#525252"/>
-          <text x="48" y="489" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
-          <text x="72" y="489" font-size="15.5" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" fill="#1A1A1A">
-            d.part(<tspan fill="#6B6B6B">"a"</tspan>, <tspan font-weight="700" fill="#1A1A1A">"land"</tspan>, <tspan fill="#6B6B6B">"steel"</tspan>, fixed_center_stop)
-          </text>
+                  <polyline points="436,558 842,558" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+                  <polyline points="436,558 842,558" fill="none" stroke="#525252" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="842" cy="558" r="10" fill="#525252" stroke="#FFFFFF" stroke-width="3.5"/>
+                  <rect x="28" y="504" width="408" height="106" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#D4D4D4" stroke-width="2.5"/>
+                  <circle cx="70" cy="542" r="20" fill="#525252"/>
+                  <text x="70" y="551" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">3</text>
+                  <text x="104" y="552" font-size="30" font-weight="700" fill="#1A1A1A">a.land</text>
+                  <text x="52" y="591" font-size="24" fill="#6B6B6B">Fixed center steel stop</text>
 
-          <!-- Line 4: contact pair -->
-          <line x1="40" y1="504" x2="780" y2="504" stroke="#EFEFEF" stroke-width="1.2"/>
-          <text x="72" y="527" font-size="15" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" fill="#6B6B6B">
-            d.contact(<tspan font-weight="600" fill="#A3242A">"a.shoe_left"</tspan>, <tspan font-weight="600" fill="#C25934">"b.anvil"</tspan>)  <tspan font-family="Inter, sans-serif" font-size="13.5" fill="#6B6B6B">← active MuJoCo contact pairs</tspan>
-          </text>
-        </g>
-      </svg>
-      <div style="position:relative; width:832px; height:468px; flex:none; border-radius:12px; overflow:hidden; background:#F4F4F5; border:1px solid #E5E7EB">
-        <img src="media/hero1_g00005_m002_cutaway_red.png" alt="Annotated Gen 5 cutaway render" style="width:100%; height:100%; object-fit:cover; display:block">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" style="position:absolute; inset:0; width:100%; height:100%; display:block" role="img" aria-label="Annotated callout overlay for g00005-m002 cutaway: (1) twin 52-degree steel shoes shoe_left and shoe_right with 0.90 mm projection and 780 N/m springs, (2) 0.34 mm V-groove in steel b.anvil, (3) fixed central steel land, and (4) 3D-printable PLA frame plus TPU95A pad">
-          <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
-            <!-- ==================== (1) shoe_left / shoe_right (CRIMSON) ==================== -->
-            <!-- Clean horizontal-to-angled leader line to upper steel shoe at (1018, 430) -->
-            <polyline points="564,340 856,340 1018,430" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-            <polyline points="564,340 856,340 1018,430" fill="none" stroke="#A3242A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="1018" cy="430" r="11" fill="#A3242A" stroke="#FFFFFF" stroke-width="4"/>
+                  <polyline points="1420,446 1262,446" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+                  <polyline points="1420,446 1262,446" fill="none" stroke="#C25934" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="1262" cy="446" r="11" fill="#C25934" stroke="#FFFFFF" stroke-width="4"/>
+                  <rect x="1420" y="384" width="472" height="124" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#C25934" stroke-width="3.5"/>
+                  <circle cx="1464" cy="428" r="22" fill="#C25934"/>
+                  <text x="1464" y="438" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">2</text>
+                  <text x="1500" y="438" font-size="31" font-weight="700" fill="#C25934">groove (b.anvil)</text>
+                  <text x="1444" y="484" font-size="25" fill="#4A4A4A">0.34 mm V-notch in steel anvil</text>
 
-            <!-- Direct matching crimson (1) badge pinned cleanly onto lower steel shoe at (862, 646) — zero line crossings! -->
-            <circle cx="862" cy="646" r="24" fill="#A3242A" stroke="#FFFFFF" stroke-width="4"/>
-            <text x="862" y="656" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF">1</text>
-
-            <!-- Label Card (1) on upper-left -->
-            <rect x="28" y="280" width="536" height="122" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#A3242A" stroke-width="3.5"/>
-            <circle cx="72" cy="322" r="22" fill="#A3242A"/>
-            <text x="72" y="332" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">1</text>
-            <text x="108" y="332" font-size="31" font-weight="700" fill="#A3242A">shoe_left / shoe_right</text>
-            <text x="52" y="378" font-size="25" fill="#1A1A1A">52° slide · 0.90 mm tip · 780 N/m</text>
-
-            <!-- ==================== (3) land (FIXED CENTER STOP) ==================== -->
-            <polyline points="436,558 842,558" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
-            <polyline points="436,558 842,558" fill="none" stroke="#525252" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="842" cy="558" r="10" fill="#525252" stroke="#FFFFFF" stroke-width="3.5"/>
-
-            <!-- Label Card (3) on mid-left -->
-            <rect x="28" y="504" width="408" height="106" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#D4D4D4" stroke-width="2.5"/>
-            <circle cx="70" cy="542" r="20" fill="#525252"/>
-            <text x="70" y="551" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">3</text>
-            <text x="104" y="552" font-size="30" font-weight="700" fill="#1A1A1A">a.land</text>
-            <text x="52" y="591" font-size="24" fill="#6B6B6B">Fixed center steel stop</text>
-
-            <!-- ==================== (2) groove (b.anvil) (TERRACOTTA — MATCHES LEFT DSL!) ==================== -->
-            <!-- Direct straight leader pointing straight into the literal V-groove notch at (1262, 446)! -->
-            <polyline points="1420,446 1262,446" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
-            <polyline points="1420,446 1262,446" fill="none" stroke="#C25934" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="1262" cy="446" r="11" fill="#C25934" stroke="#FFFFFF" stroke-width="4"/>
-
-            <!-- Label Card (2) on mid-right -->
-            <rect x="1420" y="384" width="472" height="124" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#C25934" stroke-width="3.5"/>
-            <circle cx="1464" cy="428" r="22" fill="#C25934"/>
-            <text x="1464" y="438" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">2</text>
-            <text x="1500" y="438" font-size="31" font-weight="700" fill="#C25934">groove (b.anvil)</text>
-            <text x="1444" y="484" font-size="25" fill="#4A4A4A">0.34 mm V-notch in steel anvil</text>
-
-            <!-- ==================== (4) frame + pad (PLA + TPU95A) ==================== -->
-            <polyline points="1420,174 1344,174" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
-            <polyline points="1420,174 1344,174" fill="none" stroke="#525252" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="1344" cy="174" r="10" fill="#525252" stroke="#FFFFFF" stroke-width="3.5"/>
-            <!-- Second pin onto TPU pad -->
-            <polyline points="1420,214 1330,214 1272,254" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-            <polyline points="1420,214 1330,214 1272,254" fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
-            <circle cx="1272" cy="254" r="9" fill="#525252" stroke="#FFFFFF" stroke-width="3"/>
-
-            <!-- Label Card (4) on top-right -->
-            <rect x="1420" y="122" width="472" height="114" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#D4D4D4" stroke-width="2.5"/>
-            <circle cx="1464" cy="162" r="20" fill="#525252"/>
-            <text x="1464" y="171" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">4</text>
-            <text x="1500" y="172" font-size="30" font-weight="700" fill="#1A1A1A">frame + pad</text>
-            <text x="1444" y="213" font-size="24" fill="#6B6B6B">3D-printable PLA + TPU95A</text>
-          </g>
-        </svg>
+                  <polyline points="1420,174 1344,174" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+                  <polyline points="1420,174 1344,174" fill="none" stroke="#525252" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="1344" cy="174" r="10" fill="#525252" stroke="#FFFFFF" stroke-width="3.5"/>
+                  <polyline points="1420,214 1330,214 1272,254" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+                  <polyline points="1420,214 1330,214 1272,254" fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+                  <circle cx="1272" cy="254" r="9" fill="#525252" stroke="#FFFFFF" stroke-width="3"/>
+                  <rect x="1420" y="122" width="472" height="114" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#D4D4D4" stroke-width="2.5"/>
+                  <circle cx="1464" cy="162" r="20" fill="#525252"/>
+                  <text x="1464" y="171" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">4</text>
+                  <text x="1500" y="172" font-size="30" font-weight="700" fill="#1A1A1A">frame + pad</text>
+                  <text x="1444" y="213" font-size="24" fill="#6B6B6B">3D-printable PLA + TPU95A</text>
+                </g>
+              </svg>
+            </div>
+            <p class="repr-explain" style="margin-top:14px; justify-content:center; color:#6B6B6B">Blender cutaway of evolved Gen 5 (g00005-m002) with synced ①②③④ callouts</p>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="pipe-bar"><b class="kw">72-line Python DSL</b> (parts + joints + 9 bounded params θ) &nbsp;→&nbsp; <b>CadQuery watertight STL + MuJoCo MJCF</b> &nbsp;→&nbsp; <b>ALOHA &amp; YAM 86-check sim</b></div>
+    <div class="pipe-bar"><b class="kw">72-line Python DSL</b> &nbsp;→&nbsp; <b>CadQuery watertight STL + MuJoCo MJCF</b> &nbsp;→&nbsp; <b>ALOHA &amp; YAM 86-check sim</b></div>
   </div>
 </section>
 
@@ -931,9 +1375,9 @@ table.res tr.ours td {
 
       <!-- Col 3: Gen 5 Leader -->
       <div class="evo-col">
-        <img class="media-img" src="media/hero1_g00005_m002_studio_red.png" alt="Gen 5 leader g00005-m002 with twin 52-degree spring steel wedge shoes" style="height:330px; width:100%; object-fit:contain">
+        <img class="media-img" src="media/hero1_g00005_m002_studio_red.png" alt="Gen 5 leader g00005-m002 with twin 52-degree spring-loaded steel pads" style="height:330px; width:100%; object-fit:contain">
         <p class="evo-title kw">3. Gen 5 leader (67 / 86)</p>
-        <p class="evo-sub">Spring steel wedge shoes resist needle slip</p>
+        <p class="evo-sub">Spring-loaded steel contact shoes on 52° rails</p>
       </div>
     </div>
 
@@ -953,46 +1397,32 @@ table.res tr.ours td {
   </div>
 </section>
 
-<!-- Slide 6: Act 3C Scoring Gates -->
+<!-- Slide 6: Act 3C Scoring -->
 <section id="scoring">
-  <h2>Scoring: what makes a <span class="kw">good</span> finger?</h2>
+  <h2>Scoring: <span class="kw">what makes a good finger?</span></h2>
   <div class="main">
-    <p style="font-size:25px; color:#6B6B6B; margin-bottom:44px; text-align:center">4 strict pass/fail gates (no hackable reward)</p>
-    <div class="gate-grid">
-      <div class="gate-card" style="border-top-color:#3A404A">
-        <div>
-          <p class="gate-eyebrow" style="color:#3A404A">GATE 1 · PRINTABLE</p>
-          <p class="gate-anchor">ALOHA + YAM</p>
-          <p class="gate-body">Watertight STL · zero collision</p>
-        </div>
-        <p class="gate-stat" style="color:#6B6B6B">27 / 241 failed build</p>
+    <div class="score-grid-2x2">
+      <div class="score-card">
+        <p class="score-num">01</p>
+        <p class="score-title">1-motor parallel jaw</p>
+        <p class="score-body">Fits a standard 1-motor gripper — no extra actuators or cables.</p>
       </div>
-      <div class="gate-card" style="border-top-color:#1A1A1A">
-        <div>
-          <p class="gate-eyebrow" style="color:#1A1A1A">GATE 2 · NEEDLE TASK</p>
-          <p class="gate-anchor">86 checks</p>
-          <p class="gate-body">Pickup · push · handoff</p>
-        </div>
-        <p class="gate-stat" style="color:#1A1A1A">Gen 5: 67 / 86</p>
+      <div class="score-card">
+        <p class="score-num">02</p>
+        <p class="score-title">Pick up tiny objects</p>
+        <p class="score-body">Lifts a 1 mm needle off a flat table and passes it hand to hand.</p>
       </div>
-      <div class="gate-card" style="border-top-color:#A3242A">
-        <div>
-          <p class="gate-eyebrow" style="color:#A3242A">GATE 3 · ANTI-CHEAT</p>
-          <p class="gate-anchor kw">0 N / spikes</p>
-          <p class="gate-body">Kills 23,084 N &amp; dead doors</p>
-        </div>
-        <p class="gate-stat" style="color:#A3242A">9 unreliable · 8 quarantined</p>
+      <div class="score-card">
+        <p class="score-num">03</p>
+        <p class="score-title">Resist external torque</p>
+        <p class="score-body">Holds the curved needle steady against push force without spinning.</p>
       </div>
-      <div class="gate-card" style="border-top-color:#C25934">
-        <div>
-          <p class="gate-eyebrow" style="color:#C25934">GATE 4 · EVERYDAY</p>
-          <p class="gate-anchor" style="color:#C25934">6 / 6 gates</p>
-          <p class="gate-body">80 objects + affordance + fragile</p>
-        </div>
-        <p class="gate-stat" style="color:#C25934">Matches stock (provisional)</p>
+      <div class="score-card">
+        <p class="score-num">04</p>
+        <p class="score-title">Still grabs everyday objects</p>
+        <p class="score-body">Cups, fragile items, and side grasps still work (6 / 6 suites).</p>
       </div>
     </div>
-    <p style="margin-top:48px; text-align:center; font-size:24px; color:#6B6B6B">Only designs surviving Gates 1–3 climb the tree next.</p>
   </div>
 </section>
 
@@ -1001,8 +1431,24 @@ table.res tr.ours td {
   <h2>241 designs: <span class="kw">three independent lineages</span> emerge</h2>
   <p style="font-size:21px; color:#6B6B6B; margin-top:8px">17 Gen-0 seeds: 2 baselines (GET-based 20/86, V-groove 14/86) + 15 brainstormed mechanism families (F1–F15)</p>
   <div class="main">
-    <div class="split" style="gap:32px; justify-content:center">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 0 1384 680" style="width:1336px; height:656px; flex:none; display:block" role="img" aria-label="241-design evolutionary lineage tree across Generations 0 to 5 showing three independent winning lineages from distinct Gen 0 seeds: F6 Spoon to Gen 5 Design 1 (67/86), F13 Sleeve to Gen 3 Design 2 (55/86), and F10 Flag to Gen 4 Backup (60/86), with pruned or excluded designs in faint gray">
+    <div class="lin-grid">
+      <div class="lin-proto-card">
+        <p class="lin-proto-eyebrow">GEN 0 PROTOTYPE</p>
+        <img src="media/seed_f6_studio_red.png" alt="Gen 0 F6 Spoon starting prototype">
+        <p class="lin-proto-title">F6 Spoon · 38 / 86</p>
+        <p class="lin-proto-sub">1 of 17 starting seeds (2 baselines + 15 ideas)</p>
+      </div>
+      <div class="lin-arrow-col" aria-hidden="true">
+        <svg viewBox="0 0 28 24" style="width:28px; height:24px; display:block">
+          <defs>
+            <marker id="lin-in-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#9CA3AF"/>
+            </marker>
+          </defs>
+          <line x1="2" y1="12" x2="23" y2="12" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round" marker-end="url(#lin-in-arr)"/>
+        </svg>
+      </div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 0 1384 680" style="width:100%; height:auto; max-height:595px; display:block" role="img" aria-label="241-design evolutionary lineage tree across Generations 0 to 5 showing three independent winning lineages from distinct Gen 0 seeds: F6 Spoon to Gen 5 Design 1 (67/86), F13 Sleeve to Gen 3 Design 2 (55/86), and F10 Flag to Gen 4 Backup (60/86), with pruned or excluded designs in faint gray">
         <defs>
           <marker id="lt-arr-kw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A3242A"/></marker>
           <marker id="lt-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1A1A1A"/></marker>
@@ -1539,7 +1985,7 @@ table.res tr.ours td {
       </svg>
       <div class="lin-stack">
         <div class="lin-card kw-card">
-          <img src="media/hero1_g00005_m002_studio_red.png" alt="Design 1 Gen 5 g00005-m002 studio thumbnail with twin 52-degree wedge shoes">
+          <img src="media/hero1_g00005_m002_studio_red.png" alt="Design 1 Gen 5 g00005-m002 studio thumbnail with twin 52-degree spring steel pads">
           <p class="lin-title">Design 1 (Gen 5 · 67/86)</p>
           <p class="lin-sub">From F6 Spoon (38/86) · twin 52° shoes</p>
         </div>
@@ -1561,11 +2007,18 @@ table.res tr.ours td {
 
 <!-- Slide 8: Act 4A Appearance -->
 <section id="hero1-look">
-  <h2>Design 1 (Gen 5): V-anvil + <span class="kw">twin 52° wedge shoes</span></h2>
+  <h2>Design 1 (Gen 5): steel anvil + <span class="kw">twin 52° spring pads</span></h2>
   <div class="main">
     <div class="studio-pair">
       <div class="studio-item">
-        <model-viewer class="viewer-3d" src="media/hero1_g00005_m002_interactive.glb" poster="media/hero1_g00005_m002_studio_red.png" alt="Interactive 3D model of Design 1 Gen 5 g00005-m002" camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" camera-orbit="32deg 78deg auto" camera-target="0m -0.012m 0m" min-camera-orbit="auto 5deg auto" max-camera-orbit="auto 175deg auto" environment-image="neutral" exposure="1.1" shadow-intensity="0.45" tone-mapping="commerce" touch-action="pan-y"></model-viewer>
+        <div class="mv-wrap">
+          <model-viewer class="viewer-3d" src="media/hero1_g00005_m002_interactive.glb" poster="media/hero1_g00005_m002_studio_red.png" alt="Interactive 3D model of Design 1 Gen 5 g00005-m002" camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" camera-orbit="32deg 78deg auto" camera-target="0m -0.012m 0m" min-camera-orbit="auto 5deg auto" max-camera-orbit="auto 175deg auto" environment-image="neutral" exposure="1.1" shadow-intensity="0.45" tone-mapping="commerce" touch-action="pan-y"></model-viewer>
+          <div class="mv-anim-bar" hidden>
+            <button type="button" class="mv-play-btn" aria-label="Toggle 3D animation">⏸ Pause</button>
+            <input type="range" class="mv-scrub" min="0" max="100" step="0.5" value="0" aria-label="Scrub 3D animation">
+            <span class="mv-status">Open → Close → Compliant Retract</span>
+          </div>
+        </div>
         <p class="sublabel" style="font-size:22px">Interactive 3D · drag to rotate 360°</p>
       </div>
       <div class="studio-item">
@@ -1573,128 +2026,93 @@ table.res tr.ours td {
         <p class="sublabel" style="font-size:22px">Tip-up cutaway: V-anvil + twin 52° shoes</p>
       </div>
     </div>
-    <p class="cap" style="margin-top:34px">CAD render · classic wedge motif · 3D print next</p>
+    <p class="cap" style="margin-top:34px">CAD render · 3D print next · twin 52° spring-loaded steel pads (2 per gripper · 4 across both hands · 780 N/m)</p>
   </div>
 </section>
 
-<!-- Slide 9: Act 4A Grasp & 2D Mechanism SVG -->
+<!-- Slide 9: Act 4A Grasp & 60-Trial Measured Physics Audit SVG -->
 <section id="hero1-grasp">
-  <h2>Design 1 grasps: ramps <span class="kw">resist slip</span></h2>
+  <h2>Design 1 grasps: <span class="kw">load shift</span>, not wedging</h2>
   <div class="main">
-    <div class="split" style="gap:48px">
+    <div class="split" style="gap:44px; justify-content:center">
       <video class="media-vid" src="media/hero1_g00005_m002_grasp_xray_clean.mp4" aria-label="X-ray frosted shell slow-motion MuJoCo replay of Design 1 g00005-m002 grasping and holding a crimson curved needle" style="width:980px; height:551px; object-fit:contain; flex:none" muted loop playsinline preload="auto"></video>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 540" style="width:660px; height:524px; flex:none" role="img" aria-label="2-step longitudinal cross-section of Gen 5 g00005-m002 matching verbatim design.py kinematics: Step 1 jaw closes so needle seats against fixed V-anvil, central steel land, and twin 52-degree spring shoes; Step 2 rightward needle slip drags Shoe L up-right flush along its 52-degree rail to self-wedge tighter while Shoe R yields">
-  <defs>
-    <marker id="d-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1A1A1A"/>
-    </marker>
-    <marker id="d-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6B6B6B"/>
-    </marker>
-    <marker id="d-kw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A3242A"/>
-    </marker>
-  </defs>
+      <div style="width:680px; flex:none; display:flex; flex-direction:column; align-items:center">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 540" style="width:660px; height:524px; display:block" role="img" aria-label="60-trial 5 N pull force audit of Gen 5 g00005-m002: Top panel notes LLM hypothesized a 52-degree wedging clutch in the V-groove, which was refuted by telemetry (+0.08 N ALOHA / +0.06 N YAM delta); Bottom panel shows measured contact physics where 60 of 60 contacts hit the flat lip beside the unused V-groove, central land carries 0 N, curved pull load shifts from Shoe R (2.1 to 0.0 N) to Shoe L (2.9 to 5.0 N) while total force stays flat at 5.0 N with 0.11 to 0.17 mm travel">
+          <defs>
+            <marker id="m-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1A1A1A"/>
+            </marker>
+            <marker id="m-kw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A3242A"/>
+            </marker>
+          </defs>
 
-  <rect width="680" height="540" fill="#FFFFFF"/>
+          <rect width="680" height="540" fill="#FFFFFF"/>
 
-  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
-    <!-- ==================== STEP 1: CLOSE & SEAT ==================== -->
-    <rect x="8" y="8" width="664" height="222" rx="14" fill="#F7F7F7" stroke="#E2E2E2" stroke-width="1.75"/>
-    <text x="26" y="38" font-size="19" font-weight="600" fill="#1A1A1A">1. Close &amp; seat: <tspan font-weight="400" fill="#6B6B6B">spring shoes yield gently onto V-anvil</tspan></text>
+          <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+            <rect x="8" y="8" width="664" height="92" rx="14" fill="#F7F7F7" stroke="#D4D4D4" stroke-width="1.75"/>
+            <rect x="24" y="22" width="152" height="26" rx="6" fill="#525252"/>
+            <text x="100" y="40" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">LLM HYPOTHESIS</text>
+            <text x="190" y="40" font-size="16" fill="#6B6B6B" text-decoration="line-through">52° ramps wedge-lock inside V-groove</text>
 
-    <!-- Upper Jaw B: Fixed grooved steel V-anvil -->
-    <rect x="92" y="64" width="496" height="32" rx="4" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2"/>
-    <line x1="92" y1="88" x2="588" y2="88" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <text x="340" y="84" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1A1A1A">Jaw B · Fixed V-groove anvil</text>
+            <rect x="24" y="58" width="152" height="26" rx="6" fill="#A3242A"/>
+            <text x="100" y="76" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">60-TRIAL AUDIT</text>
+            <text x="190" y="76" font-size="15.5" font-weight="600" fill="#A3242A">Refuted: ΔF = +0.08 N (ALOHA) / +0.06 N (YAM) — flat total</text>
 
-    <!-- Downward jaw closing arrows -->
-    <line x1="168" y1="45" x2="168" y2="61" stroke="#1A1A1A" stroke-width="2.5" marker-end="url(#d-ink)"/>
-    <line x1="512" y1="45" x2="512" y2="61" stroke="#1A1A1A" stroke-width="2.5" marker-end="url(#d-ink)"/>
+            <rect x="8" y="114" width="664" height="352" rx="14" fill="#FAFAFA" stroke="#1A1A1A" stroke-width="2"/>
+            <text x="28" y="144" font-size="18.5" font-weight="600" fill="#1A1A1A">Measured 5 N pull physics: <tspan fill="#A3242A">load shifts on flat lip, total stays 5.0 N</tspan></text>
 
-    <!-- Horizontal crimson needle in DIRECT contact with V-anvil above and shoes/land below -->
-    <rect x="64" y="96" width="530" height="14" rx="7" fill="#A3242A"/>
-    <text x="604" y="108" font-size="14.5" font-weight="600" fill="#A3242A">Needle</text>
+            <path d="M 74 166 L 560 166 L 560 206 L 74 206 Z" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="74" y1="206" x2="560" y2="206" stroke="#1A1A1A" stroke-width="3"/>
+            <text x="230" y="191" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1A1A1A">Jaw B · Flat lip (60/60 contacts)</text>
+            <rect x="412" y="172" width="138" height="26" rx="5" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="481" y="190" text-anchor="middle" font-size="13" fill="#6B6B6B">V-groove: 0/60</text>
 
-    <!-- Lower Jaw A housing with exact 52-deg (dx/dy = 1.28) flush guide rails -->
-    <!-- Left rail: (124, 198) -> (226, 118) [dx=102, dy=-80 -> 51.9 deg] -->
-    <!-- Right rail: (556, 198) -> (454, 118) -->
-    <path d="M 88 216 L 88 180 L 124 198 L 226 118 L 296 118 L 296 110 L 384 110 L 384 118 L 454 118 L 556 198 L 592 180 L 592 216 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
-    <!-- Center fixed steel land touching needle -->
-    <rect x="296" y="110" width="88" height="44" fill="#D4D4D4" stroke="#1A1A1A" stroke-width="1.8"/>
-    <text x="340" y="137" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1A1A1A">Land</text>
-    <text x="340" y="205" text-anchor="middle" font-size="14.5" fill="#6B6B6B">Jaw A · Fixed housing + twin 52° rails</text>
+            <rect x="64" y="206" width="510" height="14" rx="7" fill="#A3242A"/>
+            <line x1="582" y1="213" x2="646" y2="213" stroke="#A3242A" stroke-width="3.5" marker-end="url(#m-kw)"/>
+            <text x="614" y="200" text-anchor="middle" font-size="13.5" font-weight="600" fill="#A3242A">5 N pull</text>
 
-    <!-- Bold guide rail segments -->
-    <line x1="124" y1="198" x2="226" y2="118" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round"/>
-    <line x1="556" y1="198" x2="454" y2="118" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="108" y="220" width="166" height="58" rx="6" fill="#FDECEC" stroke="#A3242A" stroke-width="2.5"/>
+            <text x="191" y="245" text-anchor="middle" font-size="15.5" font-weight="700" fill="#A3242A">Left spring pad</text>
+            <text x="191" y="267" text-anchor="middle" font-size="14" font-weight="600" fill="#1A1A1A">2.9 → 5.0 N</text>
 
-    <!-- Clean flush trapezoid for Shoe L: top (152,110)-(278,110), right (278,110)-(278,144), flat (278,144)-(193,144), flush bevel (193,144)-(152,176) -->
-    <polygon points="152,110 278,110 278,144 193,144 152,176" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
-    <text x="220" y="133" text-anchor="middle" font-size="15" font-weight="600" fill="#1A1A1A">Shoe L</text>
-    <!-- Subtle spring retraction arrow parallel to 52-deg rail down-left -->
-    <line x1="158" y1="162" x2="132" y2="182" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#d-muted)"/>
+            <rect x="292" y="226" width="96" height="52" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="340" y="248" text-anchor="middle" font-size="14" font-weight="600" fill="#6B6B6B">Land</text>
+            <text x="340" y="268" text-anchor="middle" font-size="13.5" font-weight="600" fill="#6B6B6B">0 N</text>
 
-    <!-- Shoe R: mirror flush trapezoid riding exact 52-deg rail -->
-    <polygon points="402,110 528,110 528,176 487,144 402,144" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
-    <text x="460" y="133" text-anchor="middle" font-size="15" font-weight="600" fill="#1A1A1A">Shoe R</text>
-    <!-- Subtle spring retraction arrow parallel to 52-deg rail down-right -->
-    <line x1="522" y1="162" x2="548" y2="182" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#d-muted)"/>
+            <rect x="406" y="220" width="166" height="58" rx="6" fill="#F3F4F6" stroke="#6B6B6B" stroke-width="1.8"/>
+            <text x="489" y="245" text-anchor="middle" font-size="15.5" font-weight="600" fill="#525252">Right spring pad</text>
+            <text x="489" y="267" text-anchor="middle" font-size="14" fill="#6B6B6B">2.1 → 0.0 N</text>
 
-    <text x="24" y="152" font-size="13.5" fill="#6B6B6B">780 N/m</text>
-    <text x="24" y="169" font-size="13.5" fill="#6B6B6B">spring</text>
+            <rect x="34" y="302" width="612" height="146" rx="10" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1.5"/>
+            <text x="54" y="328" font-size="14.5" font-weight="700" fill="#1A1A1A">Curved 5 N pull (36 / 36 trials): load shifts, total stays constant</text>
 
-    <!-- ==================== STEP 2: TORQUE HITS -> SELF-WEDGES ==================== -->
-    <rect x="8" y="246" width="664" height="238" rx="14" fill="#F7F7F7" stroke="#A3242A" stroke-width="2"/>
-    <text x="26" y="276" font-size="19" font-weight="600" fill="#1A1A1A">2. Needle slips right: <tspan fill="#A3242A">Shoe L wedges tighter into anvil</tspan></text>
+            <text x="54" y="362" font-size="14" fill="#6B6B6B">Onset</text>
+            <rect x="132" y="346" width="232" height="24" rx="4" fill="#A3242A" opacity="0.72"/>
+            <text x="248" y="363" text-anchor="middle" font-size="13.5" font-weight="600" fill="#FFFFFF">Left 2.9 N</text>
+            <rect x="366" y="346" width="168" height="24" rx="4" fill="#9CA3AF"/>
+            <text x="450" y="363" text-anchor="middle" font-size="13.5" font-weight="600" fill="#FFFFFF">Right 2.1 N</text>
+            <text x="548" y="363" font-size="14" font-weight="700" fill="#1A1A1A">= 5.0 N</text>
 
-    <!-- Upper Jaw B: Fixed V-anvil -->
-    <rect x="92" y="294" width="496" height="32" rx="4" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2"/>
-    <line x1="92" y1="318" x2="588" y2="318" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <text x="340" y="314" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1A1A1A">Jaw B · Fixed V-groove anvil</text>
+            <text x="54" y="400" font-size="14" font-weight="600" fill="#1A1A1A">Peak pull</text>
+            <rect x="132" y="384" width="402" height="24" rx="4" fill="#A3242A"/>
+            <text x="333" y="401" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Left 5.0 N  (Right → 0.0 N)</text>
+            <text x="548" y="401" font-size="14" font-weight="700" fill="#A3242A">= 5.0 N</text>
 
-    <!-- Horizontal crimson needle with COLINEAR rightward slip arrow right off its tip! -->
-    <rect x="64" y="326" width="516" height="14" rx="7" fill="#A3242A"/>
-    <!-- White motion chevrons inside needle + bold crimson arrow extending right off tip -->
-    <line x1="588" y1="333" x2="652" y2="333" stroke="#A3242A" stroke-width="4" marker-end="url(#d-kw)"/>
-    <text x="620" y="320" text-anchor="middle" font-size="14.5" font-weight="600" fill="#A3242A">Slip →</text>
+            <text x="54" y="434" font-size="13.5" fill="#6B6B6B">
+              Straight pulls (24/24): <tspan font-weight="600" fill="#1A1A1A">0/24 shoes advance</tspan>  ·  Measured pull travel: <tspan font-weight="600" fill="#1A1A1A">0.11–0.17 mm</tspan>
+            </text>
 
-    <!-- Lower Jaw A housing with exact 52-deg rails (wider base so captions sit cleanly inside!) -->
-    <path d="M 52 466 L 52 412 L 124 428 L 226 348 L 296 348 L 296 340 L 384 340 L 384 348 L 454 348 L 556 428 L 628 412 L 628 466 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
-    <!-- Center fixed steel land -->
-    <rect x="296" y="340" width="88" height="44" fill="#D4D4D4" stroke="#1A1A1A" stroke-width="1.8"/>
-    <text x="340" y="367" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1A1A1A">Land</text>
-
-    <!-- Left 52-deg rail highlighted crimson (active wedging rail!) -->
-    <line x1="124" y1="428" x2="226" y2="348" stroke="#A3242A" stroke-width="4" stroke-linecap="round"/>
-    <!-- Right 52-deg rail muted -->
-    <line x1="556" y1="428" x2="454" y2="348" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
-
-    <!-- ACTIVE Shoe L driven UP-RIGHT (+12, -9.4) flush along 52-deg rail into needle! -->
-    <polygon points="164,340 288,340 288,374 205,374 164,397" fill="#FDECEC" stroke="#A3242A" stroke-width="3" stroke-linejoin="round"/>
-    <text x="230" y="363" text-anchor="middle" font-size="15" font-weight="600" fill="#A3242A">Shoe L</text>
-
-    <!-- Up-right wedging motion arrow parallel along 52-deg rail -->
-    <line x1="140" y1="422" x2="180" y2="391" stroke="#A3242A" stroke-width="3.5" marker-end="url(#d-kw)"/>
-    <!-- Amplified normal clamping force straight UP into needle/anvil -->
-    <line x1="234" y1="416" x2="234" y2="383" stroke="#A3242A" stroke-width="3.8" marker-end="url(#d-kw)"/>
-    <text x="216" y="452" text-anchor="middle" font-size="14.5" font-weight="600" fill="#A3242A">Drags up 52° rail → wedges tighter ↑</text>
-
-    <!-- PASSIVE Shoe R yielding slightly down-right (+10, +7.8) flush along its 52-deg rail -->
-    <polygon points="412,348 538,348 538,414 497,382 412,382" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.8" stroke-dasharray="5 3" stroke-linejoin="round"/>
-    <text x="470" y="371" text-anchor="middle" font-size="14.5" fill="#6B6B6B">Shoe R</text>
-    <line x1="532" y1="400" x2="558" y2="420" stroke="#6B6B6B" stroke-width="2" marker-end="url(#d-muted)"/>
-    <text x="502" y="452" text-anchor="middle" font-size="14.5" fill="#6B6B6B">Yields (locks ← reverse slip)</text>
-
-    <!-- ==================== BOTTOM DOORSTOP ANCHOR ==================== -->
-    <text x="340" y="510" text-anchor="middle" font-size="17.5" font-weight="600" fill="#1A1A1A">
-      Opposing doorstops: <tspan fill="#A3242A">either slip direction locks one shoe tighter</tspan>
-    </text>
-    <text x="340" y="532" text-anchor="middle" font-size="15" fill="#6B6B6B">
-      2 spring shoes per gripper (4 across both hands) · 81–98% active load · up to 92 N
-    </text>
-  </g>
-</svg>
+            <text x="340" y="502" text-anchor="middle" font-size="16.5" font-weight="600" fill="#1A1A1A">
+              Open question: <tspan fill="#A3242A">no wedging &amp; 0/60 groove use — yet scores 67/86</tspan>
+            </text>
+            <text x="340" y="526" text-anchor="middle" font-size="14.5" fill="#6B6B6B">
+              72/72 straight · 23/36 push proxy · 6/6 V21 everyday — controlled ablation is next
+            </text>
+          </g>
+        </svg>
+        <p class="kin-subcap">60-trial 5 N pull audit · ΔF = +0.08 N (ALOHA) / +0.06 N (YAM) · 67 / 86 · ablation next</p>
+      </div>
     </div>
     <p class="cap" style="margin-top:26px">X-ray frosted shell · slow motion (exact MuJoCo replay)</p>
   </div>
@@ -1706,7 +2124,14 @@ table.res tr.ours td {
   <div class="main">
     <div class="studio-pair">
       <div class="studio-item">
-        <model-viewer class="viewer-3d" src="media/hero2_g00003_m004_interactive.glb" poster="media/hero2_g00003_m004_studio_red.png" alt="Interactive 3D model of Design 2 Gen 3 g00003-m004" camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" camera-orbit="32deg 78deg auto" camera-target="0m -0.012m 0m" min-camera-orbit="auto 5deg auto" max-camera-orbit="auto 175deg auto" environment-image="neutral" exposure="1.1" shadow-intensity="0.45" tone-mapping="commerce" touch-action="pan-y"></model-viewer>
+        <div class="mv-wrap">
+          <model-viewer class="viewer-3d" src="media/hero2_g00003_m004_interactive.glb" poster="media/hero2_g00003_m004_studio_red.png" alt="Interactive 3D model of Design 2 Gen 3 g00003-m004" camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" camera-orbit="32deg 78deg auto" camera-target="0m -0.012m 0m" min-camera-orbit="auto 5deg auto" max-camera-orbit="auto 175deg auto" environment-image="neutral" exposure="1.1" shadow-intensity="0.45" tone-mapping="commerce" touch-action="pan-y"></model-viewer>
+          <div class="mv-anim-bar" hidden>
+            <button type="button" class="mv-play-btn" aria-label="Toggle 3D animation">⏸ Pause</button>
+            <input type="range" class="mv-scrub" min="0" max="100" step="0.5" value="0" aria-label="Scrub 3D animation">
+            <span class="mv-status">Open → 40.2° Sweep → Lock</span>
+          </div>
+        </div>
         <p class="sublabel" style="font-size:22px">Interactive 3D · drag to rotate 360°</p>
       </div>
       <div class="studio-item">
@@ -1718,78 +2143,73 @@ table.res tr.ours td {
   </div>
 </section>
 
-<!-- Slide 11: Act 4B Grasp & 2D Mechanism SVG -->
+<!-- Slide 11: Act 4B Grasp & Pure-CSS Animated Kinematic Loop -->
 <section id="hero2-grasp">
   <h2>Design 2 grasps: closing <span class="kw">pulls it tight</span></h2>
   <div class="main">
-    <div class="split" style="gap:48px">
+    <div class="split" style="gap:44px; justify-content:center">
       <video class="media-vid" src="media/hero2_g00003_m004_grasp_xray_clean.mp4" aria-label="X-ray frosted shell slow-motion MuJoCo replay of Design 2 g00003-m004 grasping and seating a crimson curved needle via oblique draw" style="width:980px; height:551px; object-fit:contain; flex:none" muted loop playsinline preload="auto"></video>
-      <svg viewBox="0 0 660 520" style="width:660px; height:520px; flex:none" role="img" aria-label="2D cross-section of Design 2 showing horizontal parallel jaw push F_jaw guided along a 40.2 degree inclined rail into normal clamp plus oblique lateral draw seating the needle into the opposing corner">
-        <defs>
-          <marker id="arr-ink-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A1A1A"/>
-          </marker>
-          <marker id="arr-red-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#A3242A"/>
-          </marker>
-        </defs>
-        <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
-          <!-- Left parallel jaw input arrow -->
-          <text x="94" y="196" text-anchor="middle" font-size="21" font-weight="600" fill="#1A1A1A">F<tspan dy="5" font-size="14">jaw</tspan><tspan dy="-5"> &#8594;</tspan></text>
-          <line x1="24" y1="217" x2="164" y2="217" stroke="#1A1A1A" stroke-width="3.2" marker-end="url(#arr-ink-2)"/>
-          <text x="94" y="250" text-anchor="middle" font-size="16" fill="#6B6B6B">Single parallel motor</text>
+      <div class="kin-panel">
+        <div class="kin-static-head">1 straight motor → 40.2° rail sweeps needle into steel corner</div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 316" style="width:100%; height:auto; display:block" role="img" aria-label="Animated 2D cross-section of Design 2 showing a straight horizontal motor pusher driving an oblique slide block flush along a fixed 40.2-degree rail to sweep and clamp the 1 mm crimson needle into the fixed opposing steel corner">
+          <defs>
+            <marker id="d2-ink-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1A1A1A"/>
+            </marker>
+          </defs>
+          <rect width="540" height="316" rx="10" fill="#FAFAFB"/>
+          <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+            <!-- Angle reference & fixed 40.2-deg guide rail: (200, 45.1) -> (368, 187.1) -->
+            <line x1="200" y1="45.1" x2="294" y2="45.1" stroke="#9CA3AF" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <path d="M 262 45.1 A 62 62 0 0 1 247.4 85.1" fill="none" stroke="#A3242A" stroke-width="2.2"/>
+            <text x="302" y="52" text-anchor="start" font-size="13.5" font-weight="700" fill="#A3242A">40.2° rail</text>
 
-          <!-- Horizontal reference line & 40.2° angle arc cleanly above the rail -->
-          <text x="200" y="42" text-anchor="start" font-size="17" fill="#6B6B6B">40.2° inclined guide rail</text>
-          <line x1="200" y1="62" x2="348" y2="62" stroke="#6B6B6B" stroke-width="1.6" stroke-dasharray="6 5"/>
-          <!-- Angle arc: center (200,62), r=86, 0 deg -> 40.2 deg: (286,62) to (265.7,117.5) -->
-          <path d="M 286 62 A 86 86 0 0 1 265.7 117.5" fill="none" stroke="#A3242A" stroke-width="2.6"/>
-          <text x="298" y="102" text-anchor="start" font-size="22" font-weight="600" fill="#A3242A">40.2°</text>
+            <polygon points="200,45.1 212,30.9 346,144.1 334,158.3" fill="#F3F4F6" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="200" y1="45.1" x2="334" y2="158.3" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round"/>
 
-          <!-- Inclined 40.2° guide rail bar (exact slope: dx=192, dy=162 -> 40.16°) -->
-          <polygon points="186,79 200,62 392,224 378,241" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
-          <line x1="186" y1="79" x2="378" y2="241" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Fixed Opposing Steel Corner (inner vertical wall x=390, bottom shelf y=220) -->
+            <path d="M 390 112 L 444 112 L 444 260 L 278 260 L 278 220 L 390 220 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+            <g stroke="#9CA3AF" stroke-width="1.4">
+              <line x1="444" y1="124" x2="456" y2="114"/>
+              <line x1="444" y1="150" x2="456" y2="140"/>
+              <line x1="444" y1="176" x2="456" y2="166"/>
+              <line x1="444" y1="202" x2="456" y2="192"/>
+              <line x1="444" y1="228" x2="456" y2="218"/>
+              <line x1="444" y1="254" x2="456" y2="244"/>
+            </g>
+            <text x="361" y="244" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1A1A">Opposing steel corner</text>
 
-          <!-- Sliding block riding flush along the underside of the 40.2° rail -->
-          <polygon points="184,142 261,142 336,205 336,292 184,292" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
-          <text x="260" y="242" text-anchor="middle" font-size="18" font-weight="600" fill="#1A1A1A">Sliding block</text>
+            <!-- Static motor push annotation -->
+            <text x="104" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1A1A">1-motor push →</text>
 
-          <!-- Opposing fixed corner anvil on the right -->
-          <path d="M 484 164 L 566 164 L 566 364 L 384 364 L 384 316 L 484 316 Z" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
-          <text x="480" y="347" text-anchor="middle" font-size="17" font-weight="600" fill="#1A1A1A">Opposing corner</text>
+            <!-- Horizontal Motor Pusher Bar + Roller at y=142 -->
+            <g class="d2-pusher">
+              <rect x="34" y="132" width="197" height="20" rx="4" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="1.8"/>
+              <line x1="56" y1="142" x2="188" y2="142" stroke="#1A1A1A" stroke-width="2.2" marker-end="url(#d2-ink-arr)"/>
+              <circle cx="231" cy="142" r="7" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+            </g>
 
-          <!-- Fixed right-wall hatch lines -->
-          <g stroke="#6B6B6B" stroke-width="1.5">
-            <line x1="566" y1="178" x2="580" y2="166"/>
-            <line x1="566" y1="208" x2="580" y2="196"/>
-            <line x1="566" y1="238" x2="580" y2="226"/>
-            <line x1="566" y1="268" x2="580" y2="256"/>
-            <line x1="566" y1="298" x2="580" y2="286"/>
-            <line x1="566" y1="328" x2="580" y2="316"/>
-            <line x1="566" y1="358" x2="580" y2="346"/>
+            <!-- Oblique Slide Block riding flush along 40.2-deg rail + amber TPU face -->
+            <g class="d2-slide">
+              <polygon points="238,77.2 302,131.3 302,169.3 238,169.3" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="293" y="131.3" width="9" height="38" fill="#D97706" stroke="#1A1A1A" stroke-width="1.2"/>
+              <text x="265" y="152" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1A1A1A">Slide</text>
+            </g>
+
+            <!-- Crimson Needle (cx=346, cy=180.65, r=14 -> swept flush to (376, 206)) -->
+            <g class="d2-needle">
+              <circle cx="346" cy="180.65" r="14" fill="#A3242A"/>
+            </g>
+
+            <!-- Dashed Crimson Lock Ring + Verified Kinematic Callout (fades in 56%..80%) -->
+            <g class="d2-lock">
+              <circle cx="376" cy="206" r="19" fill="none" stroke="#A3242A" stroke-width="2.4" stroke-dasharray="5 3"/>
+              <text x="346" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#A3242A">Swept into opposing corner (1.13–1.15 mm slide)</text>
+            </g>
           </g>
-
-          <!-- Crimson needle cross-section seated in corner -->
-          <circle cx="458" cy="290" r="18" fill="#A3242A"/>
-
-          <!-- Crimson force decomposition arrows -->
-          <!-- Resultant oblique draw vector -->
-          <line x1="348" y1="210" x2="432" y2="274" stroke="#A3242A" stroke-width="3.2" marker-end="url(#arr-red-2)"/>
-          <!-- Horizontal normal clamp component -->
-          <line x1="348" y1="290" x2="430" y2="290" stroke="#A3242A" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arr-red-2)"/>
-          <!-- Downward lateral draw component -->
-          <line x1="458" y1="198" x2="458" y2="262" stroke="#A3242A" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arr-red-2)"/>
-
-          <!-- Force decomposition labels with generous clearance -->
-          <text x="368" y="346" text-anchor="end" font-size="16" font-weight="600" fill="#A3242A">Normal clamp &#8594;</text>
-          <text x="458" y="148" text-anchor="middle" font-size="16" font-weight="600" fill="#A3242A">Sideways pull &#8595;</text>
-          <line x1="458" y1="156" x2="458" y2="190" stroke="#D4D4D4" stroke-width="1.4" stroke-dasharray="3 3"/>
-
-          <!-- Bottom callout and load evidence -->
-          <text x="330" y="438" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">Normal clamp + sideways pull into corner</text>
-          <text x="330" y="476" text-anchor="middle" font-size="18" fill="#6B6B6B">99.6% active slide contact (15–41 N median)</text>
-        </g>
-      </svg>
+        </svg>
+        <p class="kin-subcap">40.2° oblique cross-slide · 1.13–1.15 mm measured slide · 99.6% active contact (force audit pending)</p>
+      </div>
     </div>
     <p class="cap" style="margin-top:26px">X-ray frosted shell · slow motion (exact MuJoCo replay)</p>
   </div>
@@ -1905,7 +2325,7 @@ table.res tr.ours td {
       <div class="tldr" style="font-size:25px; line-height:1.5">
         <p><b>Needle suite (provisional):</b> 45/86 (best valid seed F4; 40 min raw failed in Gen 0) → <b class="kw">67/86</b> (ALOHA 34/43, YAM 33/43) · 72/72 straight pickup · 23/36 push · 2.6% invalid.</p>
         <p style="margin-top:20px"><b>Everyday V21 (outside-loop, 6/6 passed):</b> matches stock — ALOHA 931/960 lift, 121/252 affordance; YAM 956/960 lift, 117/252 affordance; 12/36 fragile tie; 0/11,300 invalid.</p>
-        <div class="gaps-box"><b style="color:#1A1A1A">Honest gaps:</b> Simulation only (0 full 86/86 elites yet). Needs more grasp candidates on ALOHA (5,596 vs 1,944); fresh-seed V21 confirmation pending. Trails Capio SLIM on 40 N push (-22 pp ALOHA); Gen 5 straight handoff 36/72 vs Gen 3 72/72. First Bambu print next.</div>
+        <div class="gaps-box"><b style="color:#1A1A1A">Honest gaps:</b> Simulation only (0 full 86/86 elites yet). 60-trial force audit refuted wedging (+0.06–0.08 N only; V-groove unused, land 0 N) — part-removal ablation next. Needs more grasp candidates on ALOHA (5,596 vs 1,944); fresh-seed V21 pending. Trails Capio SLIM on 40 N push (-22 pp ALOHA); Gen 5 straight handoff 36/72 vs Gen 3 72/72. First Bambu print next.</div>
       </div>
     </div>
   </div>
@@ -1916,7 +2336,7 @@ table.res tr.ours td {
   <h2>Three questions for <span class="kw">you</span></h2>
   <div class="main">
     <div class="q-list">
-      <p><b class="kw">1.</b> 52° twin steel wedge shoes (Gen 5) vs. 40° PETG cross-slide (Gen 3) — which survives <b>0.4 mm FDM</b> better?</p>
+      <p><b class="kw">1.</b> Spring-loaded 52° steel pads (Gen 5) vs. 40° cross-slide (Gen 3) — which survives <b>0.4 mm FDM</b> better?</p>
       <p><b class="kw">2.</b> Single-motor everyday grasp vs. surgical SLIM (<b>17–22 pp</b> gap) — where is the <b style="white-space:nowrap">right line</b>?</p>
       <p><b class="kw">3.</b> First Bambu print next month — which <b>one real test</b> convinces you?</p>
     </div>
@@ -2135,6 +2555,11 @@ document.querySelectorAll('#stage video').forEach(v => {
 });
 
 addEventListener('keydown', e => {
+  if (e.target && e.target.closest('.repr-controls, .repr-viz-bar, .mv-anim-bar')) {
+    if (['ArrowRight', 'ArrowLeft', ' ', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) {
+      return;
+    }
+  }
   if (['ArrowRight', 'PageDown', ' '].includes(e.key)) {
     e.preventDefault();
     show(i + 1);
@@ -2158,16 +2583,413 @@ document.getElementById('next').onclick = () => show(i + 1);
 
 let x0 = null;
 addEventListener('touchstart', e => {
-  if (e.target && e.target.closest('model-viewer')) return;
+  if (e.target && e.target.closest('model-viewer, input, button, .repr-controls, .repr-viz-bar, .mv-anim-bar')) return;
   x0 = e.touches[0].clientX;
 }, { passive: true });
 addEventListener('touchend', e => {
-  if (e.target && e.target.closest('model-viewer')) { x0 = null; return; }
+  if (e.target && e.target.closest('model-viewer, input, button, .repr-controls, .repr-viz-bar, .mv-anim-bar')) { x0 = null; return; }
   if (x0 === null) return;
   const d = e.changedTouches[0].clientX - x0;
   if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1));
   x0 = null;
 }, { passive: true });
+
+/* ==================== Slide 4: Interactive Parametric Representation ==================== */
+(function initRepr() {
+  const svg = document.getElementById('r-svg');
+  if (!svg) return;
+
+  const angleEl = document.getElementById('r-angle');
+  const protrudeEl = document.getElementById('r-protrude');
+  const springEl = document.getElementById('r-spring');
+  const grooveEl = document.getElementById('r-groove');
+  const valAngle = document.getElementById('r-val-angle');
+  const subAngle = document.getElementById('r-sub-angle');
+  const valProtrude = document.getElementById('r-val-protrude');
+  const valSpring = document.getElementById('r-val-spring');
+  const valGroove = document.getElementById('r-val-groove');
+  const slidersWrap = document.getElementById('r-sliders');
+  const resetBtn = document.getElementById('r-reset');
+  const gen0Btn = document.getElementById('r-gen0');
+  const gen5Btn = document.getElementById('r-gen5');
+  const view2dBtn = document.getElementById('r-view-2d');
+  const view3dBtn = document.getElementById('r-view-3d');
+  const pane2d = document.getElementById('r-pane-2d');
+  const pane3d = document.getElementById('r-pane-3d');
+  const vizTitle = document.getElementById('r-viz-title');
+  const explainEl = document.getElementById('r-explain');
+  const leafShoes = document.getElementById('r-leaf-shoes');
+  const anvilTitle = document.getElementById('r-anvil-title');
+  const anvilTag = document.getElementById('r-anvil-tag');
+  const anvilMeta = document.getElementById('r-anvil-meta');
+  const leaves = [...document.querySelectorAll('#repr .repr-leaf')];
+
+  const state = {
+    gen: 5,
+    view: '2d',
+    angle: 52,
+    protrude: 0.90,
+    spring: 780,
+    groove: 0.34,
+    hoveredPart: null,
+    pinnedPart: null,
+    lastSlider: null,
+  };
+
+  function guardEvents(el) {
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => {
+      el.addEventListener(ev, e => e.stopPropagation());
+    });
+    el.addEventListener('keydown', e => {
+      if (['ArrowLeft', 'ArrowRight', ' ', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) {
+        e.stopPropagation();
+      }
+    });
+  }
+
+  [angleEl, protrudeEl, springEl, grooveEl, resetBtn, gen0Btn, gen5Btn, view2dBtn, view3dBtn, ...leaves].forEach(guardEvents);
+
+  function buildSpringPoints(x1, y1, x2, y2, coils, amp) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+    const nx = -uy;
+    const ny = ux;
+    const pts = [`${x1.toFixed(1)},${y1.toFixed(1)}`];
+    const pad = 0.12;
+    pts.push(`${(x1 + dx * pad).toFixed(1)},${(y1 + dy * pad).toFixed(1)}`);
+    for (let k = 0; k < coils; k++) {
+      const t = pad + ((k + 0.5) / coils) * (1 - 2 * pad);
+      const sign = k % 2 === 0 ? 1 : -1;
+      const px = x1 + dx * t + nx * amp * sign;
+      const py = y1 + dy * t + ny * amp * sign;
+      pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+    }
+    pts.push(`${(x1 + dx * (1 - pad)).toFixed(1)},${(y1 + dy * (1 - pad)).toFixed(1)}`);
+    pts.push(`${x2.toFixed(1)},${y2.toFixed(1)}`);
+    return pts.join(' ');
+  }
+
+  function activePart() {
+    const p = state.hoveredPart || state.pinnedPart;
+    if (state.gen === 0 && p === 'shoes') return null;
+    return p;
+  }
+
+  function updateExplain() {
+    const p = activePart();
+    if (!p) {
+      if (state.gen === 5 && state.lastSlider === 'groove') {
+        explainEl.innerHTML = `<strong>V-groove depth (${state.groove.toFixed(2)} mm):</strong> CMA-ES tunes the V-notch geometry, though 60-trial pull diagnostics show contact happens on the flat lip beside it.`;
+        return;
+      }
+      explainEl.textContent = state.gen === 5
+        ? 'Drag any slider to reshape the geometry, or hover/click a part in the tree to inspect it.'
+        : 'Gen 0 seed: single rigid jaw without moving shoes or V-groove — switch to Gen 5 to edit parameters.';
+      return;
+    }
+    if (p === 'shoes') {
+      explainEl.innerHTML = `<strong>(1) Shoe L &amp; Shoe R (LLM-added slide joints):</strong> Two spring-loaded steel contact pads on ${state.angle}° rails (+${state.protrude.toFixed(2)} mm, ${state.spring} N/m) — retract smoothly on close and share/shift the ~5 N grip load.`;
+    } else if (p === 'anvil') {
+      explainEl.innerHTML = state.gen === 5
+        ? `<strong>(2) Steel anvil with V-notch (Jaw B):</strong> Fixed opposing steel jaw (${state.groove.toFixed(2)} mm notch); our 60-trial force audit found the needle contacts the flat lip beside the groove (0/60 inside the groove).`
+        : '<strong>(2) Plain flat opposing jaw (Gen 0):</strong> Flat steel face with no V-notch — curved needle spins easily under torque.';
+    } else if (p === 'land') {
+      explainEl.innerHTML = '<strong>(3) Fixed steel land (Jaw A center):</strong> Central steel stop between the two shoes (carries 0 N in our 60-trial pull audit).';
+    } else if (p === 'frame') {
+      explainEl.innerHTML = '<strong>(4) Frame + TPU pad (fixed base):</strong> 3D-printable PLA carrier with compliant TPU95A outer pads for everyday objects.';
+    }
+  }
+
+  function renderSvg() {
+    const part = activePart();
+    const isGen5 = state.gen === 5;
+    const rad = (state.angle * Math.PI) / 180;
+    const gPx = isGen5 ? Math.max(5, Math.round(state.groove * 44)) : 0;
+    const protPx = Math.round(state.protrude * 20);
+    const yLand = 154;
+    const yTop = yLand - protPx; // 154 - 18 = 136 at 0.90 mm; min 124 at 1.50 mm
+
+    // Highlight styling helpers
+    const hiAnvil = part === 'anvil';
+    const hiLand = part === 'land';
+    const hiShoes = part === 'shoes' && isGen5;
+    const hiFrame = part === 'frame';
+
+    const anvilFill = hiAnvil ? '#FFF3EE' : '#F4F5F7';
+    const anvilStroke = isGen5 ? '#C25934' : (hiAnvil ? '#C25934' : '#525252');
+    const anvilSW = hiAnvil ? 3 : 2;
+
+    const landFill = hiLand ? '#D1D5DB' : '#E5E7EB';
+    const landStroke = hiLand ? '#1A1A1A' : '#525252';
+    const landSW = hiLand ? 2.8 : 1.8;
+
+    const frameFill = hiFrame ? '#F3F4F6' : '#FFFFFF';
+    const frameStroke = hiFrame ? '#1A1A1A' : '#9CA3AF';
+    const frameSW = hiFrame ? 2.8 : 1.8;
+    const tpuFill = hiFrame ? '#D1D5DB' : '#E5E7EB';
+
+    const shoeFill = hiShoes ? '#FDECEC' : '#FDF2F2';
+    const shoeStroke = '#A3242A';
+    const shoeSW = hiShoes ? 3 : 2;
+
+    // Jaw B Anvil path
+    const yAnvilBot = 86;
+    const anvilPath = isGen5
+      ? `M 64 16 L 436 16 L 436 ${yAnvilBot} L 278 ${yAnvilBot} L 250 ${yAnvilBot - gPx} L 222 ${yAnvilBot} L 64 ${yAnvilBot} Z`
+      : `M 64 16 L 436 16 L 436 ${yAnvilBot} L 64 ${yAnvilBot} Z`;
+
+    let genBody = '';
+
+    if (isGen5) {
+      // Twin 52-deg rails anchored at (204, 162) and (296, 162)
+      const railTotal = 94;
+      const shoeContact = 54;
+      const lx0 = 204, ly0 = 162;
+      const lxMid = lx0 - shoeContact * Math.cos(rad);
+      const lyMid = ly0 + shoeContact * Math.sin(rad);
+      const lxEnd = lx0 - railTotal * Math.cos(rad);
+      const lyEnd = ly0 + railTotal * Math.sin(rad);
+
+      const rx0 = 296, ry0 = 162;
+      const rxMid = rx0 + shoeContact * Math.cos(rad);
+      const ryMid = ry0 + shoeContact * Math.sin(rad);
+      const rxEnd = rx0 + railTotal * Math.cos(rad);
+      const ryEnd = ry0 + railTotal * Math.sin(rad);
+
+      const springSW = (1.3 + ((state.spring - 200) / 1200) * 2.5).toFixed(2);
+      const springL = buildSpringPoints(lxEnd, lyEnd, lxMid, lyMid, 5, 5.5);
+      const springR = buildSpringPoints(rxEnd, ryEnd, rxMid, ryMid, 5, 5.5);
+
+      const shoeLPts = `128,${yTop} 204,${yTop} 204,${ly0} ${lxMid.toFixed(1)},${lyMid.toFixed(1)} 128,${lyMid.toFixed(1)}`;
+      const shoeRPts = `296,${yTop} 372,${yTop} 372,${ryMid.toFixed(1)} ${rxMid.toFixed(1)},${ryMid.toFixed(1)} 296,${ry0}`;
+
+      // Angle arc at left rail bottom
+      const arcR = 24;
+      const axStart = lxEnd + arcR;
+      const ayStart = lyEnd;
+      const axEnd = lxEnd + arcR * Math.cos(rad);
+      const ayEnd = lyEnd - arcR * Math.sin(rad);
+
+      const grooveCallout = `
+        <line x1="286" y1="${yAnvilBot - gPx}" x2="286" y2="${yAnvilBot}" stroke="#C25934" stroke-width="1.6"/>
+        <line x1="282" y1="${yAnvilBot - gPx}" x2="290" y2="${yAnvilBot - gPx}" stroke="#C25934" stroke-width="1.4"/>
+        <line x1="282" y1="${yAnvilBot}" x2="290" y2="${yAnvilBot}" stroke="#C25934" stroke-width="1.4"/>
+        <text x="296" y="75" text-anchor="start" font-size="11.5" font-weight="600" fill="#C25934">V-notch ${state.groove.toFixed(2)} mm</text>
+      `;
+
+      genBody = `
+        ${grooveCallout}
+        <!-- Twin crimson angled rails -->
+        <line x1="${lxEnd.toFixed(1)}" y1="${lyEnd.toFixed(1)}" x2="${lx0}" y2="${ly0}" stroke="#A3242A" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="${rxEnd.toFixed(1)}" y1="${ryEnd.toFixed(1)}" x2="${rx0}" y2="${ry0}" stroke="#A3242A" stroke-width="3.2" stroke-linecap="round"/>
+
+        <!-- Angle reference + arc -->
+        <line x1="${lxEnd.toFixed(1)}" y1="${lyEnd.toFixed(1)}" x2="${(lxEnd + 36).toFixed(1)}" y2="${lyEnd.toFixed(1)}" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <path d="M ${axStart.toFixed(1)} ${ayStart.toFixed(1)} A ${arcR} ${arcR} 0 0 0 ${axEnd.toFixed(1)} ${ayEnd.toFixed(1)}" fill="none" stroke="#A3242A" stroke-width="1.8"/>
+
+        <!-- Dynamic coil springs -->
+        <polyline points="${springL}" fill="none" stroke="#A3242A" stroke-width="${springSW}" stroke-linejoin="round"/>
+        <polyline points="${springR}" fill="none" stroke="#A3242A" stroke-width="${springSW}" stroke-linejoin="round"/>
+
+        <!-- Moving Shoe L & Shoe R -->
+        <polygon points="${shoeLPts}" fill="${shoeFill}" stroke="${shoeStroke}" stroke-width="${shoeSW}" stroke-linejoin="round"/>
+        <polygon points="${shoeRPts}" fill="${shoeFill}" stroke="${shoeStroke}" stroke-width="${shoeSW}" stroke-linejoin="round"/>
+        <circle cx="141" cy="${yTop + 14}" r="9" fill="#A3242A"/>
+        <text x="141" y="${yTop + 18}" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">1</text>
+        <text x="176" y="${yTop + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A3242A">Shoe L</text>
+        <text x="334" y="${yTop + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A3242A">Shoe R</text>
+
+        <!-- Protrusion dimension callout on right of Shoe R -->
+        <line x1="382" y1="${yTop}" x2="382" y2="${yLand}" stroke="#A3242A" stroke-width="1.5"/>
+        <line x1="378" y1="${yTop}" x2="386" y2="${yTop}" stroke="#A3242A" stroke-width="1.4"/>
+        <line x1="378" y1="${yLand}" x2="386" y2="${yLand}" stroke="#A3242A" stroke-width="1.4"/>
+        <text x="392" y="146" text-anchor="start" font-size="11.5" font-weight="600" fill="#A3242A">+${state.protrude.toFixed(2)} mm</text>
+
+        <!-- Fixed lower-corner parameter callouts (guaranteed disjoint) -->
+        <text x="94" y="274" text-anchor="start" font-size="11.5" font-weight="600" fill="#A3242A">${state.angle}° rail</text>
+        <text x="406" y="274" text-anchor="end" font-size="11.5" font-weight="600" fill="#A3242A">${state.spring} N/m spring</text>
+      `;
+    } else {
+      genBody = `
+        <rect x="92" y="${yLand}" width="316" height="106" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <text x="250" y="242" text-anchor="middle" font-size="12" font-weight="600" fill="#6B6B6B">Gen 0 seed: rigid single-piece jaw (no moving shoes)</text>
+      `;
+    }
+
+    svg.innerHTML = `
+      <rect width="500" height="355" rx="12" fill="#FAFAFB"/>
+      <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+        <!-- Jaw B: Opposing steel anvil -->
+        <path d="${anvilPath}" fill="${anvilFill}" stroke="${anvilStroke}" stroke-width="${anvilSW}" stroke-linejoin="round"/>
+        <circle cx="84" cy="40" r="10" fill="#C25934"/>
+        <text x="84" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">2</text>
+        <text x="102" y="44" text-anchor="start" font-size="12.5" font-weight="600" fill="${isGen5 ? '#C25934' : '#1A1A1A'}">${isGen5 ? 'Jaw B · Grooved steel anvil' : 'Jaw B · Plain flat opposing jaw'}</text>
+
+        <!-- Crimson 1 mm needle cleanly between jaws -->
+        <rect x="74" y="99" width="320" height="13" rx="6.5" fill="#A3242A"/>
+        <text x="402" y="109" text-anchor="start" font-size="11.5" font-weight="700" fill="#A3242A">1 mm needle</text>
+
+        <!-- Jaw A housing frame + outer TPU pads (4) -->
+        <rect x="64" y="176" width="372" height="158" rx="10" fill="${frameFill}" stroke="${frameStroke}" stroke-width="${frameSW}"/>
+        <rect x="64" y="176" width="24" height="92" rx="4" fill="${tpuFill}" stroke="${frameStroke}" stroke-width="1.5"/>
+        <rect x="412" y="176" width="24" height="92" rx="4" fill="${tpuFill}" stroke="${frameStroke}" stroke-width="1.5"/>
+        <circle cx="170" cy="312" r="10" fill="#737373"/>
+        <text x="170" y="316" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">4</text>
+        <text x="188" y="316" text-anchor="start" font-size="12.5" font-weight="600" fill="#525252">Frame + TPU pad (fixed base)</text>
+
+        <!-- Gen-specific internals (rails + springs + shoes OR Gen 0 rigid block) -->
+        ${genBody}
+
+        <!-- Fixed central steel Land (3) -->
+        <rect x="216" y="${yLand}" width="68" height="62" rx="3" fill="${landFill}" stroke="${landStroke}" stroke-width="${landSW}"/>
+        <circle cx="250" cy="${yLand + 20}" r="9.5" fill="#525252"/>
+        <text x="250" y="${yLand + 24}" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">3</text>
+        <text x="250" y="${yLand + 47}" text-anchor="middle" font-size="12" font-weight="600" fill="#1A1A1A">Land</text>
+      </g>
+    `;
+  }
+
+  function syncUI() {
+    valAngle.textContent = `${state.angle}°`;
+    subAngle.textContent = `${state.angle}° sliding rail`;
+    valProtrude.textContent = `${state.protrude.toFixed(2)} mm`;
+    valSpring.textContent = `${state.spring} N/m`;
+    valGroove.textContent = `${state.groove.toFixed(2)} mm`;
+
+    const isGen5 = state.gen === 5;
+    gen5Btn.classList.toggle('active', isGen5);
+    gen0Btn.classList.toggle('active', !isGen5);
+    slidersWrap.classList.toggle('dimmed', !isGen5);
+    [angleEl, protrudeEl, springEl, grooveEl].forEach(inp => { inp.disabled = !isGen5; });
+
+    leafShoes.hidden = !isGen5;
+    anvilTitle.textContent = isGen5 ? 'Grooved steel anvil' : 'Plain flat opposing jaw';
+    anvilTag.hidden = !isGen5;
+    anvilMeta.textContent = isGen5 ? 'V-notch' : 'flat face';
+
+    const is2d = state.view === '2d';
+    view2dBtn.classList.toggle('active', is2d);
+    view3dBtn.classList.toggle('active', !is2d);
+    pane2d.hidden = !is2d;
+    pane3d.hidden = is2d;
+
+    if (!is2d) {
+      vizTitle.textContent = '3D cutaway photo (Gen 5 · 67/86)';
+    } else {
+      vizTitle.textContent = isGen5
+        ? 'Live parametric cross-section (Gen 5 · 67/86)'
+        : 'Gen 0 seed cross-section (F6 · rigid jaw)';
+    }
+
+    leaves.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.part === activePart());
+    });
+
+    renderSvg();
+    updateExplain();
+  }
+
+  angleEl.addEventListener('input', () => { state.angle = parseInt(angleEl.value, 10); state.lastSlider = 'angle'; syncUI(); });
+  protrudeEl.addEventListener('input', () => { state.protrude = parseFloat(protrudeEl.value); state.lastSlider = 'protrude'; syncUI(); });
+  springEl.addEventListener('input', () => { state.spring = parseInt(springEl.value, 10); state.lastSlider = 'spring'; syncUI(); });
+  grooveEl.addEventListener('input', () => { state.groove = parseFloat(grooveEl.value); state.lastSlider = 'groove'; syncUI(); });
+
+  resetBtn.addEventListener('click', () => {
+    state.gen = 5;
+    state.angle = 52;
+    state.protrude = 0.90;
+    state.spring = 780;
+    state.groove = 0.34;
+    state.pinnedPart = null;
+    state.lastSlider = null;
+    angleEl.value = '52';
+    protrudeEl.value = '0.90';
+    springEl.value = '780';
+    grooveEl.value = '0.34';
+    syncUI();
+  });
+
+  gen0Btn.addEventListener('click', () => { state.gen = 0; state.pinnedPart = null; syncUI(); });
+  gen5Btn.addEventListener('click', () => { state.gen = 5; syncUI(); });
+  view2dBtn.addEventListener('click', () => { state.view = '2d'; syncUI(); });
+  view3dBtn.addEventListener('click', () => { state.view = '3d'; syncUI(); });
+
+  leaves.forEach(btn => {
+    btn.addEventListener('mouseenter', () => { state.hoveredPart = btn.dataset.part; syncUI(); });
+    btn.addEventListener('mouseleave', () => { state.hoveredPart = null; syncUI(); });
+    btn.addEventListener('click', () => {
+      state.pinnedPart = state.pinnedPart === btn.dataset.part ? null : btn.dataset.part;
+      syncUI();
+    });
+  });
+
+  syncUI();
+})();
+
+/* ==================== Slides 8 & 10: Progressive 3D Animation Controls ==================== */
+(function initModelViewerAnimBars() {
+  document.querySelectorAll('.mv-wrap').forEach(wrap => {
+    const mv = wrap.querySelector('model-viewer');
+    const bar = wrap.querySelector('.mv-anim-bar');
+    const playBtn = wrap.querySelector('.mv-play-btn');
+    const scrub = wrap.querySelector('.mv-scrub');
+    if (!mv || !bar || !playBtn || !scrub) return;
+
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => {
+      bar.addEventListener(ev, e => e.stopPropagation());
+    });
+    bar.addEventListener('keydown', e => {
+      if (['ArrowLeft', 'ArrowRight', ' ', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) {
+        e.stopPropagation();
+      }
+    });
+
+    let rafId = null;
+    function syncScrub() {
+      if (!mv.paused && mv.duration > 0) {
+        scrub.value = String(Math.min(100, Math.max(0, (mv.currentTime / mv.duration) * 100)));
+        rafId = requestAnimationFrame(syncScrub);
+      } else {
+        rafId = null;
+      }
+    }
+
+    mv.addEventListener('load', () => {
+      const anims = mv.availableAnimations;
+      if (anims && anims.length > 0) {
+        bar.hidden = false;
+        mv.animationName = anims[0];
+        mv.play();
+        playBtn.textContent = '⏸ Pause';
+        if (!rafId) rafId = requestAnimationFrame(syncScrub);
+      } else {
+        bar.hidden = true;
+      }
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (mv.paused) {
+        mv.play();
+        playBtn.textContent = '⏸ Pause';
+        if (!rafId) rafId = requestAnimationFrame(syncScrub);
+      } else {
+        mv.pause();
+        playBtn.textContent = '▶ Play';
+      }
+    });
+
+    scrub.addEventListener('input', () => {
+      if (mv.duration > 0) {
+        mv.pause();
+        playBtn.textContent = '▶ Play';
+        mv.currentTime = (parseFloat(scrub.value) / 100) * mv.duration;
+      }
+    });
+  });
+})();
 
 addEventListener('hashchange', () => {
   const n = parseInt(location.hash.slice(1), 10);
