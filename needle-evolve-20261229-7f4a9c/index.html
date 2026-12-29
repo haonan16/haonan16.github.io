@@ -143,54 +143,123 @@ b {
 
 /* Slide 4: Code representation */
 .code-card {
-  width: 900px;
+  width: 820px;
   flex: none;
   background: #F8F9FA;
   border: 1px solid #E2E5EA;
   border-radius: 14px;
-  padding: 26px 28px;
+  padding: 24px 28px;
 }
 
-.code-file {
+.code-head {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 16px;
   color: var(--muted);
-  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #E5E7EB;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
 }
 
 .code-block {
-  border-left: 4px solid #D96B43;
-  padding-left: 16px;
+  border-left: 4px solid #C25934;
+  padding-left: 14px;
+  margin-bottom: 18px;
 }
 
 .code-block.struct {
-  border-left-color: var(--kw);
-  margin-top: 24px;
+  border-left-color: #A3242A;
+  margin-bottom: 0;
 }
 
 .code-tag {
-  font-size: 16px;
-  font-weight: 600;
-  color: #B8522E;
-  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #C25934;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .code-block.struct .code-tag {
-  color: var(--kw);
+  color: #A3242A;
 }
 
 .code-pre {
-  margin: 0;
+  margin: 6px 0 0;
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 19px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.52;
   color: var(--ink);
   white-space: pre;
   overflow: hidden;
 }
 
+.code-block.struct .code-pre {
+  font-size: 16.5px;
+  line-height: 1.50;
+}
+
 .code-pre .cm {
   color: var(--muted);
+}
+
+.pipe-bar {
+  margin-top: 28px;
+  padding: 14px 24px;
+  background: #F7F7F7;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 21px;
+  color: #1A1A1A;
+}
+
+/* Slide 6: 4-gate scoring cards */
+.gate-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  width: 100%;
+}
+
+.gate-card {
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  border-top: 6px solid #3A404A;
+  border-radius: 14px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gate-eyebrow {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.gate-title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.22;
+  color: #1A1A1A;
+  margin-bottom: 16px;
+}
+
+.gate-body {
+  font-size: 22px;
+  line-height: 1.48;
+  color: #1A1A1A;
+}
+
+.gate-stat {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 22px;
 }
 
 /* Slide 5: 3-stage evolution flow */
@@ -532,36 +601,102 @@ table.res tr.ours td {
 
 <!-- Slide 4: Act 3A Representation -->
 <section id="repr">
-  <h2>Representation: short <span class="kw">code</span> + 9 knobs</h2>
+  <h2>Representation: <span class="kw">parametric DSL</span> compiles to MuJoCo + STL</h2>
   <div class="main">
-    <div class="split" style="gap:52px">
+    <div class="split" style="justify-content:space-between; gap:68px">
       <div class="code-card">
-        <div class="code-file">g00005-m002 / genome/design.py (72 lines total)</div>
+        <div class="code-head">
+          <span>g00005-m002 / genome/design.py</span>
+          <span>72 lines → MJCF + STL</span>
+        </div>
         <div class="code-block">
-          <div class="code-tag">9 continuous knobs θ — tuned by CMA-ES</div>
+          <div class="code-tag">Continuous vector <span style="text-transform:none">θ</span> ∈ [0, 1]⁹ · CMA-ES (pycma)</div>
           <pre class="code-pre">shoe_angle      = d.param("shoe_angle",      52,   46,   54)   <span class="cm"># deg</span>
 shoe_projection = d.param("shoe_projection", 0.90, 0.82, 1.02) <span class="cm"># mm</span>
 shoe_spring     = d.param("shoe_spring",     780,  550,  800)  <span class="cm"># N/m</span>
 groove_depth    = d.param("groove_depth",    0.34, 0.24, 0.43) <span class="cm"># mm</span></pre>
         </div>
         <div class="code-block struct">
-          <div class="code-tag">Discrete structure — edited by LLM</div>
-          <pre class="code-pre">d.part("a", "shoe_left", "steel", [...], parent="frame",
-       joint="slide", axis=(-sin(52°), -cos(52°), 0),
-       spring=shoe_spring)
+          <div class="code-tag">Discrete topology &amp; joints · LLM code edits</div>
+          <pre class="code-pre"><span class="cm"># Jaw B: steel V-anvil (0.34 mm deep × 1.56 mm wide notch)</span>
+d.part("b", "anvil", "steel",
+       [prism(-7, 7, [..., (-groove_depth, 68), ...])])
+<span class="cm"># Jaw A: fixed center steel land + twin 52° sliding shoes</span>
+d.part("a", "land", "steel", [box(-0.8, 0.8, -5, 0, 66, 70)])
+d.part("a", "shoe_left", "steel",
+       [box(-5.15, -1.08, -4, shoe_projection, 66.25, 70)],
+       parent="frame", joint="slide",
+       axis=(-sin(52°), -cos(52°), 0), travel=1.59, spring=shoe_spring)
 d.contact("a.shoe_left", "b.anvil")</pre>
         </div>
       </div>
-      <div style="flex:1; min-width:0">
-        <img class="media-img" src="media/hero1_g00005_m002_cutaway_red.png" alt="Tip-up cutaway studio view of g00005-m002 showing frame, pad, grooved steel anvil, and twin 52-degree spring steel shoes" style="width:100%; max-height:450px; object-fit:contain; border-radius:10px">
-        <div style="font-size:20.5px; line-height:1.55; margin-top:20px; color:var(--muted)">
-          <p><b style="color:#1A1A1A">frame + pad</b> — 3D-printable PLA + soft TPU95A</p>
-          <p style="margin-top:6px"><b style="color:#1A1A1A">anvil + land</b> — grooved steel V-bed (0.34 mm groove)</p>
-          <p style="margin-top:6px"><b class="kw">shoe_left / shoe_right</b> — twin 52° shoes (2 per gripper · 4 across both hands)</p>
+      <div style="width:824px; flex:none">
+        <div style="position:relative; width:824px; height:463.5px; border-radius:12px; overflow:hidden; background:#F4F4F5; border:1px solid #E5E7EB">
+          <img src="media/hero1_g00005_m002_cutaway_red.png" alt="Annotated Gen 5 cutaway render" style="width:100%; height:100%; object-fit:cover; display:block">
+          <svg viewBox="0 0 1000 562.5" style="position:absolute; inset:0; width:100%; height:100%; display:block" role="img" aria-label="Precision callout overlay pointing to frame and pad, steel V-groove anvil with 0.34 mm groove depth, fixed center steel land, twin 52-degree spring steel sliding shoes, and curved 1 mm needle seated in the V-groove">
+            <defs>
+              <marker id="dot-red" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="7" markerHeight="7">
+                <circle cx="6" cy="6" r="4.5" fill="#A3242A" stroke="#FFFFFF" stroke-width="1.5"/>
+              </marker>
+              <marker id="dot-org" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="7" markerHeight="7">
+                <circle cx="6" cy="6" r="4.5" fill="#C25934" stroke="#FFFFFF" stroke-width="1.5"/>
+              </marker>
+              <marker id="dot-ink" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="7" markerHeight="7">
+                <circle cx="6" cy="6" r="4.5" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="1.5"/>
+              </marker>
+            </defs>
+            <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+              <!-- Leader lines (subtle white halo underneath for crisp contrast) -->
+              <g fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.72">
+                <polyline points="736,66 704,66 670,118"/>
+                <polyline points="736,216 690,216 655,224"/>
+                <polyline points="280,208 358,208 422,268"/>
+                <polyline points="298,328 366,328 416,348"/>
+                <polyline points="366,328 402,292 486,246"/>
+                <polyline points="736,480 650,480 532,374"/>
+              </g>
+              <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+                <polyline points="736,66 704,66 670,118" stroke="#1A1A1A" stroke-width="2.2" marker-end="url(#dot-ink)"/>
+                <polyline points="736,216 690,216 655,224" stroke="#C25934" stroke-width="2.4" marker-end="url(#dot-org)"/>
+                <polyline points="280,208 358,208 422,268" stroke="#1A1A1A" stroke-width="2.2" marker-end="url(#dot-ink)"/>
+                <polyline points="298,328 366,328 416,348" stroke="#A3242A" stroke-width="2.4" marker-end="url(#dot-red)"/>
+                <polyline points="366,328 402,292 486,246" stroke="#A3242A" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#dot-red)"/>
+                <polyline points="736,480 650,480 532,374" stroke="#A3242A" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#dot-red)"/>
+              </g>
+
+              <!-- Callout 1: frame + pad -->
+              <rect x="736" y="34" width="246" height="64" rx="8" fill="#FFFFFF" fill-opacity="0.94" stroke="#D1D5DB" stroke-width="1.4"/>
+              <text x="750" y="59" font-size="16" font-weight="600" fill="#1A1A1A">frame + pad</text>
+              <text x="750" y="83" font-size="13.5" fill="#6B6B6B">PLA housing + TPU95A pad</text>
+
+              <!-- Callout 2: anvil · V-groove -->
+              <rect x="736" y="172" width="246" height="80" rx="8" fill="#FFFFFF" fill-opacity="0.95" stroke="#C25934" stroke-width="1.8"/>
+              <text x="750" y="196" font-size="16" font-weight="600" fill="#C25934">anvil · V-groove</text>
+              <text x="750" y="218" font-size="13.5" fill="#1A1A1A">steel prism (1.56 mm wide)</text>
+              <text x="750" y="239" font-size="13" font-family="JetBrains Mono, ui-monospace, monospace" fill="#6B6B6B">groove_depth = 0.34 mm</text>
+
+              <!-- Callout 3: land (center stop) -->
+              <rect x="16" y="176" width="264" height="62" rx="8" fill="#FFFFFF" fill-opacity="0.94" stroke="#D1D5DB" stroke-width="1.4"/>
+              <text x="30" y="200" font-size="16" font-weight="600" fill="#1A1A1A">land (center stop)</text>
+              <text x="30" y="223" font-size="13.5" fill="#6B6B6B">fixed steel · recessed 0.90 mm</text>
+
+              <!-- Callout 4: shoe_left / shoe_right -->
+              <rect x="16" y="276" width="282" height="100" rx="8" fill="#FFFFFF" fill-opacity="0.95" stroke="#A3242A" stroke-width="1.8"/>
+              <text x="30" y="299" font-size="16" font-weight="600" fill="#A3242A">shoe_left / shoe_right</text>
+              <text x="30" y="320" font-size="13.5" fill="#1A1A1A">twin steel slides (2 / gripper)</text>
+              <text x="30" y="341" font-size="13.5" fill="#1A1A1A">52° rail · +0.90 mm · 780 N/m</text>
+              <text x="30" y="362" font-size="13.5" fill="#6B6B6B">retract on close, wedge on slip</text>
+
+              <!-- Callout 5: Curved needle (~1 mm) -->
+              <rect x="736" y="452" width="246" height="58" rx="8" fill="#FFFFFF" fill-opacity="0.94" stroke="#D1D5DB" stroke-width="1.4"/>
+              <text x="750" y="475" font-size="15.5" font-weight="600" fill="#A3242A">Curved needle (~1 mm)</text>
+              <text x="750" y="497" font-size="13.5" fill="#6B6B6B">seated inside V-groove</text>
+            </g>
+          </svg>
         </div>
       </div>
     </div>
-    <p style="text-align:center; font-size:25px; color:#6B6B6B; margin-top:26px">Because a finger is a 72-line parametric program — not a raw mesh — an LLM can edit mechanisms like code.</p>
+    <div class="pipe-bar"><b class="kw">72-line Python DSL</b> (parts + joints + 9 bounded params θ) &nbsp;→&nbsp; <b>CadQuery watertight STL + MuJoCo MJCF</b> &nbsp;→&nbsp; <b>ALOHA &amp; YAM 86-check sim</b></div>
   </div>
 </section>
 
@@ -697,7 +832,50 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 6: Act 3C 241-Design Evolutionary Tree -->
+<!-- Slide 6: Act 3C Scoring Gates -->
+<section id="scoring">
+  <h2>Scoring: what makes a <span class="kw">good</span> finger?</h2>
+  <div class="main">
+    <p style="font-size:25px; color:#6B6B6B; margin-bottom:40px; text-align:center">Not one hackable scalar reward — 4 strict pass/fail gates across ALOHA (72 mm) &amp; YAM (95 mm)</p>
+    <div class="gate-grid">
+      <div class="gate-card" style="border-top-color:#3A404A">
+        <div>
+          <p class="gate-eyebrow" style="color:#3A404A">GATE 1 · BUILD</p>
+          <p class="gate-title">Buildable &amp; printable</p>
+          <p class="gate-body">Compiles to watertight 3D-printable STL (PLA + TPU + steel), zero self-collision, fits ALOHA (72 mm) &amp; YAM (95 mm).</p>
+        </div>
+        <p class="gate-stat" style="color:#6B6B6B">Pruned 27 / 241 failed builds</p>
+      </div>
+      <div class="gate-card" style="border-top-color:#1A1A1A">
+        <div>
+          <p class="gate-eyebrow" style="color:#1A1A1A">GATE 2 · NEEDLE TASK</p>
+          <p class="gate-title">86 needle checks</p>
+          <p class="gate-body">Curved &amp; straight needles at 5 / 20 / 40 N across both arms (43 ALOHA + 43 YAM): pickup, torque push, &amp; two-hand handoff.</p>
+        </div>
+        <p class="gate-stat" style="color:#1A1A1A">Gen 5 leader: 67 / 86 passed</p>
+      </div>
+      <div class="gate-card" style="border-top-color:#A3242A">
+        <div>
+          <p class="gate-eyebrow" style="color:#A3242A">GATE 3 · ANTI-CHEAT</p>
+          <p class="gate-title">Physics &amp; load audit</p>
+          <p class="gate-body">Kills sim exploits &amp; dead parts — caught a <b>23,084 N</b> force spike &amp; <b>0 N</b> unloaded moving doors.</p>
+        </div>
+        <p class="gate-stat" style="color:#A3242A">Excluded 15 / 241 exploits</p>
+      </div>
+      <div class="gate-card" style="border-top-color:#C25934">
+        <div>
+          <p class="gate-eyebrow" style="color:#C25934">GATE 4 · GENERALITY</p>
+          <p class="gate-title">Everyday grasp (V21)</p>
+          <p class="gate-body">No specialization collapse — must match or beat stock on 80 lift, 21 affordance &amp; 3 fragile objects on both arms.</p>
+        </div>
+        <p class="gate-stat" style="color:#C25934">Gen 5 passed 6 / 6 gates</p>
+      </div>
+    </div>
+    <p style="margin-top:44px; text-align:center; font-size:24px; color:#6B6B6B">Only candidates surviving Gates 1–3 climb the archive — the <b>42 pruned or excluded designs</b> appear in faint gray on the lineage tree next.</p>
+  </div>
+</section>
+
+<!-- Slide 7: Act 3D 241-Design Evolutionary Tree -->
 <section id="lineage-tree">
   <h2>241 designs: <span class="kw">three independent lineages</span> emerge</h2>
   <div class="main">
@@ -1259,7 +1437,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 7: Act 4A Appearance -->
+<!-- Slide 8: Act 4A Appearance -->
 <section id="hero1-look">
   <h2>Design 1 (Gen 5): V-anvil + <span class="kw">twin 52° wedge shoes</span></h2>
   <div class="main">
@@ -1277,7 +1455,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 8: Act 4A Grasp & 2D Mechanism SVG -->
+<!-- Slide 9: Act 4A Grasp & 2D Mechanism SVG -->
 <section id="hero1-grasp">
   <h2>Design 1 grasps: ramps <span class="kw">resist slip</span></h2>
   <div class="main">
@@ -1400,7 +1578,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 9: Act 4B Appearance -->
+<!-- Slide 10: Act 4B Appearance -->
 <section id="hero2-look">
   <h2>Design 2 (Gen 3): <span class="kw">40° cross-slide</span></h2>
   <div class="main">
@@ -1418,7 +1596,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 10: Act 4B Grasp & 2D Mechanism SVG -->
+<!-- Slide 11: Act 4B Grasp & 2D Mechanism SVG -->
 <section id="hero2-grasp">
   <h2>Design 2 grasps: closing <span class="kw">pulls it tight</span></h2>
   <div class="main">
@@ -1495,9 +1673,9 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 11: Act 4C Versatility Showcase -->
+<!-- Slide 12: Act 4C Versatility Showcase -->
 <section id="versatility">
-  <h2>Beyond curved needles: <span class="kw">straight</span>, <span class="kw">everyday</span> &amp; <span class="kw">side</span> grasp</h2>
+  <h2>Same Gen 5 fingers: <span class="kw">straight</span>, <span class="kw">everyday</span> &amp; <span class="kw">side</span> grasp</h2>
   <div class="main">
     <div class="trio-row">
       <div class="trio-col">
@@ -1508,7 +1686,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
       <div class="trio-col">
         <video class="media-vid" src="media/hero1_g00005_m002_cup_clean.mp4" aria-label="Gen 5 g00005-m002 lifting the Slide-1 everyday cup with 0.013 mm slip" style="width:544px; height:360px; object-fit:contain" muted loop playsinline preload="auto"></video>
         <p class="trio-head">Everyday cup lift</p>
-        <p class="trio-sub">Same Slide-1 cup · 0.013 mm slip (nominal check)</p>
+        <p class="trio-sub">Same Gen 5 fingers on YAM mount · 0.013 mm slip (nominal check)</p>
       </div>
       <div class="trio-col">
         <video class="media-vid" src="media/hero1_g00005_m002_side_clean.mp4" aria-label="Gen 5 g00005-m002 performing a 0-degree horizontal side grasp on a wineglass with 0.007 mm slip" style="width:544px; height:360px; object-fit:contain" muted loop playsinline preload="auto"></video>
@@ -1520,7 +1698,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 12: Act 5 Clean Human Numbers & Honest Limits -->
+<!-- Slide 13: Act 5 Clean Human Numbers & Honest Limits -->
 <section id="results">
   <h2 style="font-size:49px">241 designs: needle failures drop <span class="kw">40 → 19</span>, everyday passes <span class="kw">6/6</span></h2>
   <div class="main">
@@ -1611,7 +1789,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 13: Closing Q&A -->
+<!-- Slide 14: Closing Q&A -->
 <section id="questions">
   <h2>Three questions for <span class="kw">you</span></h2>
   <div class="main">
@@ -1623,7 +1801,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 14: Backup All Metrics -->
+<!-- Slide 15: Backup All Metrics -->
 <section id="backup-table">
   <h2>Backup: all metrics <span class="kw">side by side</span></h2>
   <div class="main">
@@ -1747,7 +1925,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 15: Backup Gen 4 Studio Bonus -->
+<!-- Slide 16: Backup Gen 4 Studio Bonus -->
 <section id="backup-gen4">
   <h2>Backup: Gen 4 <span class="kw">paired sprung seats</span> (60/86)</h2>
   <div class="main">
@@ -1762,7 +1940,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 16: Backup Why Trust Early Sim Gains -->
+<!-- Slide 17: Backup Why Trust Early Sim Gains -->
 <section id="backup-rigor">
   <h2>Backup: why trust early sim <span class="kw">gains</span>?</h2>
   <div class="main">
