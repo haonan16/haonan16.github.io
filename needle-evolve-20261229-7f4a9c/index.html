@@ -1227,6 +1227,53 @@ model-viewer.viewer-3d {
   margin-top: 16px;
 }
 
+/* Slide 14: Why springs? */
+.ws-list {
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.ws-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 24px;
+  padding: 44px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ws-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--kw);
+  font-variant-numeric: tabular-nums;
+}
+
+.ws-title {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+}
+
+.ws-desc {
+  font-size: 27px;
+  line-height: 1.46;
+  color: var(--muted);
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+
+.ws-foot {
+  font-size: 21px;
+  line-height: 1.4;
+  color: var(--muted);
+  padding-top: 12px;
+}
+
 /* Slide 14: Next steps */
 .q-list {
   font-size: 36px;
@@ -2672,6 +2719,37 @@ table.res tr.ours td {
       </div>
     </div>
   </div>
+</section>
+
+<!-- Slide 14: Why springs? -->
+<section id="why-springs">
+  <h2>Why <span class="kw">springs</span>?</h2>
+  <div class="main">
+    <div class="ws-list">
+      <div class="ws-row">
+        <span class="ws-num">01</span>
+        <div>
+          <p class="ws-title">Hold two points of contact</p>
+          <p class="ws-desc">A rigid tip hits a curved needle at one spot—so it spins. Spring pads adjust to the curve to keep two points of contact, like car suspension.</p>
+        </div>
+      </div>
+      <div class="ws-row">
+        <span class="ws-num">02</span>
+        <div>
+          <p class="ws-title">Soften the touch</p>
+          <p class="ws-desc">Hard steel can flick a 1 mm needle away. Springs cushion the first contact.</p>
+        </div>
+      </div>
+      <div class="ws-row">
+        <span class="ws-num">03</span>
+        <div>
+          <p class="ws-title">Two modes, one motor</p>
+          <p class="ws-desc">Like reverse cat claws: pads stay out to pinch 1 mm needles, then push back flat so the outer fingers hold cups and tools.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="ws-foot">Next check: lock the springs rigid in simulation to confirm the springs—not just the shape—drive the gain.</p>
 </section>
 
 <!-- Slide 14: Closing Next Steps -->
