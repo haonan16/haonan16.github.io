@@ -234,6 +234,65 @@ b {
   text-align: center;
 }
 
+/* Slide 6: 241-node lineage tree right-side hero cards */
+.lin-stack {
+  width: 320px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lin-card {
+  background: #FAFAFA;
+  border: 1px solid #E6E6E6;
+  border-left: 5px solid var(--muted);
+  border-radius: 10px;
+  padding: 8px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lin-card.kw-card {
+  border-left-color: var(--kw);
+  background: #FDFBFA;
+}
+
+.lin-card.ink-card {
+  border-left-color: var(--ink);
+}
+
+.lin-card img {
+  display: block;
+  width: 280px;
+  height: 146px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border-radius: 4px;
+}
+
+.lin-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-top: 6px;
+  text-align: center;
+}
+
+.lin-card.kw-card .lin-title {
+  color: var(--kw);
+}
+
+.lin-sub {
+  font-size: 14.5px;
+  line-height: 1.25;
+  color: var(--muted);
+  margin-top: 2px;
+  text-align: center;
+}
+
 /* Slide 10: 3-column versatility showcase */
 .trio-row {
   display: flex;
@@ -461,13 +520,13 @@ table.res tr.ours td {
     <div class="split" style="gap:56px">
       <img class="media-img" src="media/task_suturing_studio_red.png" alt="Conceptual studio illustration of a crimson curved surgical needle and thread piercing a silicone pad with no gripper parts" style="width:1080px; height:608px; object-fit:contain; flex:none">
       <div class="tldr">
-        <p class="t">Two opposing demands:</p>
-        <p><b>~1 mm wire</b> — flat table pickup &amp; two-hand handoff.</p>
-        <p style="margin-top:26px"><b>Off-axis torque</b> (τ = r × F) — twists needle inside flat pads.</p>
-        <p style="margin-top:34px; font-size:24px; color:var(--muted)">Manual V-grooves: 19/72 straight pickups (10/12 failed on ALOHA 5 N).</p>
+        <p class="t">Why suturing is hard:</p>
+        <p><b>Tiny to pick up</b><br>Lift a 1 mm needle off a flat table and pass it hand to hand.</p>
+        <p style="margin-top:26px"><b>Hard to push through</b><br>Driving a curved tip into tissue tries to spin it right out of flat fingers.</p>
+        <p style="margin-top:30px; font-size:24px; color:var(--muted)"><b>Hard to hand-fix:</b> a manual V-groove breaks 10/12 straight pickups.</p>
       </div>
     </div>
-    <p class="cap" style="margin-top:28px">Conceptual task illustration · zero gripper parts</p>
+    <p class="cap" style="margin-top:28px">The task itself — before designing any gripper</p>
   </div>
 </section>
 
@@ -510,7 +569,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
 <section id="evolve">
   <h2>Evolution: LLM edits <span class="kw">structure</span>, CMA-ES tunes <span class="kw">mm</span></h2>
   <div class="main">
-    <p style="font-size:23px; color:#6B6B6B; margin-bottom:28px; text-align:center">Same 1-motor gripper · start from 17 simple finger programs (incl. GET) · 239 designs evaluated across Gen 0 → 5</p>
+    <p style="font-size:23px; color:#6B6B6B; margin-bottom:28px; text-align:center">Same 1-motor gripper · start from 17 simple finger programs (incl. GET) · 241 designs evaluated across Gen 0 → 5</p>
 
     <div class="evo-grid">
       <!-- Col 1: Gen 0 Ancestor -->
@@ -638,7 +697,569 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 6: Act 4A Appearance -->
+<!-- Slide 6: Act 3C 241-Design Evolutionary Tree -->
+<section id="lineage-tree">
+  <h2>241 designs: <span class="kw">three independent lineages</span> emerge</h2>
+  <div class="main">
+    <div class="split" style="gap:36px; justify-content:center">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 680" style="width:1320px; height:680px; flex:none; display:block" role="img" aria-label="241-design evolutionary lineage tree across Generations 0 to 5 showing three independent winning lineages from distinct Gen 0 seeds: F6 to Gen 5 Design 1 (67/86), F13 to Gen 3 Design 2 (55/86), and F10 to Gen 4 Backup (60/86), with 42 pruned or excluded designs in faint gray">
+        <defs>
+          <marker id="lt-arr-kw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A3242A"/></marker>
+          <marker id="lt-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1A1A1A"/></marker>
+          <marker id="lt-arr-sl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6B6B6B"/></marker>
+        </defs>
+        <rect width="1320" height="680" fill="#FFFFFF"/>
+        <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+          <!-- Generation column hairlines & headers -->
+          <line x1="194" y1="48" x2="194" y2="664" stroke="#EFEFEF" stroke-width="1.2"/>
+          <line x1="405" y1="48" x2="405" y2="664" stroke="#EFEFEF" stroke-width="1.2"/>
+          <line x1="615" y1="48" x2="615" y2="664" stroke="#EFEFEF" stroke-width="1.2"/>
+          <line x1="825" y1="48" x2="825" y2="664" stroke="#EFEFEF" stroke-width="1.2"/>
+          <line x1="1035" y1="48" x2="1035" y2="664" stroke="#EFEFEF" stroke-width="1.2"/>
+          <line x1="12" y1="48" x2="1248" y2="48" stroke="#EFEFEF" stroke-width="1.2"/>
+          <text x="96" y="32" text-anchor="middle" font-size="18" font-weight="400" fill="#6B6B6B">Gen 0 (17)</text>
+          <text x="300" y="32" text-anchor="middle" font-size="18" font-weight="400" fill="#6B6B6B">Gen 1 (56)</text>
+          <text x="510" y="32" text-anchor="middle" font-size="18" font-weight="400" fill="#6B6B6B">Gen 2 (56)</text>
+          <text x="720" y="32" text-anchor="middle" font-size="18" font-weight="400" fill="#6B6B6B">Gen 3 (48)</text>
+          <text x="930" y="32" text-anchor="middle" font-size="18" font-weight="400" fill="#6B6B6B">Gen 4 (40)</text>
+          <text x="1140" y="32" text-anchor="middle" font-size="18" font-weight="600" fill="#A3242A">Gen 5 (24)</text>
+          <!-- Excluded / pruned background edges -->
+          <g fill="none" stroke="#D8DCE2" stroke-width="0.9" opacity="0.5">
+            <path d="M 96.0 74.0 C 267.9 74.0, 306.1 121.9, 478.0 121.9"/>
+            <path d="M 96.0 145.5 C 267.9 145.5, 306.1 121.9, 478.0 121.9"/>
+            <path d="M 96.0 145.5 C 173.4 145.5, 190.6 344.4, 268.0 344.4"/>
+            <path d="M 96.0 548.0 C 173.4 548.0, 190.6 344.4, 268.0 344.4"/>
+            <path d="M 96.0 181.2 C 173.4 181.2, 190.6 179.2, 268.0 179.2"/>
+            <path d="M 96.0 522.0 C 267.9 522.0, 306.1 524.0, 478.0 524.0"/>
+            <path d="M 268.0 110.0 C 298.6 110.0, 305.4 131.2, 336.0 131.2"/>
+            <path d="M 96.0 467.2 C 362.4 467.2, 421.6 458.0, 688.0 458.0"/>
+            <path d="M 268.0 468.4 C 298.6 468.4, 305.4 462.9, 336.0 462.9"/>
+            <path d="M 268.0 468.4 C 298.6 468.4, 305.4 473.5, 336.0 473.5"/>
+            <path d="M 268.0 572.0 C 298.6 572.0, 305.4 603.8, 336.0 603.8"/>
+            <path d="M 268.0 572.0 C 298.6 572.0, 305.4 614.4, 336.0 614.4"/>
+            <path d="M 268.0 110.0 C 298.6 110.0, 305.4 141.8, 336.0 141.8"/>
+            <path d="M 268.0 468.4 C 298.6 468.4, 305.4 484.1, 336.0 484.1"/>
+            <path d="M 268.0 468.4 C 298.6 468.4, 305.4 494.7, 336.0 494.7"/>
+            <path d="M 268.0 468.4 C 298.6 468.4, 305.4 505.3, 336.0 505.3"/>
+            <path d="M 268.0 110.0 C 298.6 110.0, 305.4 152.4, 336.0 152.4"/>
+            <path d="M 478.0 576.8 C 508.6 576.8, 515.4 560.6, 546.0 560.6"/>
+            <path d="M 478.0 576.8 C 508.6 576.8, 515.4 571.2, 546.0 571.2"/>
+            <path d="M 268.0 293.4 C 298.6 293.4, 305.4 406.8, 336.0 406.8"/>
+            <path d="M 478.0 432.3 C 508.6 432.3, 515.4 487.4, 546.0 487.4"/>
+            <path d="M 478.0 576.8 C 508.6 576.8, 515.4 581.8, 546.0 581.8"/>
+            <path d="M 478.0 576.8 C 508.6 576.8, 515.4 592.4, 546.0 592.4"/>
+            <path d="M 478.0 576.8 C 508.6 576.8, 515.4 613.6, 546.0 613.6"/>
+            <path d="M 478.0 576.8 C 508.6 576.8, 515.4 603.0, 546.0 603.0"/>
+            <path d="M 96.0 314.0 C 362.4 314.0, 421.6 490.0, 688.0 490.0"/>
+            <path d="M 96.0 646.0 C 362.4 646.0, 421.6 490.0, 688.0 490.0"/>
+            <path d="M 688.0 215.4 C 718.6 215.4, 725.4 330.2, 756.0 330.2"/>
+            <path d="M 96.0 288.0 C 362.4 288.0, 421.6 287.2, 688.0 287.2"/>
+            <path d="M 688.0 396.1 C 718.6 396.1, 725.4 486.4, 756.0 486.4"/>
+            <path d="M 688.0 215.4 C 718.6 215.4, 725.4 342.4, 756.0 342.4"/>
+            <path d="M 688.0 215.4 C 718.6 215.4, 725.4 354.6, 756.0 354.6"/>
+            <path d="M 336.0 593.2 C 588.9 593.2, 645.1 670.0, 898.0 670.0"/>
+            <path d="M 336.0 593.2 C 588.9 593.2, 645.1 638.0, 898.0 638.0"/>
+            <path d="M 336.0 131.2 C 588.9 131.2, 645.1 128.4, 898.0 128.4"/>
+            <path d="M 336.0 550.8 C 588.9 550.8, 645.1 313.9, 898.0 313.9"/>
+            <path d="M 336.0 99.4 C 588.9 99.4, 645.1 313.9, 898.0 313.9"/>
+            <path d="M 898.0 606.0 C 928.6 606.0, 935.4 584.3, 966.0 584.3"/>
+            <path d="M 898.0 606.0 C 928.6 606.0, 935.4 608.7, 966.0 608.7"/>
+            <path d="M 898.0 606.0 C 928.6 606.0, 935.4 620.9, 966.0 620.9"/>
+            <path d="M 898.0 606.0 C 928.6 606.0, 935.4 633.1, 966.0 633.1"/>
+            <path d="M 898.0 606.0 C 928.6 606.0, 935.4 645.3, 966.0 645.3"/>
+            <path d="M 1108.0 269.7 C 1138.6 269.7, 1145.4 287.0, 1176.0 287.0"/>
+            <path d="M 1108.0 365.7 C 1138.6 365.7, 1145.4 383.0, 1176.0 383.0"/>
+            <path d="M 1108.0 82.0 C 1138.6 82.0, 1145.4 98.4, 1176.0 98.4"/>
+            <path d="M 1108.0 82.0 C 1138.6 82.0, 1145.4 122.8, 1176.0 122.8"/>
+          </g>
+          <!-- Valid explored background edges -->
+          <g fill="none" stroke="#B6BEC9" stroke-width="1.15" opacity="0.65">
+            <path d="M 96.0 252.8 C 173.4 252.8, 190.6 229.4, 268.0 229.4"/>
+            <path d="M 96.0 252.8 C 173.4 252.8, 190.6 261.4, 268.0 261.4"/>
+            <path d="M 96.0 467.2 C 173.4 467.2, 190.6 468.4, 268.0 468.4"/>
+            <path d="M 96.0 574.0 C 267.9 574.0, 306.1 576.8, 478.0 576.8"/>
+            <path d="M 96.0 288.0 C 267.9 288.0, 306.1 284.4, 478.0 284.4"/>
+            <path d="M 96.0 108.0 C 267.9 108.0, 306.1 89.9, 478.0 89.9"/>
+            <path d="M 268.0 229.4 C 298.6 229.4, 305.4 173.6, 336.0 173.6"/>
+            <path d="M 268.0 229.4 C 298.6 229.4, 305.4 184.2, 336.0 184.2"/>
+            <path d="M 268.0 229.4 C 298.6 229.4, 305.4 163.0, 336.0 163.0"/>
+            <path d="M 268.0 229.4 C 298.6 229.4, 305.4 194.8, 336.0 194.8"/>
+            <path d="M 96.0 288.0 C 173.4 288.0, 190.6 293.4, 268.0 293.4"/>
+            <path d="M 96.0 314.0 C 267.9 314.0, 306.1 316.4, 478.0 316.4"/>
+            <path d="M 96.0 431.5 C 267.9 431.5, 306.1 432.3, 478.0 432.3"/>
+            <path d="M 96.0 252.8 C 267.9 252.8, 306.1 251.6, 478.0 251.6"/>
+            <path d="M 96.0 217.0 C 362.4 217.0, 421.6 215.4, 688.0 215.4"/>
+            <path d="M 268.0 261.4 C 298.6 261.4, 305.4 247.8, 336.0 247.8"/>
+            <path d="M 268.0 110.0 C 298.6 110.0, 305.4 120.6, 336.0 120.6"/>
+            <path d="M 268.0 261.4 C 298.6 261.4, 305.4 269.0, 336.0 269.0"/>
+            <path d="M 268.0 110.0 C 298.6 110.0, 305.4 78.2, 336.0 78.2"/>
+            <path d="M 268.0 261.4 C 298.6 261.4, 305.4 300.8, 336.0 300.8"/>
+            <path d="M 268.0 261.4 C 298.6 261.4, 305.4 205.4, 336.0 205.4"/>
+            <path d="M 268.0 229.4 C 298.6 229.4, 305.4 216.0, 336.0 216.0"/>
+            <path d="M 268.0 229.4 C 298.6 229.4, 305.4 237.2, 336.0 237.2"/>
+            <path d="M 268.0 110.0 C 298.6 110.0, 305.4 99.4, 336.0 99.4"/>
+            <path d="M 268.0 229.4 C 298.6 229.4, 305.4 258.4, 336.0 258.4"/>
+            <path d="M 268.0 229.4 C 298.6 229.4, 305.4 290.2, 336.0 290.2"/>
+            <path d="M 268.0 468.4 C 298.6 468.4, 305.4 441.7, 336.0 441.7"/>
+            <path d="M 268.0 468.4 C 298.6 468.4, 305.4 452.3, 336.0 452.3"/>
+            <path d="M 268.0 293.4 C 298.6 293.4, 305.4 375.0, 336.0 375.0"/>
+            <path d="M 268.0 293.4 C 298.6 293.4, 305.4 385.6, 336.0 385.6"/>
+            <path d="M 268.0 293.4 C 298.6 293.4, 305.4 396.2, 336.0 396.2"/>
+            <path d="M 268.0 293.4 C 298.6 293.4, 305.4 311.4, 336.0 311.4"/>
+            <path d="M 268.0 261.4 C 298.6 261.4, 305.4 343.2, 336.0 343.2"/>
+            <path d="M 268.0 261.4 C 298.6 261.4, 305.4 322.0, 336.0 322.0"/>
+            <path d="M 268.0 261.4 C 298.6 261.4, 305.4 364.4, 336.0 364.4"/>
+            <path d="M 268.0 261.4 C 298.6 261.4, 305.4 226.6, 336.0 226.6"/>
+            <path d="M 268.0 572.0 C 298.6 572.0, 305.4 582.6, 336.0 582.6"/>
+            <path d="M 478.0 576.8 C 508.6 576.8, 515.4 539.4, 546.0 539.4"/>
+            <path d="M 268.0 468.4 C 298.6 468.4, 305.4 431.1, 336.0 431.1"/>
+            <path d="M 268.0 110.0 C 298.6 110.0, 305.4 88.8, 336.0 88.8"/>
+            <path d="M 268.0 293.4 C 298.6 293.4, 305.4 332.6, 336.0 332.6"/>
+            <path d="M 268.0 293.4 C 298.6 293.4, 305.4 353.8, 336.0 353.8"/>
+            <path d="M 478.0 284.4 C 508.6 284.4, 515.4 201.2, 546.0 201.2"/>
+            <path d="M 268.0 293.4 C 298.6 293.4, 305.4 279.6, 336.0 279.6"/>
+            <path d="M 478.0 284.4 C 508.6 284.4, 515.4 222.4, 546.0 222.4"/>
+            <path d="M 478.0 576.8 C 508.6 576.8, 515.4 550.0, 546.0 550.0"/>
+            <path d="M 478.0 284.4 C 508.6 284.4, 515.4 243.6, 546.0 243.6"/>
+            <path d="M 478.0 284.4 C 508.6 284.4, 515.4 264.8, 546.0 264.8"/>
+            <path d="M 268.0 572.0 C 298.6 572.0, 305.4 540.2, 336.0 540.2"/>
+            <path d="M 268.0 572.0 C 298.6 572.0, 305.4 593.2, 336.0 593.2"/>
+            <path d="M 478.0 89.9 C 508.6 89.9, 515.4 74.0, 546.0 74.0"/>
+            <path d="M 268.0 572.0 C 298.6 572.0, 305.4 550.8, 336.0 550.8"/>
+            <path d="M 268.0 572.0 C 298.6 572.0, 305.4 561.4, 336.0 561.4"/>
+            <path d="M 478.0 89.9 C 508.6 89.9, 515.4 84.6, 546.0 84.6"/>
+            <path d="M 478.0 89.9 C 508.6 89.9, 515.4 95.2, 546.0 95.2"/>
+            <path d="M 478.0 89.9 C 508.6 89.9, 515.4 105.8, 546.0 105.8"/>
+            <path d="M 478.0 316.4 C 508.6 316.4, 515.4 392.0, 546.0 392.0"/>
+            <path d="M 478.0 432.3 C 508.6 432.3, 515.4 445.0, 546.0 445.0"/>
+            <path d="M 478.0 316.4 C 508.6 316.4, 515.4 275.4, 546.0 275.4"/>
+            <path d="M 478.0 316.4 C 508.6 316.4, 515.4 307.2, 546.0 307.2"/>
+            <path d="M 478.0 316.4 C 508.6 316.4, 515.4 328.4, 546.0 328.4"/>
+            <path d="M 478.0 432.3 C 508.6 432.3, 515.4 413.2, 546.0 413.2"/>
+            <path d="M 478.0 432.3 C 508.6 432.3, 515.4 455.6, 546.0 455.6"/>
+            <path d="M 478.0 251.6 C 508.6 251.6, 515.4 169.4, 546.0 169.4"/>
+            <path d="M 478.0 251.6 C 508.6 251.6, 515.4 211.8, 546.0 211.8"/>
+            <path d="M 478.0 251.6 C 508.6 251.6, 515.4 158.8, 546.0 158.8"/>
+            <path d="M 478.0 251.6 C 508.6 251.6, 515.4 286.0, 546.0 286.0"/>
+            <path d="M 478.0 284.4 C 508.6 284.4, 515.4 296.6, 546.0 296.6"/>
+            <path d="M 478.0 284.4 C 508.6 284.4, 515.4 317.8, 546.0 317.8"/>
+            <path d="M 478.0 284.4 C 508.6 284.4, 515.4 339.0, 546.0 339.0"/>
+            <path d="M 478.0 284.4 C 508.6 284.4, 515.4 360.2, 546.0 360.2"/>
+            <path d="M 478.0 89.9 C 508.6 89.9, 515.4 116.4, 546.0 116.4"/>
+            <path d="M 478.0 89.9 C 508.6 89.9, 515.4 127.0, 546.0 127.0"/>
+            <path d="M 478.0 89.9 C 508.6 89.9, 515.4 137.6, 546.0 137.6"/>
+            <path d="M 478.0 89.9 C 508.6 89.9, 515.4 148.2, 546.0 148.2"/>
+            <path d="M 478.0 316.4 C 508.6 316.4, 515.4 349.6, 546.0 349.6"/>
+            <path d="M 478.0 316.4 C 508.6 316.4, 515.4 370.8, 546.0 370.8"/>
+            <path d="M 478.0 432.3 C 508.6 432.3, 515.4 466.2, 546.0 466.2"/>
+            <path d="M 478.0 316.4 C 508.6 316.4, 515.4 381.4, 546.0 381.4"/>
+            <path d="M 478.0 432.3 C 508.6 432.3, 515.4 423.8, 546.0 423.8"/>
+            <path d="M 478.0 316.4 C 508.6 316.4, 515.4 402.6, 546.0 402.6"/>
+            <path d="M 478.0 432.3 C 508.6 432.3, 515.4 434.4, 546.0 434.4"/>
+            <path d="M 478.0 432.3 C 508.6 432.3, 515.4 476.8, 546.0 476.8"/>
+            <path d="M 96.0 395.8 C 362.4 395.8, 421.6 396.1, 688.0 396.1"/>
+            <path d="M 478.0 251.6 C 508.6 251.6, 515.4 180.0, 546.0 180.0"/>
+            <path d="M 478.0 251.6 C 508.6 251.6, 515.4 233.0, 546.0 233.0"/>
+            <path d="M 478.0 251.6 C 508.6 251.6, 515.4 254.2, 546.0 254.2"/>
+            <path d="M 478.0 251.6 C 508.6 251.6, 515.4 190.6, 546.0 190.6"/>
+            <path d="M 688.0 396.1 C 718.6 396.1, 725.4 376.6, 756.0 376.6"/>
+            <path d="M 688.0 215.4 C 718.6 215.4, 725.4 208.2, 756.0 208.2"/>
+            <path d="M 688.0 215.4 C 718.6 215.4, 725.4 244.8, 756.0 244.8"/>
+            <path d="M 688.0 215.4 C 718.6 215.4, 725.4 293.6, 756.0 293.6"/>
+            <path d="M 688.0 396.1 C 718.6 396.1, 725.4 401.0, 756.0 401.0"/>
+            <path d="M 688.0 396.1 C 718.6 396.1, 725.4 425.4, 756.0 425.4"/>
+            <path d="M 96.0 145.5 C 362.4 145.5, 421.6 143.1, 688.0 143.1"/>
+            <path d="M 96.0 181.2 C 362.4 181.2, 421.6 179.2, 688.0 179.2"/>
+            <path d="M 688.0 396.1 C 718.6 396.1, 725.4 437.6, 756.0 437.6"/>
+            <path d="M 688.0 396.1 C 718.6 396.1, 725.4 449.8, 756.0 449.8"/>
+            <path d="M 688.0 396.1 C 718.6 396.1, 725.4 462.0, 756.0 462.0"/>
+            <path d="M 688.0 396.1 C 718.6 396.1, 725.4 474.2, 756.0 474.2"/>
+            <path d="M 688.0 215.4 C 718.6 215.4, 725.4 269.2, 756.0 269.2"/>
+            <path d="M 688.0 215.4 C 718.6 215.4, 725.4 318.0, 756.0 318.0"/>
+            <path d="M 688.0 143.1 C 718.6 143.1, 725.4 74.0, 756.0 74.0"/>
+            <path d="M 688.0 143.1 C 718.6 143.1, 725.4 86.2, 756.0 86.2"/>
+            <path d="M 688.0 143.1 C 718.6 143.1, 725.4 98.4, 756.0 98.4"/>
+            <path d="M 688.0 143.1 C 718.6 143.1, 725.4 110.6, 756.0 110.6"/>
+            <path d="M 688.0 340.0 C 718.6 340.0, 725.4 366.8, 756.0 366.8"/>
+            <path d="M 688.0 340.0 C 718.6 340.0, 725.4 388.8, 756.0 388.8"/>
+            <path d="M 688.0 340.0 C 718.6 340.0, 725.4 379.0, 756.0 379.0"/>
+            <path d="M 688.0 179.2 C 718.6 179.2, 725.4 171.6, 756.0 171.6"/>
+            <path d="M 688.0 179.2 C 718.6 179.2, 725.4 196.0, 756.0 196.0"/>
+            <path d="M 336.0 332.6 C 588.9 332.6, 645.1 345.9, 898.0 345.9"/>
+            <path d="M 688.0 179.2 C 718.6 179.2, 725.4 232.6, 756.0 232.6"/>
+            <path d="M 688.0 179.2 C 718.6 179.2, 725.4 257.0, 756.0 257.0"/>
+            <path d="M 688.0 143.1 C 718.6 143.1, 725.4 159.4, 756.0 159.4"/>
+            <path d="M 688.0 143.1 C 718.6 143.1, 725.4 135.0, 756.0 135.0"/>
+            <path d="M 336.0 396.2 C 588.9 396.2, 645.1 395.4, 898.0 395.4"/>
+            <path d="M 688.0 143.1 C 718.6 143.1, 725.4 183.8, 756.0 183.8"/>
+            <path d="M 688.0 143.1 C 718.6 143.1, 725.4 220.4, 756.0 220.4"/>
+            <path d="M 688.0 340.0 C 718.6 340.0, 725.4 391.2, 756.0 391.2"/>
+            <path d="M 688.0 340.0 C 718.6 340.0, 725.4 413.2, 756.0 413.2"/>
+            <path d="M 688.0 340.0 C 718.6 340.0, 725.4 352.2, 756.0 352.2"/>
+            <path d="M 688.0 340.0 C 718.6 340.0, 725.4 364.4, 756.0 364.4"/>
+            <path d="M 268.0 572.0 C 551.5 572.0, 614.5 606.0, 898.0 606.0"/>
+            <path d="M 898.0 345.9 C 928.6 345.9, 935.4 324.3, 966.0 324.3"/>
+            <path d="M 688.0 179.2 C 718.6 179.2, 725.4 122.8, 756.0 122.8"/>
+            <path d="M 688.0 179.2 C 718.6 179.2, 725.4 305.8, 756.0 305.8"/>
+            <path d="M 898.0 345.9 C 928.6 345.9, 935.4 251.1, 966.0 251.1"/>
+            <path d="M 688.0 179.2 C 718.6 179.2, 725.4 281.4, 756.0 281.4"/>
+            <path d="M 898.0 345.9 C 928.6 345.9, 935.4 348.7, 966.0 348.7"/>
+            <path d="M 688.0 179.2 C 718.6 179.2, 725.4 147.2, 756.0 147.2"/>
+            <path d="M 898.0 395.4 C 928.6 395.4, 935.4 312.1, 966.0 312.1"/>
+            <path d="M 898.0 395.4 C 928.6 395.4, 935.4 336.5, 966.0 336.5"/>
+            <path d="M 898.0 395.4 C 928.6 395.4, 935.4 360.9, 966.0 360.9"/>
+            <path d="M 898.0 395.4 C 928.6 395.4, 935.4 385.3, 966.0 385.3"/>
+            <path d="M 898.0 345.9 C 928.6 345.9, 935.4 263.3, 966.0 263.3"/>
+            <path d="M 898.0 574.0 C 928.6 574.0, 935.4 523.3, 966.0 523.3"/>
+            <path d="M 898.0 574.0 C 928.6 574.0, 935.4 462.3, 966.0 462.3"/>
+            <path d="M 898.0 574.0 C 928.6 574.0, 935.4 474.5, 966.0 474.5"/>
+            <path d="M 898.0 574.0 C 928.6 574.0, 935.4 547.7, 966.0 547.7"/>
+            <path d="M 898.0 606.0 C 928.6 606.0, 935.4 511.1, 966.0 511.1"/>
+            <path d="M 898.0 395.4 C 928.6 395.4, 935.4 397.5, 966.0 397.5"/>
+            <path d="M 898.0 395.4 C 928.6 395.4, 935.4 409.7, 966.0 409.7"/>
+            <path d="M 898.0 395.4 C 928.6 395.4, 935.4 421.9, 966.0 421.9"/>
+            <path d="M 898.0 395.4 C 928.6 395.4, 935.4 434.1, 966.0 434.1"/>
+            <path d="M 898.0 606.0 C 928.6 606.0, 935.4 559.9, 966.0 559.9"/>
+            <path d="M 756.0 340.0 C 914.4 340.0, 949.6 269.7, 1108.0 269.7"/>
+            <path d="M 898.0 345.9 C 928.6 345.9, 935.4 275.5, 966.0 275.5"/>
+            <path d="M 898.0 345.9 C 928.6 345.9, 935.4 287.7, 966.0 287.7"/>
+            <path d="M 898.0 345.9 C 928.6 345.9, 935.4 299.9, 966.0 299.9"/>
+            <path d="M 898.0 345.9 C 928.6 345.9, 935.4 373.1, 966.0 373.1"/>
+            <path d="M 756.0 366.8 C 914.4 366.8, 949.6 365.7, 1108.0 365.7"/>
+            <path d="M 898.0 574.0 C 928.6 574.0, 935.4 486.7, 966.0 486.7"/>
+            <path d="M 898.0 574.0 C 928.6 574.0, 935.4 572.1, 966.0 572.1"/>
+            <path d="M 898.0 574.0 C 928.6 574.0, 935.4 596.5, 966.0 596.5"/>
+            <path d="M 898.0 574.0 C 928.6 574.0, 935.4 498.9, 966.0 498.9"/>
+            <path d="M 898.0 606.0 C 928.6 606.0, 935.4 535.5, 966.0 535.5"/>
+            <path d="M 268.0 110.0 C 646.0 110.0, 730.0 82.0, 1108.0 82.0"/>
+            <path d="M 756.0 364.4 C 914.4 364.4, 949.6 333.7, 1108.0 333.7"/>
+            <path d="M 756.0 340.0 C 914.4 340.0, 949.6 333.7, 1108.0 333.7"/>
+            <path d="M 756.0 379.0 C 914.4 379.0, 949.6 397.7, 1108.0 397.7"/>
+            <path d="M 756.0 340.0 C 914.4 340.0, 949.6 301.7, 1108.0 301.7"/>
+            <path d="M 1108.0 269.7 C 1138.6 269.7, 1145.4 274.8, 1176.0 274.8"/>
+            <path d="M 1108.0 269.7 C 1138.6 269.7, 1145.4 262.6, 1176.0 262.6"/>
+            <path d="M 1108.0 269.7 C 1138.6 269.7, 1145.4 250.4, 1176.0 250.4"/>
+            <path d="M 336.0 582.6 C 683.4 582.6, 760.6 585.4, 1108.0 585.4"/>
+            <path d="M 1108.0 365.7 C 1138.6 365.7, 1145.4 370.8, 1176.0 370.8"/>
+            <path d="M 1108.0 365.7 C 1138.6 365.7, 1145.4 346.4, 1176.0 346.4"/>
+            <path d="M 1108.0 365.7 C 1138.6 365.7, 1145.4 358.6, 1176.0 358.6"/>
+            <path d="M 1108.0 108.0 C 1138.6 108.0, 1145.4 147.2, 1176.0 147.2"/>
+            <path d="M 1108.0 108.0 C 1138.6 108.0, 1145.4 110.6, 1176.0 110.6"/>
+            <path d="M 1108.0 108.0 C 1138.6 108.0, 1145.4 159.4, 1176.0 159.4"/>
+            <path d="M 1108.0 108.0 C 1138.6 108.0, 1145.4 135.0, 1176.0 135.0"/>
+            <path d="M 1108.0 82.0 C 1138.6 82.0, 1145.4 86.2, 1176.0 86.2"/>
+            <path d="M 1108.0 82.0 C 1138.6 82.0, 1145.4 74.0, 1176.0 74.0"/>
+          </g>
+          <!-- Pruned / excluded nodes (42) -->
+          <g fill="#D8DCE2" opacity="0.72">
+            <circle cx="478.0" cy="121.9" r="2.4"/>
+            <circle cx="268.0" cy="344.4" r="2.4"/>
+            <circle cx="268.0" cy="179.2" r="2.4"/>
+            <circle cx="478.0" cy="524.0" r="2.4"/>
+            <circle cx="336.0" cy="131.2" r="2.4"/>
+            <circle cx="688.0" cy="458.0" r="2.4"/>
+            <circle cx="336.0" cy="462.9" r="2.4"/>
+            <circle cx="336.0" cy="473.5" r="2.4"/>
+            <circle cx="336.0" cy="603.8" r="2.4"/>
+            <circle cx="336.0" cy="614.4" r="2.4"/>
+            <circle cx="336.0" cy="141.8" r="2.4"/>
+            <circle cx="336.0" cy="484.1" r="2.4"/>
+            <circle cx="336.0" cy="494.7" r="2.4"/>
+            <circle cx="336.0" cy="505.3" r="2.4"/>
+            <circle cx="336.0" cy="152.4" r="2.4"/>
+            <circle cx="546.0" cy="560.6" r="2.4"/>
+            <circle cx="546.0" cy="571.2" r="2.4"/>
+            <circle cx="336.0" cy="406.8" r="2.4"/>
+            <circle cx="546.0" cy="487.4" r="2.4"/>
+            <circle cx="546.0" cy="581.8" r="2.4"/>
+            <circle cx="546.0" cy="592.4" r="2.4"/>
+            <circle cx="546.0" cy="613.6" r="2.4"/>
+            <circle cx="546.0" cy="603.0" r="2.4"/>
+            <circle cx="688.0" cy="490.0" r="2.4"/>
+            <circle cx="756.0" cy="330.2" r="2.4"/>
+            <circle cx="688.0" cy="287.2" r="2.4"/>
+            <circle cx="756.0" cy="486.4" r="2.4"/>
+            <circle cx="756.0" cy="342.4" r="2.4"/>
+            <circle cx="756.0" cy="354.6" r="2.4"/>
+            <circle cx="898.0" cy="670.0" r="2.4"/>
+            <circle cx="898.0" cy="638.0" r="2.4"/>
+            <circle cx="898.0" cy="128.4" r="2.4"/>
+            <circle cx="898.0" cy="313.9" r="2.4"/>
+            <circle cx="966.0" cy="584.3" r="2.4"/>
+            <circle cx="966.0" cy="608.7" r="2.4"/>
+            <circle cx="966.0" cy="620.9" r="2.4"/>
+            <circle cx="966.0" cy="633.1" r="2.4"/>
+            <circle cx="966.0" cy="645.3" r="2.4"/>
+            <circle cx="1176.0" cy="287.0" r="2.4"/>
+            <circle cx="1176.0" cy="383.0" r="2.4"/>
+            <circle cx="1176.0" cy="98.4" r="2.4"/>
+            <circle cx="1176.0" cy="122.8" r="2.4"/>
+          </g>
+          <!-- Valid explored non-hero nodes (188) -->
+          <g fill="#B6BEC9" opacity="0.82">
+            <circle cx="96.0" cy="314.0" r="3.3"/>
+            <circle cx="96.0" cy="145.5" r="3.3"/>
+            <circle cx="96.0" cy="181.2" r="3.3"/>
+            <circle cx="96.0" cy="496.0" r="3.3"/>
+            <circle cx="96.0" cy="74.0" r="3.3"/>
+            <circle cx="96.0" cy="522.0" r="3.3"/>
+            <circle cx="96.0" cy="395.8" r="3.3"/>
+            <circle cx="96.0" cy="217.0" r="3.3"/>
+            <circle cx="96.0" cy="646.0" r="3.3"/>
+            <circle cx="96.0" cy="548.0" r="3.3"/>
+            <circle cx="96.0" cy="431.5" r="3.3"/>
+            <circle cx="96.0" cy="467.2" r="3.3"/>
+            <circle cx="96.0" cy="288.0" r="3.3"/>
+            <circle cx="96.0" cy="252.8" r="3.3"/>
+            <circle cx="268.0" cy="229.4" r="3.3"/>
+            <circle cx="268.0" cy="261.4" r="3.3"/>
+            <circle cx="268.0" cy="468.4" r="3.3"/>
+            <circle cx="478.0" cy="576.8" r="3.3"/>
+            <circle cx="478.0" cy="284.4" r="3.3"/>
+            <circle cx="478.0" cy="89.9" r="3.3"/>
+            <circle cx="336.0" cy="173.6" r="3.3"/>
+            <circle cx="336.0" cy="184.2" r="3.3"/>
+            <circle cx="336.0" cy="163.0" r="3.3"/>
+            <circle cx="336.0" cy="194.8" r="3.3"/>
+            <circle cx="268.0" cy="293.4" r="3.3"/>
+            <circle cx="478.0" cy="316.4" r="3.3"/>
+            <circle cx="478.0" cy="432.3" r="3.3"/>
+            <circle cx="478.0" cy="251.6" r="3.3"/>
+            <circle cx="688.0" cy="215.4" r="3.3"/>
+            <circle cx="336.0" cy="247.8" r="3.3"/>
+            <circle cx="336.0" cy="120.6" r="3.3"/>
+            <circle cx="336.0" cy="269.0" r="3.3"/>
+            <circle cx="336.0" cy="78.2" r="3.3"/>
+            <circle cx="336.0" cy="300.8" r="3.3"/>
+            <circle cx="336.0" cy="205.4" r="3.3"/>
+            <circle cx="336.0" cy="216.0" r="3.3"/>
+            <circle cx="336.0" cy="237.2" r="3.3"/>
+            <circle cx="336.0" cy="99.4" r="3.3"/>
+            <circle cx="336.0" cy="258.4" r="3.3"/>
+            <circle cx="336.0" cy="290.2" r="3.3"/>
+            <circle cx="336.0" cy="441.7" r="3.3"/>
+            <circle cx="336.0" cy="452.3" r="3.3"/>
+            <circle cx="336.0" cy="375.0" r="3.3"/>
+            <circle cx="336.0" cy="385.6" r="3.3"/>
+            <circle cx="336.0" cy="396.2" r="3.3"/>
+            <circle cx="336.0" cy="311.4" r="3.3"/>
+            <circle cx="336.0" cy="343.2" r="3.3"/>
+            <circle cx="336.0" cy="322.0" r="3.3"/>
+            <circle cx="336.0" cy="364.4" r="3.3"/>
+            <circle cx="336.0" cy="226.6" r="3.3"/>
+            <circle cx="336.0" cy="582.6" r="3.3"/>
+            <circle cx="546.0" cy="539.4" r="3.3"/>
+            <circle cx="336.0" cy="431.1" r="3.3"/>
+            <circle cx="336.0" cy="88.8" r="3.3"/>
+            <circle cx="336.0" cy="332.6" r="3.3"/>
+            <circle cx="336.0" cy="353.8" r="3.3"/>
+            <circle cx="546.0" cy="201.2" r="3.3"/>
+            <circle cx="336.0" cy="279.6" r="3.3"/>
+            <circle cx="546.0" cy="222.4" r="3.3"/>
+            <circle cx="546.0" cy="550.0" r="3.3"/>
+            <circle cx="546.0" cy="243.6" r="3.3"/>
+            <circle cx="546.0" cy="264.8" r="3.3"/>
+            <circle cx="336.0" cy="540.2" r="3.3"/>
+            <circle cx="336.0" cy="593.2" r="3.3"/>
+            <circle cx="546.0" cy="74.0" r="3.3"/>
+            <circle cx="336.0" cy="550.8" r="3.3"/>
+            <circle cx="336.0" cy="561.4" r="3.3"/>
+            <circle cx="546.0" cy="84.6" r="3.3"/>
+            <circle cx="546.0" cy="95.2" r="3.3"/>
+            <circle cx="546.0" cy="105.8" r="3.3"/>
+            <circle cx="546.0" cy="392.0" r="3.3"/>
+            <circle cx="546.0" cy="445.0" r="3.3"/>
+            <circle cx="546.0" cy="275.4" r="3.3"/>
+            <circle cx="546.0" cy="307.2" r="3.3"/>
+            <circle cx="546.0" cy="328.4" r="3.3"/>
+            <circle cx="546.0" cy="413.2" r="3.3"/>
+            <circle cx="546.0" cy="455.6" r="3.3"/>
+            <circle cx="546.0" cy="169.4" r="3.3"/>
+            <circle cx="546.0" cy="211.8" r="3.3"/>
+            <circle cx="546.0" cy="158.8" r="3.3"/>
+            <circle cx="546.0" cy="286.0" r="3.3"/>
+            <circle cx="546.0" cy="296.6" r="3.3"/>
+            <circle cx="546.0" cy="317.8" r="3.3"/>
+            <circle cx="546.0" cy="339.0" r="3.3"/>
+            <circle cx="546.0" cy="360.2" r="3.3"/>
+            <circle cx="546.0" cy="116.4" r="3.3"/>
+            <circle cx="546.0" cy="127.0" r="3.3"/>
+            <circle cx="546.0" cy="137.6" r="3.3"/>
+            <circle cx="546.0" cy="148.2" r="3.3"/>
+            <circle cx="546.0" cy="349.6" r="3.3"/>
+            <circle cx="546.0" cy="370.8" r="3.3"/>
+            <circle cx="546.0" cy="466.2" r="3.3"/>
+            <circle cx="546.0" cy="381.4" r="3.3"/>
+            <circle cx="546.0" cy="423.8" r="3.3"/>
+            <circle cx="546.0" cy="402.6" r="3.3"/>
+            <circle cx="546.0" cy="434.4" r="3.3"/>
+            <circle cx="546.0" cy="476.8" r="3.3"/>
+            <circle cx="688.0" cy="396.1" r="3.3"/>
+            <circle cx="546.0" cy="180.0" r="3.3"/>
+            <circle cx="546.0" cy="233.0" r="3.3"/>
+            <circle cx="546.0" cy="254.2" r="3.3"/>
+            <circle cx="546.0" cy="190.6" r="3.3"/>
+            <circle cx="756.0" cy="376.6" r="3.3"/>
+            <circle cx="756.0" cy="208.2" r="3.3"/>
+            <circle cx="756.0" cy="244.8" r="3.3"/>
+            <circle cx="756.0" cy="293.6" r="3.3"/>
+            <circle cx="756.0" cy="401.0" r="3.3"/>
+            <circle cx="756.0" cy="425.4" r="3.3"/>
+            <circle cx="688.0" cy="143.1" r="3.3"/>
+            <circle cx="688.0" cy="179.2" r="3.3"/>
+            <circle cx="756.0" cy="437.6" r="3.3"/>
+            <circle cx="756.0" cy="449.8" r="3.3"/>
+            <circle cx="756.0" cy="462.0" r="3.3"/>
+            <circle cx="756.0" cy="474.2" r="3.3"/>
+            <circle cx="756.0" cy="269.2" r="3.3"/>
+            <circle cx="756.0" cy="318.0" r="3.3"/>
+            <circle cx="756.0" cy="74.0" r="3.3"/>
+            <circle cx="756.0" cy="86.2" r="3.3"/>
+            <circle cx="756.0" cy="98.4" r="3.3"/>
+            <circle cx="756.0" cy="110.6" r="3.3"/>
+            <circle cx="756.0" cy="366.8" r="3.3"/>
+            <circle cx="756.0" cy="388.8" r="3.3"/>
+            <circle cx="756.0" cy="379.0" r="3.3"/>
+            <circle cx="756.0" cy="171.6" r="3.3"/>
+            <circle cx="756.0" cy="196.0" r="3.3"/>
+            <circle cx="898.0" cy="345.9" r="3.3"/>
+            <circle cx="756.0" cy="232.6" r="3.3"/>
+            <circle cx="756.0" cy="257.0" r="3.3"/>
+            <circle cx="756.0" cy="159.4" r="3.3"/>
+            <circle cx="756.0" cy="135.0" r="3.3"/>
+            <circle cx="898.0" cy="395.4" r="3.3"/>
+            <circle cx="756.0" cy="183.8" r="3.3"/>
+            <circle cx="756.0" cy="220.4" r="3.3"/>
+            <circle cx="756.0" cy="391.2" r="3.3"/>
+            <circle cx="756.0" cy="413.2" r="3.3"/>
+            <circle cx="756.0" cy="352.2" r="3.3"/>
+            <circle cx="756.0" cy="364.4" r="3.3"/>
+            <circle cx="898.0" cy="606.0" r="3.3"/>
+            <circle cx="966.0" cy="324.3" r="3.3"/>
+            <circle cx="756.0" cy="122.8" r="3.3"/>
+            <circle cx="756.0" cy="305.8" r="3.3"/>
+            <circle cx="966.0" cy="251.1" r="3.3"/>
+            <circle cx="756.0" cy="281.4" r="3.3"/>
+            <circle cx="966.0" cy="348.7" r="3.3"/>
+            <circle cx="756.0" cy="147.2" r="3.3"/>
+            <circle cx="966.0" cy="312.1" r="3.3"/>
+            <circle cx="966.0" cy="336.5" r="3.3"/>
+            <circle cx="966.0" cy="360.9" r="3.3"/>
+            <circle cx="966.0" cy="385.3" r="3.3"/>
+            <circle cx="966.0" cy="263.3" r="3.3"/>
+            <circle cx="966.0" cy="523.3" r="3.3"/>
+            <circle cx="966.0" cy="462.3" r="3.3"/>
+            <circle cx="966.0" cy="474.5" r="3.3"/>
+            <circle cx="966.0" cy="547.7" r="3.3"/>
+            <circle cx="966.0" cy="511.1" r="3.3"/>
+            <circle cx="966.0" cy="397.5" r="3.3"/>
+            <circle cx="966.0" cy="409.7" r="3.3"/>
+            <circle cx="966.0" cy="421.9" r="3.3"/>
+            <circle cx="966.0" cy="434.1" r="3.3"/>
+            <circle cx="966.0" cy="559.9" r="3.3"/>
+            <circle cx="1108.0" cy="269.7" r="3.3"/>
+            <circle cx="966.0" cy="275.5" r="3.3"/>
+            <circle cx="966.0" cy="287.7" r="3.3"/>
+            <circle cx="966.0" cy="299.9" r="3.3"/>
+            <circle cx="966.0" cy="373.1" r="3.3"/>
+            <circle cx="1108.0" cy="365.7" r="3.3"/>
+            <circle cx="966.0" cy="486.7" r="3.3"/>
+            <circle cx="966.0" cy="572.1" r="3.3"/>
+            <circle cx="966.0" cy="596.5" r="3.3"/>
+            <circle cx="966.0" cy="498.9" r="3.3"/>
+            <circle cx="966.0" cy="535.5" r="3.3"/>
+            <circle cx="1108.0" cy="82.0" r="3.3"/>
+            <circle cx="1108.0" cy="333.7" r="3.3"/>
+            <circle cx="1108.0" cy="397.7" r="3.3"/>
+            <circle cx="1108.0" cy="301.7" r="3.3"/>
+            <circle cx="1176.0" cy="274.8" r="3.3"/>
+            <circle cx="1176.0" cy="262.6" r="3.3"/>
+            <circle cx="1176.0" cy="250.4" r="3.3"/>
+            <circle cx="1108.0" cy="585.4" r="3.3"/>
+            <circle cx="1176.0" cy="370.8" r="3.3"/>
+            <circle cx="1176.0" cy="346.4" r="3.3"/>
+            <circle cx="1176.0" cy="358.6" r="3.3"/>
+            <circle cx="1176.0" cy="147.2" r="3.3"/>
+            <circle cx="1176.0" cy="110.6" r="3.3"/>
+            <circle cx="1176.0" cy="159.4" r="3.3"/>
+            <circle cx="1176.0" cy="135.0" r="3.3"/>
+            <circle cx="1176.0" cy="86.2" r="3.3"/>
+            <circle cx="1176.0" cy="74.0" r="3.3"/>
+          </g>
+          <!-- Highlighted Lineage 3: Backup Gen 4 (Slate, dashed) -->
+          <g fill="none" stroke="#6B6B6B" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round">
+            <path d="M 96.0 574.0 C 173.4 574.0, 190.6 572.0, 268.0 572.0"/>
+            <path d="M 268.0 572.0 C 298.6 572.0, 305.4 572.0, 336.0 572.0"/>
+            <path d="M 336.0 572.0 C 588.9 572.0, 645.1 574.0, 898.0 574.0"/>
+            <path d="M 906.0 574.0 C 1086.9 574.0, 1127.1 574.0, 1308.0 574.0" marker-end="url(#lt-arr-sl)"/>
+          </g>
+          <g fill="#6B6B6B" stroke="#FFFFFF" stroke-width="2">
+            <circle cx="96.0" cy="574.0" r="6.0"/>
+            <circle cx="268.0" cy="572.0" r="6.0"/>
+            <circle cx="336.0" cy="572.0" r="6.0"/>
+            <circle cx="898.0" cy="574.0" r="6.8"/>
+          </g>
+          <!-- Highlighted Lineage 2: Design 2 Gen 3 (Charcoal) -->
+          <g fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round">
+            <path d="M 96.0 340.0 C 362.4 340.0, 421.6 340.0, 688.0 340.0"/>
+            <path d="M 688.0 340.0 C 718.6 340.0, 725.4 340.0, 756.0 340.0"/>
+            <path d="M 765.0 340.0 C 1009.4 340.0, 1063.7 340.0, 1308.0 340.0" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#lt-arr-ink)"/>
+          </g>
+          <g fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.2">
+            <circle cx="96.0" cy="340.0" r="7.0"/>
+            <circle cx="688.0" cy="340.0" r="7.0"/>
+            <circle cx="756.0" cy="340.0" r="7.6"/>
+          </g>
+          <!-- Highlighted Lineage 1: Design 1 Gen 5 (Crimson) -->
+          <g fill="none" stroke="#A3242A" stroke-width="4" stroke-linecap="round">
+            <path d="M 96.0 108.0 C 173.4 108.0, 190.6 110.0, 268.0 110.0"/>
+            <path d="M 268.0 110.0 C 298.6 110.0, 305.4 110.0, 336.0 110.0"/>
+            <path d="M 336.0 110.0 C 683.4 110.0, 760.6 108.0, 1108.0 108.0"/>
+            <path d="M 1118.0 108.0 C 1203.5 108.0, 1222.5 108.0, 1308.0 108.0" stroke-width="3" marker-end="url(#lt-arr-kw)"/>
+          </g>
+          <circle cx="1108.0" cy="108.0" r="13" fill="none" stroke="#A3242A" stroke-width="2" opacity="0.32"/>
+          <g fill="#A3242A" stroke="#FFFFFF" stroke-width="2.4">
+            <circle cx="96.0" cy="108.0" r="7.5"/>
+            <circle cx="268.0" cy="110.0" r="7.5"/>
+            <circle cx="336.0" cy="110.0" r="7.5"/>
+            <circle cx="1108.0" cy="108.0" r="8.5"/>
+          </g>
+          <!-- Minimal hero labels (zero ant-font IDs) -->
+          <text x="82.0" y="114.0" text-anchor="end" font-size="17" font-weight="600" fill="#A3242A" paint-order="stroke" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">F6 · 38</text>
+          <text x="264.0" y="94.0" text-anchor="middle" font-size="16" font-weight="600" fill="#A3242A" paint-order="stroke" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">32</text>
+          <text x="342.0" y="94.0" text-anchor="middle" font-size="16" font-weight="600" fill="#A3242A" paint-order="stroke" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">44</text>
+          <text x="1108.0" y="88.0" text-anchor="middle" font-size="19" font-weight="600" fill="#A3242A" paint-order="stroke" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">67/86</text>
+          <text x="82.0" y="346.0" text-anchor="end" font-size="17" font-weight="600" fill="#1A1A1A" paint-order="stroke" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">F13 · 0</text>
+          <text x="682.0" y="324.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1A1A1A" paint-order="stroke" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">54</text>
+          <text x="772.0" y="324.0" text-anchor="middle" font-size="18" font-weight="600" fill="#1A1A1A" paint-order="stroke" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">55/86</text>
+          <text x="82.0" y="580.0" text-anchor="end" font-size="17" font-weight="600" fill="#6B6B6B" paint-order="stroke" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">F10 · 0</text>
+          <text x="302.0" y="556.0" text-anchor="middle" font-size="16" font-weight="600" fill="#6B6B6B" paint-order="stroke" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">53</text>
+          <text x="898.0" y="556.0" text-anchor="middle" font-size="18" font-weight="600" fill="#6B6B6B" paint-order="stroke" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">60/86</text>
+        </g>
+      </svg>
+      <div class="lin-stack">
+        <div class="lin-card kw-card">
+          <img src="media/hero1_g00005_m002_studio_red.png" alt="Design 1 Gen 5 g00005-m002 studio thumbnail with twin 52-degree wedge shoes">
+          <p class="lin-title">Design 1 (Gen 5 · 67/86)</p>
+          <p class="lin-sub">From F6 (38/86) · twin 52° shoes</p>
+        </div>
+        <div class="lin-card ink-card">
+          <img src="media/hero2_g00003_m004_studio_red.png" alt="Design 2 Gen 3 g00003-m004 studio thumbnail with 40-degree cross-slide">
+          <p class="lin-title">Design 2 (Gen 3 · 55/86)</p>
+          <p class="lin-sub">From F13 (0/86) · 40° cross-slide</p>
+        </div>
+        <div class="lin-card">
+          <img src="media/backup_g00004_m004_studio_red.png" alt="Backup Gen 4 g00004-m004 studio thumbnail with paired sprung seats">
+          <p class="lin-title">Backup (Gen 4 · 60/86)</p>
+          <p class="lin-sub">From F10 (0/86) · sprung seats</p>
+        </div>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:16px; text-align:center">241 designs (17 seeds · 35 LLM · 184 CMA-ES · 5 crossover) · 42 pruned/excluded in faint gray · top designs emerged from 3 independent Gen 0 seeds.</p>
+  </div>
+</section>
+
+<!-- Slide 7: Act 4A Appearance -->
 <section id="hero1-look">
   <h2>Design 1 (Gen 5): V-anvil + <span class="kw">twin 52° wedge shoes</span></h2>
   <div class="main">
@@ -656,87 +1277,130 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 7: Act 4A Grasp & 2D Mechanism SVG -->
+<!-- Slide 8: Act 4A Grasp & 2D Mechanism SVG -->
 <section id="hero1-grasp">
   <h2>Design 1 grasps: ramps <span class="kw">resist slip</span></h2>
   <div class="main">
     <div class="split" style="gap:48px">
       <video class="media-vid" src="media/hero1_g00005_m002_grasp_clean.mp4" aria-label="Simulation replay of Design 1 g00005-m002 grasping and holding a crimson curved needle" style="width:980px; height:551px; object-fit:contain; flex:none" muted loop playsinline preload="auto"></video>
-      <svg viewBox="0 0 660 520" style="width:660px; height:520px; flex:none" role="img" aria-label="2D cross-section of Design 1 showing upper jaw closure onto a fixed V-bed anvil with two opposed converging ramps carrying Shoe L and Shoe R around the needle">
-        <defs>
-          <marker id="arr-ink-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A1A1A"/>
-          </marker>
-          <marker id="arr-red-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#A3242A"/>
-          </marker>
-        </defs>
-        <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
-          <!-- Top jaw closure arrow -->
-          <text x="330" y="30" text-anchor="middle" font-size="21" font-weight="600" fill="#1A1A1A">F<tspan dy="5" font-size="14">jaw</tspan><tspan dy="-5"> &#8595;</tspan></text>
-          <line x1="330" y1="42" x2="330" y2="92" stroke="#1A1A1A" stroke-width="3.2" marker-end="url(#arr-ink-1)"/>
-          <text x="352" y="72" text-anchor="start" font-size="18" fill="#6B6B6B">Closes onto V-bed</text>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 540" style="width:660px; height:524px; flex:none" role="img" aria-label="2-step longitudinal cross-section of Gen 5 g00005-m002 matching verbatim design.py kinematics: Step 1 jaw closes so needle seats against fixed V-anvil, central steel land, and twin 52-degree spring shoes; Step 2 rightward needle slip drags Shoe L up-right flush along its 52-degree rail to self-wedge tighter while Shoe R yields">
+  <defs>
+    <marker id="d-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1A1A1A"/>
+    </marker>
+    <marker id="d-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6B6B6B"/>
+    </marker>
+    <marker id="d-kw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A3242A"/>
+    </marker>
+  </defs>
 
-          <!-- Upper jaw housing with converging left & right ramp walls -->
-          <path d="M 108 100 L 552 100 L 552 246 L 478 246 L 512 140 L 148 140 L 182 246 L 108 246 Z" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Bold converging ramp rail guides -->
-          <line x1="148" y1="140" x2="186" y2="258" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="512" y1="140" x2="474" y2="258" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
+  <rect width="680" height="540" fill="#FFFFFF"/>
 
-          <!-- Outer ramp labels -->
-          <text x="96" y="182" text-anchor="end" font-size="16" fill="#6B6B6B">Ramp</text>
-          <text x="564" y="182" text-anchor="start" font-size="16" fill="#6B6B6B">Ramp</text>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+    <!-- ==================== STEP 1: CLOSE & SEAT ==================== -->
+    <rect x="8" y="8" width="664" height="222" rx="14" fill="#F7F7F7" stroke="#E2E2E2" stroke-width="1.75"/>
+    <text x="26" y="38" font-size="19" font-weight="600" fill="#1A1A1A">1. Close &amp; seat: <tspan font-weight="400" fill="#6B6B6B">spring shoes yield gently onto V-anvil</tspan></text>
 
-          <!-- Shoe L & Shoe R (steel wedge shoes sliding along converging ramps) -->
-          <polygon points="164,174 294,174 304,254 190,254" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
-          <text x="239" y="220" text-anchor="middle" font-size="18" font-weight="600" fill="#1A1A1A">Shoe L</text>
+    <!-- Upper Jaw B: Fixed grooved steel V-anvil -->
+    <rect x="92" y="64" width="496" height="32" rx="4" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2"/>
+    <line x1="92" y1="88" x2="588" y2="88" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="340" y="84" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1A1A1A">Jaw B · Fixed V-groove anvil</text>
 
-          <polygon points="366,174 496,174 470,254 356,254" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
-          <text x="421" y="220" text-anchor="middle" font-size="18" font-weight="600" fill="#1A1A1A">Shoe R</text>
+    <!-- Downward jaw closing arrows -->
+    <line x1="168" y1="45" x2="168" y2="61" stroke="#1A1A1A" stroke-width="2.5" marker-end="url(#d-ink)"/>
+    <line x1="512" y1="45" x2="512" y2="61" stroke="#1A1A1A" stroke-width="2.5" marker-end="url(#d-ink)"/>
 
-          <!-- Central needle label & dashed leader -->
-          <text x="330" y="164" text-anchor="middle" font-size="16" fill="#6B6B6B">Needle</text>
-          <line x1="330" y1="173" x2="330" y2="246" stroke="#D4D4D4" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <!-- Horizontal crimson needle in DIRECT contact with V-anvil above and shoes/land below -->
+    <rect x="64" y="96" width="530" height="14" rx="7" fill="#A3242A"/>
+    <text x="604" y="108" font-size="14.5" font-weight="600" fill="#A3242A">Needle</text>
 
-          <!-- Crimson needle cross-section -->
-          <circle cx="330" cy="276" r="18" fill="#A3242A"/>
+    <!-- Lower Jaw A housing with exact 52-deg (dx/dy = 1.28) flush guide rails -->
+    <!-- Left rail: (124, 198) -> (226, 118) [dx=102, dy=-80 -> 51.9 deg] -->
+    <!-- Right rail: (556, 198) -> (454, 118) -->
+    <path d="M 88 216 L 88 180 L 124 198 L 226 118 L 296 118 L 296 110 L 384 110 L 384 118 L 454 118 L 556 198 L 592 180 L 592 216 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Center fixed steel land touching needle -->
+    <rect x="296" y="110" width="88" height="44" fill="#D4D4D4" stroke="#1A1A1A" stroke-width="1.8"/>
+    <text x="340" y="137" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1A1A1A">Land</text>
+    <text x="340" y="205" text-anchor="middle" font-size="14.5" fill="#6B6B6B">Jaw A · Fixed housing + twin 52° rails</text>
 
-          <!-- Bidirectional crimson slip resistance arrows flanking needle -->
-          <line x1="304" y1="276" x2="236" y2="276" stroke="#A3242A" stroke-width="3" marker-end="url(#arr-red-1)"/>
-          <line x1="356" y1="276" x2="424" y2="276" stroke="#A3242A" stroke-width="3" marker-end="url(#arr-red-1)"/>
-          <text x="224" y="282" text-anchor="end" font-size="16" font-weight="600" fill="#A3242A">Slip &#8592;</text>
-          <text x="436" y="282" text-anchor="start" font-size="16" font-weight="600" fill="#A3242A">&#8594; Slip</text>
+    <!-- Bold guide rail segments -->
+    <line x1="124" y1="198" x2="226" y2="118" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="556" y1="198" x2="454" y2="118" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round"/>
 
-          <!-- Fixed central V-bed anvil -->
-          <path d="M 196 300 L 284 300 L 330 330 L 376 300 L 464 300 L 464 374 L 196 374 Z" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
-          <text x="330" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#1A1A1A">Fixed V-bed anvil</text>
+    <!-- Clean flush trapezoid for Shoe L: top (152,110)-(278,110), right (278,110)-(278,144), flat (278,144)-(193,144), flush bevel (193,144)-(152,176) -->
+    <polygon points="152,110 278,110 278,144 193,144 152,176" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+    <text x="220" y="133" text-anchor="middle" font-size="15" font-weight="600" fill="#1A1A1A">Shoe L</text>
+    <!-- Subtle spring retraction arrow parallel to 52-deg rail down-left -->
+    <line x1="158" y1="162" x2="132" y2="182" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#d-muted)"/>
 
-          <!-- Fixed base hatch lines -->
-          <line x1="184" y1="374" x2="476" y2="374" stroke="#1A1A1A" stroke-width="2"/>
-          <g stroke="#6B6B6B" stroke-width="1.5">
-            <line x1="206" y1="374" x2="194" y2="388"/>
-            <line x1="234" y1="374" x2="222" y2="388"/>
-            <line x1="262" y1="374" x2="250" y2="388"/>
-            <line x1="290" y1="374" x2="278" y2="388"/>
-            <line x1="318" y1="374" x2="306" y2="388"/>
-            <line x1="346" y1="374" x2="334" y2="388"/>
-            <line x1="374" y1="374" x2="362" y2="388"/>
-            <line x1="402" y1="374" x2="390" y2="388"/>
-            <line x1="430" y1="374" x2="418" y2="388"/>
-            <line x1="458" y1="374" x2="446" y2="388"/>
-          </g>
+    <!-- Shoe R: mirror flush trapezoid riding exact 52-deg rail -->
+    <polygon points="402,110 528,110 528,176 487,144 402,144" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+    <text x="460" y="133" text-anchor="middle" font-size="15" font-weight="600" fill="#1A1A1A">Shoe R</text>
+    <!-- Subtle spring retraction arrow parallel to 52-deg rail down-right -->
+    <line x1="522" y1="162" x2="548" y2="182" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#d-muted)"/>
 
-          <!-- Bottom callout and load evidence -->
-          <text x="330" y="438" text-anchor="middle" font-size="22" font-weight="600" fill="#A3242A">Opposed ramps resist bidirectional slip</text>
-          <text x="330" y="476" text-anchor="middle" font-size="16.5" fill="#6B6B6B">Twin 52° shoes (2/gripper · 4 across both hands): 81–98% load · up to 92 N</text>
-        </g>
-      </svg>
+    <text x="24" y="152" font-size="13.5" fill="#6B6B6B">780 N/m</text>
+    <text x="24" y="169" font-size="13.5" fill="#6B6B6B">spring</text>
+
+    <!-- ==================== STEP 2: TORQUE HITS -> SELF-WEDGES ==================== -->
+    <rect x="8" y="246" width="664" height="238" rx="14" fill="#F7F7F7" stroke="#A3242A" stroke-width="2"/>
+    <text x="26" y="276" font-size="19" font-weight="600" fill="#1A1A1A">2. Needle slips right: <tspan fill="#A3242A">Shoe L wedges tighter into anvil</tspan></text>
+
+    <!-- Upper Jaw B: Fixed V-anvil -->
+    <rect x="92" y="294" width="496" height="32" rx="4" fill="#E5E7EB" stroke="#1A1A1A" stroke-width="2"/>
+    <line x1="92" y1="318" x2="588" y2="318" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="340" y="314" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1A1A1A">Jaw B · Fixed V-groove anvil</text>
+
+    <!-- Horizontal crimson needle with COLINEAR rightward slip arrow right off its tip! -->
+    <rect x="64" y="326" width="516" height="14" rx="7" fill="#A3242A"/>
+    <!-- White motion chevrons inside needle + bold crimson arrow extending right off tip -->
+    <line x1="588" y1="333" x2="652" y2="333" stroke="#A3242A" stroke-width="4" marker-end="url(#d-kw)"/>
+    <text x="620" y="320" text-anchor="middle" font-size="14.5" font-weight="600" fill="#A3242A">Slip →</text>
+
+    <!-- Lower Jaw A housing with exact 52-deg rails (wider base so captions sit cleanly inside!) -->
+    <path d="M 52 466 L 52 412 L 124 428 L 226 348 L 296 348 L 296 340 L 384 340 L 384 348 L 454 348 L 556 428 L 628 412 L 628 466 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Center fixed steel land -->
+    <rect x="296" y="340" width="88" height="44" fill="#D4D4D4" stroke="#1A1A1A" stroke-width="1.8"/>
+    <text x="340" y="367" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1A1A1A">Land</text>
+
+    <!-- Left 52-deg rail highlighted crimson (active wedging rail!) -->
+    <line x1="124" y1="428" x2="226" y2="348" stroke="#A3242A" stroke-width="4" stroke-linecap="round"/>
+    <!-- Right 52-deg rail muted -->
+    <line x1="556" y1="428" x2="454" y2="348" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- ACTIVE Shoe L driven UP-RIGHT (+12, -9.4) flush along 52-deg rail into needle! -->
+    <polygon points="164,340 288,340 288,374 205,374 164,397" fill="#FDECEC" stroke="#A3242A" stroke-width="3" stroke-linejoin="round"/>
+    <text x="230" y="363" text-anchor="middle" font-size="15" font-weight="600" fill="#A3242A">Shoe L</text>
+
+    <!-- Up-right wedging motion arrow parallel along 52-deg rail -->
+    <line x1="140" y1="422" x2="180" y2="391" stroke="#A3242A" stroke-width="3.5" marker-end="url(#d-kw)"/>
+    <!-- Amplified normal clamping force straight UP into needle/anvil -->
+    <line x1="234" y1="416" x2="234" y2="383" stroke="#A3242A" stroke-width="3.8" marker-end="url(#d-kw)"/>
+    <text x="216" y="452" text-anchor="middle" font-size="14.5" font-weight="600" fill="#A3242A">Drags up 52° rail → wedges tighter ↑</text>
+
+    <!-- PASSIVE Shoe R yielding slightly down-right (+10, +7.8) flush along its 52-deg rail -->
+    <polygon points="412,348 538,348 538,414 497,382 412,382" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.8" stroke-dasharray="5 3" stroke-linejoin="round"/>
+    <text x="470" y="371" text-anchor="middle" font-size="14.5" fill="#6B6B6B">Shoe R</text>
+    <line x1="532" y1="400" x2="558" y2="420" stroke="#6B6B6B" stroke-width="2" marker-end="url(#d-muted)"/>
+    <text x="502" y="452" text-anchor="middle" font-size="14.5" fill="#6B6B6B">Yields (locks ← reverse slip)</text>
+
+    <!-- ==================== BOTTOM DOORSTOP ANCHOR ==================== -->
+    <text x="340" y="510" text-anchor="middle" font-size="17.5" font-weight="600" fill="#1A1A1A">
+      Opposing doorstops: <tspan fill="#A3242A">either slip direction locks one shoe tighter</tspan>
+    </text>
+    <text x="340" y="532" text-anchor="middle" font-size="15" fill="#6B6B6B">
+      2 spring shoes per gripper (4 across both hands) · 81–98% active load · up to 92 N
+    </text>
+  </g>
+</svg>
     </div>
     <p class="cap" style="margin-top:26px">Simulation · 16× / 400× slower · 67 / 86 passed · 23 / 36 needle-push tests</p>
   </div>
 </section>
 
-<!-- Slide 8: Act 4B Appearance -->
+<!-- Slide 9: Act 4B Appearance -->
 <section id="hero2-look">
   <h2>Design 2 (Gen 3): <span class="kw">40° cross-slide</span></h2>
   <div class="main">
@@ -754,7 +1418,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 9: Act 4B Grasp & 2D Mechanism SVG -->
+<!-- Slide 10: Act 4B Grasp & 2D Mechanism SVG -->
 <section id="hero2-grasp">
   <h2>Design 2 grasps: closing <span class="kw">pulls it tight</span></h2>
   <div class="main">
@@ -831,7 +1495,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 10: Act 4C Versatility Showcase -->
+<!-- Slide 11: Act 4C Versatility Showcase -->
 <section id="versatility">
   <h2>Beyond curved needles: <span class="kw">straight</span>, <span class="kw">everyday</span> &amp; <span class="kw">side</span> grasp</h2>
   <div class="main">
@@ -856,9 +1520,9 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 11: Act 5 Clean Human Numbers & Honest Limits -->
+<!-- Slide 12: Act 5 Clean Human Numbers & Honest Limits -->
 <section id="results">
-  <h2 style="font-size:49px">239 designs: needle failures drop <span class="kw">40 → 19</span>, everyday passes <span class="kw">6/6</span></h2>
+  <h2 style="font-size:49px">241 designs: needle failures drop <span class="kw">40 → 19</span>, everyday passes <span class="kw">6/6</span></h2>
   <div class="main">
     <div class="split" style="gap:52px">
       <svg viewBox="0 0 1020 580" style="width:940px; height:535px; flex:none" role="img" aria-label="Evolution progress chart showing failed checks out of 86 dropping from 40 in Gen 0 to 32 in Gen 1, 31 in Gen 3, 26 in Gen 4, and 19 in Gen 5">
@@ -947,7 +1611,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 12: Closing Q&A -->
+<!-- Slide 13: Closing Q&A -->
 <section id="questions">
   <h2>Three questions for <span class="kw">you</span></h2>
   <div class="main">
@@ -959,11 +1623,11 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 13: Backup All Metrics -->
+<!-- Slide 14: Backup All Metrics -->
 <section id="backup-table">
   <h2>Backup: all metrics <span class="kw">side by side</span></h2>
   <div class="main">
-    <p class="tbl-label">Needle evolution suite (86 checks · 239 archived records, completed_generations=5, elites=0)</p>
+    <p class="tbl-label">Needle evolution suite (86 checks · 241 archived records, completed_generations=5, elites=0)</p>
     <table class="res">
       <thead>
         <tr>
@@ -1079,11 +1743,11 @@ d.contact("a.shoe_left", "b.anvil")</pre>
       </tbody>
     </table>
 
-    <p style="font-size:17.5px; color:var(--muted); margin-top:18px; line-height:1.45">Archive: 239 records (completed_generations=5, elites=0). Curved handoff / rec_hold non-inferiority: Gen 5 12/12 &amp; 12/12, Gen 4 12/12 &amp; 11/12, Gen 3 12/12 &amp; 12/12. *Gen 5 straight handoff hits hands_collide 36/72 (vs Gen 3 72/72). Gen 4 rear heel_seat caveat: 8/2878 L, 0/358 R. Formal E10 removal ablation &amp; X2 novelty checks pending.</p>
+    <p style="font-size:17.5px; color:var(--muted); margin-top:18px; line-height:1.45">Archive: 241 records (completed_generations=5, elites=0). Curved handoff / rec_hold non-inferiority: Gen 5 12/12 &amp; 12/12, Gen 4 12/12 &amp; 11/12, Gen 3 12/12 &amp; 12/12. *Gen 5 straight handoff hits hands_collide 36/72 (vs Gen 3 72/72). Gen 4 rear heel_seat caveat: 8/2878 L, 0/358 R. Formal E10 removal ablation &amp; X2 novelty checks pending.</p>
   </div>
 </section>
 
-<!-- Slide 14: Backup Gen 4 Studio Bonus -->
+<!-- Slide 15: Backup Gen 4 Studio Bonus -->
 <section id="backup-gen4">
   <h2>Backup: Gen 4 <span class="kw">paired sprung seats</span> (60/86)</h2>
   <div class="main">
@@ -1098,7 +1762,7 @@ d.contact("a.shoe_left", "b.anvil")</pre>
   </div>
 </section>
 
-<!-- Slide 15: Backup Why Trust Early Sim Gains -->
+<!-- Slide 16: Backup Why Trust Early Sim Gains -->
 <section id="backup-rigor">
   <h2>Backup: why trust early sim <span class="kw">gains</span>?</h2>
   <div class="main">
